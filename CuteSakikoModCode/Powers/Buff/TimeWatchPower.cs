@@ -1,4 +1,4 @@
-﻿using CuteSakikoMod.CuteSakikoModCode.Singletons;
+using CuteSakikoMod.CuteSakikoModCode.Singletons;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -7,6 +7,8 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+
+using CuteSakikoMod.CuteSakikoModCode.Systems;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 
@@ -102,13 +104,13 @@ public sealed class TimeWatchPower : CuteSakikoModPower
     {
         var playCount = FlybackManager.Instance?.TotalPlayCount ?? 0;
         var reloads = FlybackManager.GetReloadCount();
-        return playCount / 50f * reloads;
+        return StarAnonScaling.ExtraHealPercent(playCount, reloads);
     }
 
     // 总治疗百分比 = 基础10% + 额外百分比
     private float GetTotalHealPercent()
     {
-        return 20f + GetExtraHealPercent();
+        return 10f + GetExtraHealPercent();
     }
 
     // 实际预期恢复量（使用总百分比）

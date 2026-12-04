@@ -1,4 +1,8 @@
 {
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.title": "Acting",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.description": "The role the doll is currently acting. Display only.",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.title": "Shared Pain",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.description": "When you take unblocked damage, the Mortis doll takes the same amount.",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.title": "Want to Show Off",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.description": "Changes intent based on the first card you play each turn.",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.smartDescription": "Changes intent based on the first card you play each turn.",
@@ -97,7 +101,7 @@
   "CUTE_SAKIKO_MOD_POWER_ATK_BY_MEMORY_POWER.description": "Fill your hand with [gold]Memories[/gold].At the end of your turn, you no longer automatically [red]Forget[/red] [gold]Memories[/gold].",
   "CUTE_SAKIKO_MOD_POWER_ATK_BY_MEMORY_POWER.smartDescription": "At the end of your turn, you no longer automatically [red]Forget[/red] [gold]Memories[/gold].",
   "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.title": "Last Retrograde",
-  "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.description": "At the start of each turn, your extra Max HP becomes [( [color=#FF8899]Flyback[/color] play count × reload count / 10 )].\nWhen the total number of cards played this turn reaches: [(44 - 3×reload count, minimum 5) × number of players], end all players' turns.\n[color=#FF8899]Flyback[/color] counts as 5 cards.",
+  "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.description": "At the start of each turn, extra Max HP becomes min(Flyback plays × reloads / 10, cap: 300 normal / 100 high Ascension / 60 Dread).\nEach player is counted separately: base 30 cards, -4 per reload, minimum 12; reaching the cap ends only that player's turn.\nFlyback counts as 5 cards.",
   "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.smartDescription": "At the start of each turn, your extra Max HP becomes: [blue]{ExtraMaxHp}[/blue]\n( [color=#FF8899]Flyback[/color] play count × reload count / 10 )\n[color=#FF8899]Flyback[/color] play count: [blue]{FlybackPlayCount}[/blue]\nReload count: [blue]{ReloadCount}[/blue]\nCards remaining this turn: [blue]{Countdown}[/blue].",
   "CUTE_SAKIKO_MOD_POWER_RETROGRADE_POWER.title": "Retrograde",
   "CUTE_SAKIKO_MOD_POWER_RETROGRADE_POWER.description": "At the start of each turn, your extra Max HP becomes ( [color=#FF8899]Flyback[/color] play count × reload count / 10 ).\nValue is updated at the start of each turn.",

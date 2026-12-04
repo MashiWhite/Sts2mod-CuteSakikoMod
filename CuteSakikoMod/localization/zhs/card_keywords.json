@@ -1,4 +1,6 @@
 {
+  "CUTE_SAKIKO_MOD_KEYWORD_ROLE.title": "角色",
+  "CUTE_SAKIKO_MOD_KEYWORD_ROLE.description": "你从怪物身上学到的角色。只能在[color=#779977]剧本牌堆[/color]中查看。",
   "CUTE_SAKIKO_MOD_KEYWORD_CHORD.title": "和弦",
   "CUTE_SAKIKO_MOD_KEYWORD_CHORD.description": "战斗开始时，自动移除并获得临时额外[gold]和弦[/gold]槽位。\n拥有重复的[gold]和弦[/gold]卡将会在战斗开始时直接被[gold]演奏[/gold]。",
   "CUTE_SAKIKO_MOD_KEYWORD_NOTEIFY.title": "音符效果",
@@ -143,5 +145,9 @@
   "CUTE_SAKIKO_MOD_HEKITENBANSOUCHORD.description": "将所有友方的[red]脆弱[/red]转化为[blue]{0}[/blue][img]CuteSakikoMod/images/ui/text/text_dexterity.png[/img]，[red]虚弱[/red]转化为[blue]{0}[/blue][img]CuteSakikoMod/images/ui/text/text_strength.png[/img]。",
   "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.title": "种植",
   "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.description": "在种植牌堆内，每经过1个回合成长1个阶段。",
-  "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.full": "在种植牌堆内，每经过1个回合成长1个阶段。\n[gold]种植槽[/gold]上限为[blue]{Slots}[/blue]。"
+  "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.full": "在种植牌堆内，每经过1个回合成长1个阶段。\n[gold]种植槽[/gold]上限为[blue]{Slots}[/blue]。",
+  "CUTE_SAKIKO_MOD_KEYWORD_REMOVE.title": "移除",
+  "CUTE_SAKIKO_MOD_KEYWORD_REMOVE.description": "从你的[gold]牌组[/gold]中永久移除。",
+  "CUTE_SAKIKO_MOD_KEYWORD_OBSERVE.title": "观察",
+  "CUTE_SAKIKO_MOD_KEYWORD_OBSERVE.description": "观察一个敌人：它本场战斗的意图会被记录为你的[gold]角色[/gold]。"
 }

@@ -20,6 +20,8 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 using STS2RitsuLib.Scaffolding.Godot;
 
+using CuteSakikoMod.CuteSakikoModCode.Systems;
+
 namespace CuteSakikoMod.CuteSakikoModCode.Monsters.Boss;
 
 [RegisterMonster]
@@ -143,7 +145,7 @@ public class StarAnon : ModMonsterTemplate
         var playCount = FlybackManager.Instance.TotalPlayCount;
         // ★ 飞返计数只加「全局总量」，不碰任何单独玩家的计数
         FlybackManager.Instance.AddGlobalBonusPlayCount(25);
-        var amount = 2 + (int)(playCount / 100f * reloads);
+        var amount = StarAnonScaling.StrengthAmount(playCount, reloads);
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, amount, Creature, null);
     }
 
@@ -153,7 +155,7 @@ public class StarAnon : ModMonsterTemplate
         var reloads = FlybackManager.GetReloadCount();
         for (var i = 0; i < 1 + DreadBonus(1); i++) await SyncFlybackDataForMove();
         var playCount = FlybackManager.Instance.TotalPlayCount;
-        var amount = 2 + (int)(playCount / 100f * reloads);
+        var amount = StarAnonScaling.StrengthAmount(playCount, reloads);
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, amount, Creature, null);
     }
 
@@ -163,7 +165,7 @@ public class StarAnon : ModMonsterTemplate
         var reloads = FlybackManager.GetReloadCount();
         for (var i = 0; i < 2 + DreadBonus(1); i++) await SyncFlybackDataForMove();
         var playCount = FlybackManager.Instance.TotalPlayCount;
-        var amount = 2 + (int)(playCount / 100f * reloads);
+        var amount = StarAnonScaling.StrengthAmount(playCount, reloads);
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, amount, Creature, null);
     }
 

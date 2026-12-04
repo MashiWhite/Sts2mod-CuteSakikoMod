@@ -26,5 +26,9 @@
   "CUTE_SAKIKO_MOD_CONDITION_STATUS": "[img]CuteSakikoMod/images/ui/text/text_special.png[/img]",
   "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.title": "Planting",
   "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.description": "Planting cards live here and grow 1 stage each turn. Max 3.",
-  "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.empty": "Nothing is planted yet."
+  "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.empty": "Nothing is planted yet.",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.info": "At the start of each turn, automatically act as a [gold]Role card[/gold] from the Script pile.",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.title": "Script",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.description": "[gold]Role cards[/gold] learned by Mortis.\nAt the start of each turn, automatically switch to acting as a [gold]Role[/gold].",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.empty": "The script hasn't started yet."
 }

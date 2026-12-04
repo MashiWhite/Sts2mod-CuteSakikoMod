@@ -26,5 +26,9 @@
   "CUTE_SAKIKO_MOD_CONDITION_STATUS": "[img]CuteSakikoMod/images/ui/text/text_special.png[/img]",
   "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.title": "种植",
   "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.description": "种植卡会放在这里，每经过1个玩家回合成长1个阶段。满3张时不能继续种植。",
-  "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.empty": "种植堆里还没有卡牌。"
+  "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.empty": "种植堆里还没有卡牌。",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.info": "每回合开始时，会从剧本堆中自动扮演一个[gold]角色牌[/gold]。",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.title": "剧本",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.description": "莫提斯 学会的[gold]角色牌[/gold]。\n每回合开始时，自动切换扮演一个[gold]角色[/gold]。",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.empty": "剧本还没有开始。"
 }
