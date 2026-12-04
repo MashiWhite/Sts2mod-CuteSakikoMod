@@ -38,6 +38,8 @@ public sealed class WordBladePower : CuteSakikoModPower
     {
         if (Owner == null || Owner.IsDead) return;
         if (command.Attacker != Owner) return;
+        // 角色卡自动扮演的伤害是无加成伤害，言刃不追加也不消耗。
+        if (command.DamageProps.HasFlag(ValueProp.Unpowered)) return;
         if (command.ModelSource is not CardModel card) return;
         if (Amount <= 0) return;
 

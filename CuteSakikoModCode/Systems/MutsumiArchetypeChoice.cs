@@ -23,6 +23,9 @@ public static class MutsumiArchetypeChoice
             : MutsumiArchetype.Cucumber;
     }
 
+    /// <summary>是否选择了莫提斯（Mortis）卡池；角色卡系统以此判断，不看初始遗物。</summary>
+    public static bool IsMortis(Player? player) => Get(player) == MutsumiArchetype.Mortis;
+
     public static void Set(Player player, MutsumiArchetype archetype)
     {
         if (player == null) return;

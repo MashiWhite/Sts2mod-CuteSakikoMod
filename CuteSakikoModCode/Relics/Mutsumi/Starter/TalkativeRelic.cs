@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
@@ -10,9 +12,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Relics.Mutsumi.Starter;
 
-/// <summary>
-///     多言（Mortis 初始遗物）：每打出一张攻击牌，获得 1 层「言刃」。
-/// </summary>
+/// <summary>多言（Mortis 初始遗物）：每打出一张攻击牌，获得 1 层「言刃」。</summary>
 [RegisterTouchOfOrobasRefinement(typeof(BarbedChatter))]
 public class TalkativeRelic : CuteMutsumiRelic
 {

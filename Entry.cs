@@ -18,6 +18,7 @@ using CuteSakikoMod.CuteSakikoModCode.Systems.Chord;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Skin.Core;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Skin.Definitions;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Skin.Networking;
+using CuteSakikoMod.CuteSakikoModCode.Systems.Role;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Skin.Ui;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -506,6 +507,7 @@ public class Entry
         MemoryCardPile.Register(ModId);
         ForgetCardPile.Register(ModId);
         PlantingCardPile.Register(ModId);
+        ScriptCardPile.Register(ModId);
 
         // 6. 注册 RunSavedData 槽位
         var runDataStore = RunSavedDataStore.For(ModId);
@@ -530,6 +532,18 @@ public class Entry
                 WritePolicy = RunSavedDataWritePolicy.WhenSet,
                 SyncLobbyOnChange = true
             });
+
+        CuteSakikoMod.CuteSakikoModCode.Systems.Role.RoleStorage.PlayerDataSlot =
+            runDataStore.RegisterPerPlayer<CuteSakikoMod.CuteSakikoModCode.Systems.Role.PlayerRoleData>(
+                "RolePlayerData",
+                options: new RunSavedDataOptions
+                    { WritePolicy = RunSavedDataWritePolicy.WhenNonDefault, SyncLobbyOnChange = true });
+
+        CuteSakikoMod.CuteSakikoModCode.Systems.Role.RunObservationStorage.PlayerDataSlot =
+            runDataStore.RegisterPerPlayer<CuteSakikoMod.CuteSakikoModCode.Systems.Role.ObservedMonstersData>(
+                "ObservedMonstersData",
+                options: new RunSavedDataOptions
+                    { WritePolicy = RunSavedDataWritePolicy.WhenNonDefault, SyncLobbyOnChange = true });
 
         PlayerNameData.Init(runDataStore);
 
@@ -665,6 +679,9 @@ public class Entry
                 // ★ 直接传 netService.NetId，避免依赖先前 SetLocalNetId 是否成功
                 if (netService != null && runState != null)
                     SkinResolver.SyncFromRun(runState, netService.NetId);
+
+                // 开局即准备角色/剧本堆（不等第一场战斗）。
+                RoleActivation.EnsureRunStart(runState);
 
                 GameplayConfigSync.OnNetServiceReady(netService);
 

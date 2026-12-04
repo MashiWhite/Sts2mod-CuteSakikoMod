@@ -1,4 +1,8 @@
 {
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.title": "Acting",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.description": "The role the doll is currently acting. Display only.",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.title": "Shared Pain",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.description": "When you take unblocked damage, the Mortis doll takes the same amount.",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.title": "Want to Show Off",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.description": "Changes intent based on the first card you play each turn.",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.smartDescription": "Changes intent based on the first card you play each turn.",

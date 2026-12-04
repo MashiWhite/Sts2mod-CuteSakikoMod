@@ -1,4 +1,4 @@
-﻿using Godot;
+using Godot;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Combat;
@@ -150,6 +150,7 @@ public abstract class SkinAwareModCharacter<TCardPool, TRelicPool, TPotionPool>
 
             var choice = SkinResolver.GetLocalChoice(GetType());
             var idx = Math.Clamp(choice.DeckPresetIndex, 0, skin.DeckPresets.Count - 1);
+            Godot.GD.Print($"[SkinAwareModCharacter] {GetType().Name} deckPreset={idx} art={choice.ArtSkinIndex} pool={choice.MutsumiArchetypeIndex}");
 
             foreach (var (cardType, count) in skin.DeckPresets[idx].Cards)
             {

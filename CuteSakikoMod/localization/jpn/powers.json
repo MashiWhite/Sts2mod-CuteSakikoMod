@@ -1,4 +1,8 @@
 {
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.title": "演技",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.description": "人形が現在演じている役。表示専用。",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.title": "人形共有ダメージ",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.description": "未ブロックダメージを受けた時、モーティス人形も同じダメージを受ける。",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.title": "目立ちたがり",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.description": "毎ターン最初にプレイしたカードに応じて意図が変化する。",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.smartDescription": "毎ターン最初にプレイしたカードに応じて意図が変化する。",

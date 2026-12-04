@@ -1,3 +1,6 @@
+using System.Linq;
+using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Archetypes;
+using CuteSakikoMod.CuteSakikoModCode.Pools.Mutsumi;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Skin.Core;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Skin.Networking;
 using CuteSakikoMod.CuteSakikoModCode.Character.Mujica;
@@ -21,8 +24,8 @@ public sealed partial class DeckPresetPanel : Control
     private static DeckViewModal? _currentDeckModal;
 
     private Label _deckNameLabel = null!;
-    private Button _poolBtn = null!;
-    private Label _poolLabel = null!;
+    private Button _poolViewBtn = null!;
+    private Label _poolViewLabel = null!;
 
     private const int PoolCucumber = 0;
     private const int PoolMortis = 1;
@@ -79,14 +82,13 @@ public sealed partial class DeckPresetPanel : Control
         const float panelH = 214f;
         AddChild(SkinPreviewPanel.MakePanelBackdrop(new Vector2(380, panelH)));
 
-        // 行 0（y 10..58）：独立卡池按钮。只对睦显示，点击在黄瓜睦/莫提斯之间切换。
-        _poolBtn = new Button
+        _poolViewBtn = new Button
         {
-            Position = new Vector2(8, 10),
-            Size = new Vector2(364, 48),
+            Position = new Vector2(72, 14),
+            Size = new Vector2(236, 40),
             Visible = false
         };
-        _poolLabel = new Label
+        _poolViewLabel = new Label
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
@@ -98,10 +100,10 @@ public sealed partial class DeckPresetPanel : Control
             OffsetBottom = 0,
             MouseFilter = MouseFilterEnum.Ignore
         };
-        _poolLabel.AddThemeFontSizeOverride("font_size", 19);
-        _poolBtn.AddChild(_poolLabel);
-        _poolBtn.Pressed += ToggleCardPool;
-        AddChild(_poolBtn);
+        _poolViewLabel.AddThemeFontSizeOverride("font_size", 18);
+        _poolViewBtn.AddChild(_poolViewLabel);
+        _poolViewBtn.Pressed += OpenPoolView;
+        AddChild(_poolViewBtn);
 
         // 行 1（y 74..138）：左右箭头 + 查看卡组按钮
         _prevBtn = SkinPreviewPanel.MakeArrowButton(
@@ -109,7 +111,7 @@ public sealed partial class DeckPresetPanel : Control
         _prevBtn.Position = new Vector2(8, 74);
         _prevBtn.Size = new Vector2(48, 64);
         AddChild(_prevBtn);
-        _prevBtn.Connect(NClickableControl.SignalName.Released, Callable.From<NClickableControl>(_ => Shift(-1)));
+        _prevBtn.Connect(NClickableControl.SignalName.Released, Callable.From<NClickableControl>(_ => ShiftCombined(-1)));
 
         var viewBtn = new Button
         {
@@ -140,7 +142,7 @@ public sealed partial class DeckPresetPanel : Control
         _nextBtn.Position = new Vector2(324, 74);
         _nextBtn.Size = new Vector2(48, 64);
         AddChild(_nextBtn);
-        _nextBtn.Connect(NClickableControl.SignalName.Released, Callable.From<NClickableControl>(_ => Shift(1)));
+        _nextBtn.Connect(NClickableControl.SignalName.Released, Callable.From<NClickableControl>(_ => ShiftCombined(1)));
 
         _deckNameLabel = new Label
         {
@@ -208,55 +210,48 @@ public sealed partial class DeckPresetPanel : Control
         if (_logicalVisible) Refresh();
     }
 
-    private void Shift(int delta)
+    /// <summary>一组箭头同时切换初始卡组与专属卡池（睦的两个卡组和两个池一一对应）。</summary>
+    private void ShiftCombined(int delta)
     {
         if (SkinUiContext.CurrentCharacterType is not { } characterType) return;
         var skin = SkinResolver.GetLocalSkin(characterType);
-        if (skin == null || skin.DeckPresets.Count <= 1) return;
+        if (skin == null || skin.DeckPresets.Count == 0) return;
+
+        var isMutsumi = characterType == typeof(CuteMutsumi);
+        var count = skin.DeckPresets.Count;
+        var nextPreset = ((SkinResolver.GetLocalChoice(characterType).DeckPresetIndex + delta) % count + count) % count;
+        var syncPool = isMutsumi && count == 2;
 
         SkinResolver.ModifyLocalChoice(characterType, c =>
-            c.DeckPresetIndex = (c.DeckPresetIndex + delta + skin.DeckPresets.Count) % skin.DeckPresets.Count);
+        {
+            c.DeckPresetIndex = nextPreset;
+            if (syncPool) c.MutsumiArchetypeIndex = nextPreset;
+        });
 
         if (SkinUiContext.GetLobby(this) is { } lobby)
-            SkinDataStore.ModifyLobbyChoice(lobby, characterType,
-                c => c.DeckPresetIndex = SkinResolver.GetLocalChoice(characterType).DeckPresetIndex);
-        else if (RunManager.Instance?.DebugOnlyGetState() != null) SkinSyncService.Broadcast(characterType);
+            SkinDataStore.ModifyLobbyChoice(lobby, characterType, c =>
+            {
+                c.DeckPresetIndex = nextPreset;
+                if (syncPool) c.MutsumiArchetypeIndex = nextPreset;
+            });
+        else if (RunManager.Instance?.DebugOnlyGetState() != null)
+            SkinSyncService.Broadcast(characterType);
 
         SkinSystemEvents.RaiseDeckPresetChanged(characterType);
         Refresh();
     }
-
-    /// <summary>独立卡池按钮：只切换睦的奖励卡池，不改起始卡组。</summary>
-    private void ToggleCardPool()
-    {
-        if (SkinUiContext.CurrentCharacterType is not { } characterType) return;
-        if (characterType != typeof(CuteMutsumi)) return;
-
-        var current = SkinResolver.GetLocalChoice(characterType).MutsumiArchetypeIndex;
-        var next = current == PoolMortis ? PoolCucumber : PoolMortis;
-
-        SkinResolver.ModifyLocalChoice(characterType, c => c.MutsumiArchetypeIndex = next);
-
-        if (SkinUiContext.GetLobby(this) is { } lobby)
-            SkinDataStore.ModifyLobbyChoice(lobby, characterType,
-                c => c.MutsumiArchetypeIndex = next);
-        else if (RunManager.Instance?.DebugOnlyGetState() != null) SkinSyncService.Broadcast(characterType);
-
-        Refresh();
-    }
-
     private void Refresh()
     {
         if (SkinUiContext.CurrentCharacterType is not { } characterType) return;
         var skin = SkinResolver.GetLocalSkin(characterType);
         if (skin == null || skin.DeckPresets.Count == 0)
         {
-            if (_poolBtn != null) _poolBtn.Visible = false;
+            _poolViewBtn.Visible = false;
             return;
         }
 
         var isMutsumi = characterType == typeof(CuteMutsumi);
-        _poolBtn.Visible = isMutsumi;
+        _poolViewBtn.Visible = isMutsumi;
         if (isMutsumi)
         {
             var poolIndex = Math.Clamp(
@@ -266,7 +261,7 @@ public sealed partial class DeckPresetPanel : Control
             var poolKey = poolIndex == PoolMortis
                 ? "CUTE_SAKIKO_MOD_MUTSUMI_POOL_MORTIS"
                 : "CUTE_SAKIKO_MOD_MUTSUMI_POOL_CUCUMBER";
-            _poolLabel.Text = new LocString("characters", poolKey).GetFormattedText();
+            _poolViewLabel.Text = new LocString("characters", poolKey).GetFormattedText();
         }
 
         var canSwitch = skin.DeckPresets.Count > 1;
@@ -304,6 +299,40 @@ public sealed partial class DeckPresetPanel : Control
         }
 
         if (cards.Count == 0) return;
+        OpenCardListModal(new LocString("characters", preset.DisplayNameKey).GetFormattedText(), cards, preset.DisplayNameKey);
+    }
+
+    /// <summary>睦的专属卡池查看：左右箭头切换卡池，中间按钮打开当前卡池的全部卡牌。</summary>
+    private void OpenPoolView()
+    {
+        if (SkinUiContext.CurrentCharacterType is not { } characterType) return;
+        if (characterType != typeof(CuteMutsumi)) return;
+
+        var poolIndex = Math.Clamp(
+            SkinResolver.GetLocalChoice(characterType).MutsumiArchetypeIndex,
+            PoolCucumber,
+            PoolMortis);
+        var archetype = poolIndex == PoolMortis ? MutsumiArchetype.Mortis : MutsumiArchetype.Cucumber;
+        var pool = ModelDb.AllCardPools.OfType<CuteMutsumiCardPool>().FirstOrDefault();
+        if (pool == null) return;
+
+        var cards = new List<CardModel>();
+        foreach (var card in pool.AllCards)
+        {
+            if (card is IMutsumiArchetypeCard tagged && tagged.Archetype != archetype) continue;
+            if (!cards.Contains(card)) cards.Add(card);
+        }
+        if (cards.Count == 0) return;
+
+        var titleKey = poolIndex == PoolMortis
+            ? "CUTE_SAKIKO_MOD_MUTSUMI_POOL_MORTIS"
+            : "CUTE_SAKIKO_MOD_MUTSUMI_POOL_CUCUMBER";
+        var title = new LocString("characters", titleKey).GetFormattedText();
+        OpenCardListModal(title, cards, titleKey);
+    }
+
+    private void OpenCardListModal(string titleText, List<CardModel> cards, string logTag)
+    {
 
         try
         {
@@ -414,7 +443,7 @@ public sealed partial class DeckPresetPanel : Control
 
         var title = new Label
         {
-            Text = new LocString("characters", preset.DisplayNameKey).GetFormattedText(),
+            Text = titleText,
             HorizontalAlignment = HorizontalAlignment.Center
         };
         title.AddThemeFontSizeOverride("font_size", 24);
@@ -489,8 +518,9 @@ public sealed partial class DeckPresetPanel : Control
             Callable.From<NClickableControl>(_ => modalRoot.CloseSelf()));
         modalRoot.AddChild(backButton);
 
-        GD.Print($"[DeckPresetPanel] Opened deck view: {preset.DisplayNameKey} ({cards.Count} cards)");
+        GD.Print($"[DeckPresetPanel] Opened card view: {logTag} ({cards.Count} cards)");
     }
+
 
     private static void ShowInspect(List<CardModel> cards, int index)
     {

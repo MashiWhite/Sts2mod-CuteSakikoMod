@@ -1,9 +1,14 @@
-﻿using CuteSakikoMod.CuteSakikoModCode.Systems;
+using CuteSakikoMod.CuteSakikoModCode.Cards.Eggs.Other;
+using CuteSakikoMod.CuteSakikoModCode.Cards.Eggs.Uncommon;
+using CuteSakikoMod.CuteSakikoModCode.Others;
+using CuteSakikoMod.CuteSakikoModCode.Singletons;
+using CuteSakikoMod.CuteSakikoModCode.Systems;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using STS2RitsuLib.Keywords;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Cards.Eggs.Uncommon;
 
@@ -13,6 +18,9 @@ public class LinBingDouZhe() : CuteSakikoModEggCard(
     CardRarity.Uncommon,
     TargetType.AllEnemies)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        [CutesakiKeywords.Remove.GetModCardKeyword()];
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         // 获取所有存活敌人
@@ -50,12 +58,8 @@ public class LinBingDouZhe() : CuteSakikoModEggCard(
                 monster.SetMoveImmediate(escapeMove, true);
         }
 
-        // 永久删除牌库中的这张卡牌（整局游戏移除）
-        if (DeckVersion != null)
-            await CardPileCmd.RemoveFromDeck(DeckVersion);
-
-        // 从战斗中移除当前实例
-        await CardPileCmd.RemoveFromCombat(this);
+        // 永久移除牌组本体和战斗副本，由 CardRemovalManager 统一处理。
+        await CardRemovalManager.Instance.RemoveOnPlayAsync(this);
     }
 
     protected override void OnUpgrade()

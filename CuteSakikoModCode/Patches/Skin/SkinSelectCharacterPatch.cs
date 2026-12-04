@@ -43,5 +43,11 @@ public static class SkinSubmenuOpenedPatch
         var type = lobby.LocalPlayer.character?.GetType();
         var hasSkins = type != null && CharacterSkinRegistry.HasSkins(type);
         SkinUiContext.SetCurrentCharacter(hasSkins ? type : null);
+
+        // ★ SetCurrentCharacter 在类型未变时会提前返回、不派发事件；而 SyncFromLobby 可能
+        //   刚刚改写/保留了本机预设，必须强制刷新一次卡组名与卡池标签，避免标签是旧值、
+        //   开局却读新值（用户报的「显示 Mortis、进局小睦」）。
+        if (hasSkins)
+            SkinSystemEvents.RaiseDeckPresetChanged(type!);
     }
 }

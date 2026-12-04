@@ -26,5 +26,9 @@
   "CUTE_SAKIKO_MOD_CONDITION_STATUS": "[img]CuteSakikoMod/images/ui/text/text_special.png[/img]",
   "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.title": "植え込み",
   "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.description": "植え込みカードはここに置かれ、1ターンごとに1段階成長する。最大3枚。",
-  "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.empty": "まだ何も植えられていない。"
+  "CUTE_SAKIKO_MOD_CARDPILE_PLANTING.empty": "まだ何も植えられていない。",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.info": "各ターン開始時、脚本の山から[gold]役カード[/gold]を自動で演じる。",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.title": "脚本",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.description": "モーティスが学んだ[gold]役カード[/gold]。\n各ターン開始時、自動的に[gold]役[/gold]を切り替えて演じる。",
+  "CUTE_SAKIKO_MOD_CARDPILE_SCRIPT.empty": "脚本はまだ始まっていない。"
 }

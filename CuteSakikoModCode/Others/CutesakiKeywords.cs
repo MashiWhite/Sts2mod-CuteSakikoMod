@@ -31,6 +31,10 @@ namespace CuteSakikoMod.CuteSakikoModCode.Others;
 [RegisterOwnedCardKeyword(nameof(Pancake))]
 [RegisterOwnedCardKeyword(nameof(Noteify))]
 [RegisterOwnedCardKeyword(nameof(Planting), IncludeInCardHoverTip = false)]
+[RegisterOwnedCardKeyword(nameof(Role))]
+[RegisterOwnedCardKeyword(nameof(Observe))]
+[RegisterOwnedCardKeyword(nameof(Remove),
+    CardDescriptionPlacement = ModKeywordCardDescriptionPlacement.AfterCardDescription)]
 
 
 public class CutesakiKeywords
@@ -86,4 +90,7 @@ public class CutesakiKeywords
         AnonNote = ModContentRegistry.GetQualifiedKeywordId(Entry.ModId, nameof(AnonNote));
 
     public static readonly string Planting = ModContentRegistry.GetQualifiedKeywordId(Entry.ModId, nameof(Planting));
+    public static readonly string Role = ModContentRegistry.GetQualifiedKeywordId(Entry.ModId, nameof(Role));
+    public static readonly string Observe = ModContentRegistry.GetQualifiedKeywordId(Entry.ModId, nameof(Observe));
+    public static readonly string Remove = ModContentRegistry.GetQualifiedKeywordId(Entry.ModId, nameof(Remove));
 }

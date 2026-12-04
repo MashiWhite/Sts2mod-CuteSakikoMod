@@ -1,4 +1,8 @@
 {
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.title": "扮演",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_ROLE_POWER.description": "玩偶当前扮演的角色，仅用于显示。",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.title": "人偶同伤",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_DOLL_LINK_POWER.description": "你受到未格挡伤害时，莫提斯玩偶也承受等量伤害。",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.title": "想出风头",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.description": "根据你每回合打出的第一张牌改变意图。",
   "CUTE_SAKIKO_MOD_POWER_ANON_WANG_SHOW_OFF_POWER.smartDescription": "根据你每回合打出的第一张牌改变意图。",

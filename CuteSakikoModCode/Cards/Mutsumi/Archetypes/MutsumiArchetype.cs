@@ -15,3 +15,9 @@ public interface IMutsumiArchetypeCard
 {
     MutsumiArchetype Archetype { get; }
 }
+
+/// <summary>给遗物打流派标签；不实现该接口 = 通用遗物，两个流派都能拿到。</summary>
+public interface IMutsumiArchetypeRelic
+{
+    MutsumiArchetype Archetype { get; }
+}

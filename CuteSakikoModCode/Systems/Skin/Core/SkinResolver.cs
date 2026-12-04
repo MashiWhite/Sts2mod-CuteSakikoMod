@@ -124,9 +124,8 @@ public static class SkinResolver
 
         _remoteCache.Clear();
 
-        if (forceResetLocal)
-            _localCache.Clear();
-
+        // ★ 不再整表清空本机缓存：如果大厅里还没有本机数据（例如刚在角色选择里切了卡组、
+        //   大厅贡献尚未写回），清空会把刚选的卡组重置成默认，出现「界面显示 Mortis、进局却是小睦」。
         foreach (var p in lobby.Players)
         {
             if (p.character == null) continue;
@@ -140,7 +139,9 @@ public static class SkinResolver
 
             if (p.id == localId)
             {
-                if (forceResetLocal || !_localCache.ContainsKey(charType))
+                if (hasData)
+                    _localCache[charType] = choice.Clone();
+                else if (!_localCache.ContainsKey(charType))
                     _localCache[charType] = choice.Clone();
             }
             else
