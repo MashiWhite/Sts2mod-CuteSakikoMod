@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Helpers;
 
@@ -20,8 +20,14 @@ public static class StarAnonScaling
     /// <summary>力量成长上限：2 基础 + 最多 10，单次 BuffStrength 最多 +12。</summary>
     public const int MaxStrengthAmount = 12;
 
-    /// <summary>LastRetrograde 每玩家每回合最少可出牌数；避免 SL 多了被锁到 5 张。</summary>
-    public const int MinCardLimitPerPlayer = 20;
+    /// <summary>LastRetrograde 每玩家基础出牌上限。</summary>
+    public const int BaseCardLimitPerPlayer = 30;
+
+    /// <summary>每层装填降低的出牌上限。</summary>
+    public const int CardLimitDecreasePerReload = 4;
+
+    /// <summary>LastRetrograde 每玩家每回合最少可出牌数；避免 SL 多了被锁死。</summary>
+    public const int MinCardLimitPerPlayer = 12;
 
     public static int HpBoost(int playCount, int reloads)
     {
@@ -48,9 +54,9 @@ public static class StarAnonScaling
         return Math.Min(playCount / 50f * reloads, MaxExtraHealPercent);
     }
 
-    public static int CardLimit(int reloads, int playerCount)
+    /// <summary>每个玩家单独计算，不再按人数乘总上限。</summary>
+    public static int CardLimit(int reloads)
     {
-        var perPlayer = Math.Max(MinCardLimitPerPlayer, 44 - reloads * 3);
-        return perPlayer * Math.Max(1, playerCount);
+        return Math.Max(MinCardLimitPerPlayer, BaseCardLimitPerPlayer - reloads * CardLimitDecreasePerReload);
     }
 }

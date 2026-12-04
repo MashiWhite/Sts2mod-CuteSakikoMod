@@ -95,7 +95,7 @@
   "CUTE_SAKIKO_MOD_POWER_ATK_BY_MEMORY_POWER.description": "用[gold]回忆[/gold]填满[gold]手牌[/gold]。回合结束时你不再自动[red]遗忘[/red][gold]回忆[/gold]。",
   "CUTE_SAKIKO_MOD_POWER_ATK_BY_MEMORY_POWER.smartDescription": "回合结束时你不再自动[red]遗忘[/red][gold]回忆[/gold]。",
   "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.title": "最后的逆跳",
-  "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.description": "每回合开始时，额外生命上限数值变为[[color=#FF8899]飞返[/color]打出次数 × 读档次数 / 10]。\n每回合出牌数达到：[(44 - 3×读档次数，至少5) × 玩家数]张时，结束所有玩家回合。\n[color=#FF8899]飞返[/color]计为5张。",
+  "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.description": "每回合开始时，额外生命上限变为 min(飞返打出次数 × 读档次数 / 10, 进阶上限：普通300 / 高进阶100 / 恐惧60)。\n每个玩家单独计算：基础30张，每层读档 -4 张，至少12张；达到上限只结束该玩家的回合。\n飞返计为5张。",
   "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.smartDescription": "每回合开始时，额外生命上限变为：[blue]{ExtraMaxHp}[/blue]\n([color=#FF8899]飞返[/color]打出次数× 读档次数 / 10)\n[color=#FF8899]飞返[/color]打出次数：[blue]{FlybackPlayCount}[/blue]\n读档次数：[blue]{ReloadCount}[/blue]\n本回合剩余出牌数：[blue]{Countdown}[/blue]。",
   "CUTE_SAKIKO_MOD_POWER_RETROGRADE_POWER.title": "逆跳",
   "CUTE_SAKIKO_MOD_POWER_RETROGRADE_POWER.description": "每回合开始时，额外生命上限数值变化为[color=#FF8899]飞返[/color]打出次数 × 读档次数 / 10。\n每回合开始时更新数值。",

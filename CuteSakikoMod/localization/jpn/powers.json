@@ -101,7 +101,7 @@
   "CUTE_SAKIKO_MOD_POWER_ATK_BY_MEMORY_POWER.description": "手札を[gold]メモリー[/gold]で満たす。ターン終了時に自動で[red]忘却[/red]しなくなる。",
   "CUTE_SAKIKO_MOD_POWER_ATK_BY_MEMORY_POWER.smartDescription": "ターン終了時に自動で[red]忘却[/red]しなくなる。",
   "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.title": "最後の逆跳び",
-  "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.description": "毎ターン開始時、追加最大HPが[ [color=#FF8899]フライバック[/color]プレイ回数 × リロード回数 / 10 ]になる。\n毎ターンのプレイ枚数が[ (44 - 3×リロード回数、最低5) × プレイヤー数 ]に達すると、全プレイヤーのターンを終了する。\n[color=#FF8899]フライバック[/color]は5枚としてカウントされる。",
+  "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.description": "毎ターン開始時、追加最大HPが min(フライバック打出回数 × リロード回数 / 10、上限：通常300 / 高難度100 / 恐怖60)になる。\n各プレイヤーごとに計算：基本30枚、リロード1回につき-4枚、最低12枚。上限に達するとそのプレイヤーのターンだけ終了する。\nフライバックは5枚として数える。",
   "CUTE_SAKIKO_MOD_POWER_LAST_RETROGRADE_POWER.smartDescription": "毎ターン開始時、追加最大HP：[blue]{ExtraMaxHp}[/blue]\n( [color=#FF8899]フライバック[/color]プレイ回数 × リロード回数 / 10 )\n[color=#FF8899]フライバック[/color]プレイ回数：[blue]{FlybackPlayCount}[/blue]\nリロード回数：[blue]{ReloadCount}[/blue]\n今ターンの残りプレイ枚数：[blue]{Countdown}[/blue]。",
   "CUTE_SAKIKO_MOD_POWER_RETROGRADE_POWER.title": "逆跳び",
   "CUTE_SAKIKO_MOD_POWER_RETROGRADE_POWER.description": "毎ターン開始時、追加最大HPが[color=#FF8899]フライバック[/color]プレイ回数 × リロード回数 / 10 に変化する。\n毎ターン開始時に数値が更新される。",
