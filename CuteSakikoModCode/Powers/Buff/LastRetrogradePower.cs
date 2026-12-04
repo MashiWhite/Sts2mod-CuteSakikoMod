@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Reflection;
 using CuteSakikoMod.CuteSakikoModCode.Cards.Mod.Event;
 using CuteSakikoMod.CuteSakikoModCode.Singletons;
@@ -12,6 +12,8 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Combat.Ui.ExtraCornerAmountLabels;
+
+using CuteSakikoMod.CuteSakikoModCode.Systems;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 
@@ -151,7 +153,7 @@ public sealed class LastRetrogradePower : CuteSakikoModPower,
     private int GetTotalLimit()
     {
         var reloads = FlybackManager.GetReloadCount();
-        var basePerPlayer = Math.Max(5, 44 - reloads * 3);
+        var basePerPlayer = Math.Max(StarAnonScaling.MinCardLimitPerPlayer, 44 - reloads * 3);
         var playerCount = Owner?.CombatState?.Players.Count ?? 1;
         return basePerPlayer * playerCount;
     }
@@ -191,7 +193,7 @@ public sealed class LastRetrogradePower : CuteSakikoModPower,
     {
         var playCount = FlybackManager.Instance?.TotalPlayCount ?? 0;
         var reloads = FlybackManager.GetReloadCount();
-        return (int)(playCount * (float)reloads / 10);
+        return StarAnonScaling.HpBoost(playCount, reloads);
     }
 
     public async Task RefreshHpBoost()
