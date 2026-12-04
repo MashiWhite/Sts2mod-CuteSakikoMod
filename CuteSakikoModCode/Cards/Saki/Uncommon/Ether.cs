@@ -1,4 +1,4 @@
-﻿using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
+using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -23,7 +23,8 @@ public class Ether() : CuteSakikoModCard(2, CardType.Power, CardRarity.Uncommon,
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         // 施加能力（层数为1，但能力内部为 Single，再次施加会被忽略或覆盖）
-        await PowerCmd.Apply<EtherPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<EtherPower>(choiceContext, Owner.Creature,
+            DynamicVars["EtherPower"].IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

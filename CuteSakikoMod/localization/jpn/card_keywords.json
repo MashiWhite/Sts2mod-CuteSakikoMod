@@ -1,4 +1,6 @@
 {
+  "CUTE_SAKIKO_MOD_KEYWORD_ROLE.title": "役",
+  "CUTE_SAKIKO_MOD_KEYWORD_ROLE.description": "怪物から学んだ役。[color=#779977]脚本山札[/color]でのみ確認できる。",
   "CUTE_SAKIKO_MOD_KEYWORD_CHORD.title": "コード",
   "CUTE_SAKIKO_MOD_KEYWORD_CHORD.description": "戦闘開始時、自動的に除去され、一時的な追加[gold]コード[/gold]スロットを得る。\n重複した[gold]コード[/gold]カードを持っている場合、戦闘開始時に直接[gold]演奏[/gold]される。",
   "CUTE_SAKIKO_MOD_KEYWORD_NOTEIFY.title": "音符効果",
@@ -143,5 +145,9 @@
   "CUTE_SAKIKO_MOD_HEKITENBANSOUCHORD.description": "すべての味方の[red]脆弱[/red]を[blue]{0}[/blue]の[img]CuteSakikoMod/images/ui/text/text_dexterity.png[/img]に、[red]弱体[/red]を[blue]{0}[/blue]の[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]に変換する。",
   "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.title": "植える",
   "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.description": "植え込みの山では、1ターンごとに1段階成長する。",
-  "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.full": "植え込みの山では、1ターンごとに1段階成長する。\n[gold]植え込みスロット[/gold]上限：[blue]{Slots}[/blue]。"
+  "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.full": "植え込みの山では、1ターンごとに1段階成長する。\n[gold]植え込みスロット[/gold]上限：[blue]{Slots}[/blue]。",
+  "CUTE_SAKIKO_MOD_KEYWORD_REMOVE.title": "除去",
+  "CUTE_SAKIKO_MOD_KEYWORD_REMOVE.description": "このカードを[gold]デッキ[/gold]から永久に除去する。",
+  "CUTE_SAKIKO_MOD_KEYWORD_OBSERVE.title": "観察",
+  "CUTE_SAKIKO_MOD_KEYWORD_OBSERVE.description": "敵1体を観察する：その敵の意図がこの戦闘中あなたの[gold]役[/gold]として記録される。"
 }

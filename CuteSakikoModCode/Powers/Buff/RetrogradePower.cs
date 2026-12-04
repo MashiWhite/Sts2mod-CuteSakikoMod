@@ -9,6 +9,8 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 
+using CuteSakikoMod.CuteSakikoModCode.Systems;
+
 namespace CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 
 public sealed class RetrogradePower : CuteSakikoModPower
@@ -93,7 +95,7 @@ public sealed class RetrogradePower : CuteSakikoModPower
     {
         var playCount = FlybackManager.Instance?.TotalPlayCount ?? 0;
         var reloads = FlybackManager.GetReloadCount();
-        return (int)(playCount * (float)reloads / 10); // 整数除法，向下取整
+        return StarAnonScaling.HpBoost(playCount, reloads);
     }
 
     public async Task RefreshHpBoost()

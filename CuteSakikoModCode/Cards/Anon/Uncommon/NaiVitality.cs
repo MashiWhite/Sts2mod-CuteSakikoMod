@@ -1,4 +1,4 @@
-﻿using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
+using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -27,7 +27,8 @@ public class NaiVitality() : CuteAnonCard(3, CardType.Power, CardRarity.Uncommon
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         TriggerBanter();
-        await PowerCmd.Apply<NaiVitalityPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<NaiVitalityPower>(choiceContext, Owner.Creature,
+            DynamicVars["Energy"].IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
