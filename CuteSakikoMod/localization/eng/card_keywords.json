@@ -1,4 +1,6 @@
 {
+  "CUTE_SAKIKO_MOD_KEYWORD_ROLE.title": "Role",
+  "CUTE_SAKIKO_MOD_KEYWORD_ROLE.description": "A role learned from monsters. Only viewable in the [color=#779977]Script pile[/color].",
   "CUTE_SAKIKO_MOD_KEYWORD_CHORD.title": "Chord",
   "CUTE_SAKIKO_MOD_KEYWORD_CHORD.description": "At the start of combat, automatically removed and gain a temporary extra [gold]Chord[/gold] slot.\nHaving duplicate [gold]Chord[/gold] cards will cause them to be directly [gold]Performed[/gold] at the start of combat.",
   "CUTE_SAKIKO_MOD_KEYWORD_NOTEIFY.title": "Note Effects",
@@ -143,5 +145,9 @@
   "CUTE_SAKIKO_MOD_HEKITENBANSOUCHORD.description": "Convert all allies' [red]Vulnerable[/red] into [blue]{0}[/blue] [img]CuteSakikoMod/images/ui/text/text_dexterity.png[/img], and [red]Weak[/red] into [blue]{0}[/blue] [img]CuteSakikoMod/images/ui/text/text_strength.png[/img].",
   "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.title": "Planting",
   "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.description": "In the Planting pile, grows 1 stage every turn.",
-  "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.full": "In the Planting pile, grows 1 stage every turn.\n[gold]Planting slots[/gold]: [blue]{Slots}[/blue]."
+  "CUTE_SAKIKO_MOD_KEYWORD_PLANTING.full": "In the Planting pile, grows 1 stage every turn.\n[gold]Planting slots[/gold]: [blue]{Slots}[/blue].",
+  "CUTE_SAKIKO_MOD_KEYWORD_REMOVE.title": "Remove",
+  "CUTE_SAKIKO_MOD_KEYWORD_REMOVE.description": "Permanently remove this card from your [gold]deck[/gold].",
+  "CUTE_SAKIKO_MOD_KEYWORD_OBSERVE.title": "Observe",
+  "CUTE_SAKIKO_MOD_KEYWORD_OBSERVE.description": "Observe an enemy: its intents this combat are recorded as your [gold]roles[/gold]."
 }

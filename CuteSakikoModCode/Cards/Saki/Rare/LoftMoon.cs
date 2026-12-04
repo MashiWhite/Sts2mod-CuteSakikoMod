@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
@@ -18,7 +18,7 @@ public class LoftMoon() : CuteSakikoModCard(0, CardType.Skill, CardRarity.Rare, 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PlayerCmd.GainEnergy(2, Owner);
+        await PlayerCmd.GainEnergy(DynamicVars["Energy"].IntValue, Owner);
     }
 
     public override bool ShouldDie(Creature creature)
