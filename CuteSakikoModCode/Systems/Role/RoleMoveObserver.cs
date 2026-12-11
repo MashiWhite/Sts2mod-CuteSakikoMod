@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using CuteSakikoMod.CuteSakikoModCode.CardPiles;
@@ -46,7 +46,16 @@ public static class RoleMoveObserver
             HealAmount = current.HealAmount + effects.HealAmount,
             HealPercent = current.HealPercent || effects.HealPercent,
             TemporaryBuffs = current.TemporaryBuffs || effects.TemporaryBuffs,
-            BuffTarget = effects.BuffTarget
+            BuffTarget = effects.BuffTarget,
+            PlantRandom = current.PlantRandom + effects.PlantRandom,
+            PlantUpgraded = current.PlantUpgraded || effects.PlantUpgraded,
+            RetainHand = current.RetainHand || effects.RetainHand,
+            UpgradeHandOnUpgrade = current.UpgradeHandOnUpgrade || effects.UpgradeHandOnUpgrade,
+            DrawCards = current.DrawCards + effects.DrawCards,
+            DrawCardsUpgraded = Math.Max(current.DrawCardsUpgraded, effects.DrawCardsUpgraded),
+            GainEnergy = current.GainEnergy + effects.GainEnergy,
+            HardToKill = current.HardToKill + effects.HardToKill,
+            HardToKillUpgraded = Math.Max(current.HardToKillUpgraded, effects.HardToKillUpgraded)
         };
         Observed[key] = merged;
         if (merged == new RoleEffects()) return;
@@ -103,7 +112,7 @@ public static class RoleMoveObserver
     {
         var monsterKey = RoleCatalog.NormalizeMoveKey(monster.Id.Entry);
         var moveKey = RoleCatalog.NormalizeMoveKey(move.Id);
-        return RoleCatalog.All.FirstOrDefault(r =>
+        return RoleCatalog.MonsterRoles.FirstOrDefault(r =>
             RoleCatalog.NormalizeMoveKey(r.MonsterName) == monsterKey &&
             RoleCatalog.NormalizeMoveKey(r.MoveName) == moveKey);
     }

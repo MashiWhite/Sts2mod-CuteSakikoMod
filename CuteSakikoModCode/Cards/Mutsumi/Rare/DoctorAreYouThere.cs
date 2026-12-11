@@ -39,8 +39,8 @@ public class DoctorAreYouThere() : CuteMutsumiCard(2, CardType.Skill, CardRarity
         if (combatState == null) return;
 
         var known = RoleStorage.GetRoles(Owner);
-        var candidates = RoleCatalog.All.Where(r => !known.Contains(r.RoleId)).ToList();
-        if (candidates.Count == 0) candidates = RoleCatalog.All.ToList();
+        var candidates = RoleCatalog.RandomPool.Where(r => !known.Contains(r.RoleId)).ToList();
+        if (candidates.Count == 0) candidates = RoleCatalog.RandomPool.ToList();
 
         var rng = Owner.RunState.Rng.CombatCardSelection;
         var picks = candidates.OrderBy(_ => rng.NextInt(1_000_000)).Take(3).ToList();

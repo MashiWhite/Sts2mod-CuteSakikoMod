@@ -111,8 +111,11 @@ public sealed class ScriptCardPile
             foreach (var roleId in roleIds)
             {
                 if (!seen.Add(roleId)) continue;
+                // 本场战斗被暂时移除的角色不补回（否则回合开始时重新填充会把它们带回来）。
+                if (RoleStorage.IsRemovedForCombat(player, roleId)) continue;
                 var card = player.RunState.CreateCard(template, player);
                 if (card is RoleCard role) role.SyncRole(roleId);
+                ApplyUpgrade(card, RoleStorage.IsRoleUpgraded(player, roleId));
                 pile.AddInternal(card);
             }
 
@@ -128,14 +131,23 @@ public sealed class ScriptCardPile
         }
     }
 
-    /// <summary>移除一张角色卡（临时观察用；战斗结束调用）。</summary>
-    public static void RemoveRoleCard(Player player, string roleId)
+    /// <summary>
+    ///     移除一张角色卡。默认通知扮演系统做回退（正在扮演的角色牌消失 → 立刻失去扮演效果）；
+    ///     战斗结束清理临时角色时传 <paramref name="notifyRoleSystem" /> = false。
+    /// </summary>
+    public static void RemoveRoleCard(Player player, string roleId, bool notifyRoleSystem = true)
     {
         var pile = Get(player);
         if (pile == null) return;
+        var removed = false;
         foreach (var card in pile.Cards.OfType<RoleCard>().Where(c => c.RoleId == roleId).ToList())
+        {
             pile.RemoveInternal(card, true);
+            removed = true;
+        }
         pile.InvokeCardAddFinished();
+        if (removed && notifyRoleSystem)
+            _ = RoleActivation.OnRoleCardRemoved(player, roleId);
     }
     public static void Clear()
     {
@@ -147,11 +159,20 @@ public sealed class ScriptCardPile
     }
 
     /// <summary>解析器观察到新角色时，往剧本堆补一张角色卡。</summary>
-    public static void AddRoleCard(Player player, string roleId)
+    public static void AddRoleCard(Player player, string roleId, bool upgraded = false)
     {
         var pile = Get(player);
         if (pile == null) return;
-        if (pile.Cards.OfType<RoleCard>().Any(c => c.RoleId == roleId)) return;
+        if (RoleStorage.IsRemovedForCombat(player, roleId)) return;
+
+        var existing = pile.Cards.OfType<RoleCard>().FirstOrDefault(c => c.RoleId == roleId);
+        if (existing != null)
+        {
+            // 已经有一张在堆里：升级请求只把现有卡升级，不重复加卡。
+            ApplyUpgrade(existing, upgraded);
+            if (upgraded) RolePortraitRenderer.RefreshRoleCards(player);
+            return;
+        }
 
         var targetPool = ModelDb.AllCardPools
             .OfType<CuteSakikoTokenCardPool>()
@@ -161,9 +182,19 @@ public sealed class ScriptCardPile
 
         var card = player.RunState.CreateCard(template, player);
         if (card is RoleCard role) role.SyncRole(roleId);
+        ApplyUpgrade(card, upgraded);
         pile.AddInternal(card);
         pile.InvokeCardAddFinished();
         _ = RolePortraitRenderer.EnsureForRoles(player);
+    }
+
+    /// <summary>角色卡升级：升级后刷新描述（升级版效果文案由 RoleDef.EffectTextUpgraded 提供）。</summary>
+    private static void ApplyUpgrade(CardModel card, bool upgraded)
+    {
+        if (!upgraded || card.IsUpgraded || !card.IsUpgradable) return;
+        card.UpgradeInternal();
+        card.FinalizeUpgradeInternal();
+        if (card is RoleCard role) role.RefreshRoleText();
     }
     [HarmonyPatch(typeof(NModCardPileButton), nameof(NModCardPileButton.Initialize))]
     private static class ButtonInitializePatch

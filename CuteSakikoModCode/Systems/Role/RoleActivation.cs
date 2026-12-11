@@ -1,19 +1,23 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using CuteSakikoMod.CuteSakikoModCode.CardPiles;
+using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Planting;
+using CuteSakikoMod.CuteSakikoModCode.Monsters.Normal;
 using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Role;
 using CuteSakikoMod.CuteSakikoModCode.Systems;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -38,6 +42,8 @@ public static class RoleActivation
     {
         public string Kind = "";
         public int Amount;
+        /// <summary>施加前该能力的层数；-1 = 之前没有。用于扮演结束时恢复。</summary>
+        public int PreviousAmount = -1;
     }
 
     private sealed class AlliedBuff
@@ -110,6 +116,54 @@ public static class RoleActivation
         {
             Log.Warn($"[RoleActivation] ActNow failed: {ex.Message}");
         }
+    }
+
+    /// <summary>
+    ///     剧本堆里的角色牌消失（如被「我不想看到你的脸」暂时移除）时的回退：
+    ///     若正是本回合正在扮演的角色，立刻收掉它给的临时 Buff / 敌人 Debuff 和召唤物，
+    ///     但**不**自动扮演下一个角色；本回合不再结算，下一次回合开始才重新选角色。
+    /// </summary>
+    public static async Task OnRoleCardRemoved(Player? player, string roleId)
+    {
+        try
+        {
+            if (player?.Creature == null || string.IsNullOrEmpty(roleId)) return;
+            var combatState = player.Creature.CombatState;
+            if (combatState == null) return;
+
+            var state = GetState(player, combatState);
+            if (state.RoleId == roleId)
+            {
+                await RemoveTemporaryBuffs(player, state);
+                await RemoveEnemyDebuffs(player, combatState, state);
+                state.RoleId = "";
+                // 保持 LastRound 为当前回合：保证本回合不会再自动挑选下一个角色。
+                state.LastRound = combatState.RoundNumber;
+                SaveState(player, state);
+            }
+
+            await RemoveDollForRole(player, roleId);
+            RolePortraitRenderer.RefreshRoleCards(player);
+        }
+        catch (Exception ex)
+        {
+            Log.Warn($"[RoleActivation] OnRoleCardRemoved failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>召唤类角色的玩偶仍在沿用这个角色时一并撤掉，避免角色牌没了玩偶还在演。</summary>
+    private static async Task RemoveDollForRole(Player player, string roleId)
+    {
+        if (RoleCatalog.Get(roleId)?.IsSummon != true) return;
+
+        var doll = player.PlayerCombatState?.GetPet<MortisDoll>();
+        if (doll == null || !doll.IsAlive) return;
+        if (doll.GetPower<MortisDollRolePower>()?.RoleId != roleId) return;
+
+        await CreatureCmd.Kill(doll);
+
+        if (player.Creature?.GetPower<MortisDollLinkPower>() is { } link)
+            await PowerCmd.Remove(link);
     }
 
     /// <summary>开局时就把角色和剧本堆准备好（不用等进战斗）。</summary>
@@ -192,9 +246,10 @@ public static class RoleActivation
             foreach (var part in buffsData.Split(';', StringSplitOptions.RemoveEmptyEntries))
             {
                 var bits = part.Split(':');
-                if (bits.Length != 2) continue;
+                if (bits.Length < 2) continue;
                 if (!int.TryParse(bits[1], out var amount) || amount <= 0) continue;
-                state.Buffs.Add(new AppliedBuff { Kind = bits[0], Amount = amount });
+                var previous = bits.Length >= 3 && int.TryParse(bits[2], out var prev) ? prev : -1;
+                state.Buffs.Add(new AppliedBuff { Kind = bits[0], Amount = amount, PreviousAmount = previous });
             }
         }
         else
@@ -230,7 +285,9 @@ public static class RoleActivation
     {
         RoleStorage.SetActing(player, state.RoleId, 0, 0, 0);
         RoleStorage.SetBuffs(player, string.Join(";",
-            state.Buffs.Select(b => $"{b.Kind}:{b.Amount}")));
+            state.Buffs.Select(b => b.PreviousAmount >= 0
+                ? $"{b.Kind}:{b.Amount}:{b.PreviousAmount}"
+                : $"{b.Kind}:{b.Amount}")));
         RoleStorage.SetDebuffs(player, string.Join(";",
             state.Debuffs.Select(d => $"{d.CombatId}:{d.Kind}:{d.Amount}")));
     }
@@ -247,7 +304,17 @@ public static class RoleActivation
         }
         else
         {
-            var roles = RoleStorage.GetRoles(player);
+            // 本场战斗被「我不想看到你的脸」暂时移除的角色不再参与自动扮演；
+            // 剧本堆里已经没有卡的角色也不选（避免选到没有卡面的角色、伤害因 roleCard==null 不结算）。
+            var roles = RoleStorage.GetRoles(player)
+                .Where(r => !RoleStorage.IsRemovedForCombat(player, r))
+                .ToList();
+            var pileRoleIds = ScriptCardPile.Get(player)?.Cards.OfType<RoleCard>()
+                .Select(c => c.RoleId)
+                .Where(id => !string.IsNullOrEmpty(id))
+                .ToHashSet();
+            if (pileRoleIds is { Count: > 0 })
+                roles = roles.Where(pileRoleIds.Contains).ToList();
             if (roles.Count > 0)
             {
                 var next = player.RunState.Rng.UpFront.NextItem(roles) ?? "";
@@ -342,6 +409,121 @@ public static class RoleActivation
             var amount = (int)Math.Ceiling(lost * 0.1m);
             if (amount > 0) await CreatureCmd.Heal(player.Creature, amount);
         }
+
+        if (e.PlantRandom > 0)
+            await PlantRandomCards(player, e.PlantRandom, e.PlantUpgraded || roleCard?.IsUpgraded == true);
+
+        if (e.RetainHand)
+        {
+            var before = player.Creature.GetPower<RetainHandPower>()?.Amount ?? 0;
+            await PowerCmd.Apply<RetainHandPower>(ctx, player.Creature, 1m, player.Creature, roleCard);
+            var after = player.Creature.GetPower<RetainHandPower>()?.Amount ?? 0;
+            if (after > before)
+                state.Buffs.Add(new AppliedBuff
+                {
+                    Kind = "RETAIN",
+                    Amount = after - before,
+                    PreviousAmount = before
+                });
+        }
+
+        if (e.UpgradeHandOnUpgrade && roleCard?.IsUpgraded == true)
+            UpgradeHandCards(player);
+
+        if (e.DrawCards > 0)
+        {
+            var draws = roleCard?.IsUpgraded == true && e.DrawCardsUpgraded > 0
+                ? e.DrawCardsUpgraded
+                : e.DrawCards;
+            await CardPileCmd.Draw(ctx, draws, player);
+        }
+
+        if (e.GainEnergy > 0)
+            await PlayerCmd.GainEnergy(e.GainEnergy, player);
+
+        if (e.HardToKill > 0 || e.HardToKillUpgraded > 0)
+        {
+            var amount = roleCard?.IsUpgraded == true && e.HardToKillUpgraded > 0
+                ? e.HardToKillUpgraded
+                : e.HardToKill;
+            if (amount > 0)
+            {
+                // 难以灭杀是「单次伤害上限」buff：层数越低越强，重复扮演取更优值，不叠成更弱的层数。
+                var existing = player.Creature.GetPower<HardToKillPower>();
+                var before = existing?.Amount ?? 0;
+                var applied = false;
+                if (existing == null)
+                {
+                    await PowerCmd.Apply<HardToKillPower>(
+                        ctx, player.Creature, amount, player.Creature, roleCard);
+                    applied = true;
+                }
+                else if (existing.Amount > amount)
+                {
+                    existing.SetAmount(amount);
+                    applied = true;
+                }
+
+                // 已有更强（更低）的层数时不覆盖，也不登记回退。
+                if (applied)
+                    state.Buffs.Add(new AppliedBuff
+                    {
+                        Kind = "H2K",
+                        Amount = amount,
+                        PreviousAmount = before
+                    });
+            }
+        }
+    }
+
+    /// <summary>升级手牌中的所有可升级牌；角色卡升级版专用。</summary>
+    private static void UpgradeHandCards(Player player)
+    {
+        var hand = PileType.Hand.GetPile(player);
+        if (hand == null) return;
+        foreach (var card in hand.Cards.ToList())
+        {
+            if (!card.IsUpgradable) continue;
+            // 自动扮演不弹升级预览，避免回合开始时连续弹卡。
+            CardCmd.Upgrade(card, CardPreviewStyle.None);
+        }
+    }
+
+    /// <summary>
+    ///     随机种植：动态检索所有 <see cref="PlantingCardBase" />（黄瓜、茄子及未来植物），
+    ///     逐个新建、按需升级，再放进种植堆。种植槽不足时整次跳过。
+    /// </summary>
+    private static async Task PlantRandomCards(Player player, int count, bool upgraded)
+    {
+        if (count <= 0 || !PlantingCardPile.CanPlant(player, count)) return;
+
+        var pool = ModelDb.AllCardPools
+            .SelectMany(p => p.AllCards)
+            .Where(c => c is PlantingCardBase)
+            .GroupBy(c => c.Id)
+            .Select(g => g.First())
+            .ToList();
+        if (pool.Count == 0) return;
+
+        var pileType = PlantingCardPile.GetPileType();
+        var plantedTurn = player.PlayerCombatState?.TurnNumber ?? 0;
+        for (var i = 0; i < count; i++)
+        {
+            var template = player.RunState.Rng.CombatCardSelection.NextItem(pool);
+            if (template == null) break;
+
+            var card = player.RunState.CreateCard(template, player);
+            if (upgraded && card.IsUpgradable)
+            {
+                card.UpgradeInternal();
+                card.FinalizeUpgradeInternal();
+            }
+
+            if (card is PlantingCardBase plant)
+                plant.PlantedTurn = plantedTurn;
+
+            await CardPileCmd.AddGeneratedCardToCombat(card, pileType, player);
+        }
     }
 
     private static async Task ApplyDebuff<T>(
@@ -435,6 +617,22 @@ public static class RoleActivation
                 {
                     var take = Math.Min(player.Creature.GetPower<ThornsPower>()?.Amount ?? 0, buff.Amount);
                     if (take > 0) await PowerCmd.Apply<ThornsPower>(ctx, player.Creature, -take, player.Creature, null);
+                    break;
+                }
+                case "H2K":
+                {
+                    var power = player.Creature.GetPower<HardToKillPower>();
+                    if (power == null) break;
+                    if (buff.PreviousAmount > 0) power.SetAmount(buff.PreviousAmount);
+                    else await PowerCmd.Remove(power);
+                    break;
+                }
+                case "RETAIN":
+                {
+                    var power = player.Creature.GetPower<RetainHandPower>();
+                    if (power == null) break;
+                    if (buff.PreviousAmount > 0) power.SetAmount(buff.PreviousAmount);
+                    else await PowerCmd.Remove(power);
                     break;
                 }
             }

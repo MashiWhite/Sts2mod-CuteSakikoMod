@@ -15,6 +15,16 @@ public enum BuffTargetKind
     SelfAndAllies
 }
 
+/// <summary>
+///     角色来源：Monster = 怪物意图角色，可进入随机池；
+///     Token = 专用角色，只能由遗物 / 能力 / 卡牌按 roleId 显式加入剧本堆，随机池不会抽到。
+/// </summary>
+public enum RoleKind
+{
+    Monster,
+    Token
+}
+
 public sealed record RoleEffects(
     int Damage = 0,
     int Hits = 1,
@@ -29,7 +39,16 @@ public sealed record RoleEffects(
     int HealAmount = 0,
     bool HealPercent = false,
     bool TemporaryBuffs = false,
-    BuffTargetKind BuffTarget = BuffTargetKind.SelfAndAllies);
+    BuffTargetKind BuffTarget = BuffTargetKind.SelfAndAllies,
+    int PlantRandom = 0,
+    bool PlantUpgraded = false,
+    bool RetainHand = false,
+    bool UpgradeHandOnUpgrade = false,
+    int DrawCards = 0,
+    int DrawCardsUpgraded = 0,
+    int GainEnergy = 0,
+    int HardToKill = 0,
+    int HardToKillUpgraded = 0);
 
 /// <summary>角色条目：怪物 + 意图 + 效果文案 + 可执行效果。卡面 owner 用怪物图；召唤意图用 both。</summary>
 public sealed record RoleDef(
@@ -40,10 +59,13 @@ public sealed record RoleDef(
     string? SecondMonsterName = null,
     bool IsSummon = false,
     RoleEffects? Effects = null,
-    string? MoveId = null)
+    string? MoveId = null,
+    RoleKind Kind = RoleKind.Monster,
+    string? TitleOverride = null,
+    string? EffectTextUpgraded = null)
 {
     /// <summary>标题用游戏内本地化：怪物名取 monsters.&lt;ID&gt;.name，意图名取 moves.&lt;ID&gt;.title；取不到才回退。</summary>
-    public string Title => $"『{RoleCatalog.LocalizedMonsterName(MonsterName)}』的{RoleCatalog.LocalizedMoveName(MonsterName, MoveId, MoveName)}";
+    public string Title => TitleOverride ?? $"『{RoleCatalog.LocalizedMonsterName(MonsterName)}』的{RoleCatalog.LocalizedMoveName(MonsterName, MoveId, MoveName)}";
     public RoleEffects EffectData => Effects ?? new RoleEffects();
 
     /// <summary>卡面文件名：同一怪物的不同意图共用一张 owner 图。</summary>
@@ -51,13 +73,35 @@ public sealed record RoleDef(
 }
 
 /// <summary>
-///     42 条角色池（base Act 1 28 + mod Weak 5 14）。
+///     42 条怪物角色（base Act 1 28 + mod Weak 5 14）+ 4 条专属 Token 角色。
 ///     一层只是初始填充；全怪物/其他 Act/其他 mod 后续再加。
 /// </summary>
 public static class RoleCatalog
 {
     public static readonly IReadOnlyList<RoleDef> All =
     [
+        // ---- 专属 Token 角色：只能由 GrantTokenRole 显式加入 ----
+        new("MUTSUMI_TOKEN", "MUTSUMI", "小睦", "随机种植1张植物牌。",
+            Effects: new(PlantRandom: 1),
+            Kind: RoleKind.Token,
+            TitleOverride: "『小睦』",
+            EffectTextUpgraded: "随机种植1张升级版植物牌。"),
+        new("ELEGANT_CHILD", "ELEGANT_CHILD", "优雅的孩子", "本回合保留你的手牌。扮演结束时失去。",
+            Effects: new(RetainHand: true, UpgradeHandOnUpgrade: true),
+            Kind: RoleKind.Token,
+            TitleOverride: "『优雅的孩子』",
+            EffectTextUpgraded: "本回合保留你的手牌，并升级手牌中的牌。扮演结束时失去。"),
+        new("DINING_ETIQUETTE", "DINING_ETIQUETTE", "餐桌的礼仪", "抽1张牌，获得1点能量。",
+            Effects: new(DrawCards: 1, DrawCardsUpgraded: 2, GainEnergy: 1),
+            Kind: RoleKind.Token,
+            TitleOverride: "『餐桌的礼仪』",
+            EffectTextUpgraded: "抽2张牌，获得1点能量。"),
+        new("BUG_CATCHER", "BUG_CATCHER", "喜欢抓小虫子", "获得10层难以灭杀。扮演结束时失去。",
+            Effects: new(HardToKill: 10, HardToKillUpgraded: 7),
+            Kind: RoleKind.Token,
+            TitleOverride: "『喜欢抓小虫子』",
+            EffectTextUpgraded: "获得7层难以灭杀。扮演结束时失去。"),
+
         // ---- base Act 1：特殊 7 ----
         new("FLYCONID_VULNERABLE_SPORES", "FLYCONID", "Vulnerable Spores", "给予所有敌人 2 层易伤。扮演结束时失去。",
             Effects: new(Vulnerable: 2)),
@@ -141,6 +185,19 @@ public static class RoleCatalog
         (ById.TryGetValue(roleId, out var role) || ObservedRoles.TryGetValue(roleId, out role))
             ? role
             : null;
+
+    /// <summary>怪物意图角色：可进入随机池。</summary>
+    public static IEnumerable<RoleDef> MonsterRoles => All.Where(r => r.Kind == RoleKind.Monster);
+
+    /// <summary>专用角色：只能由遗物 / 能力 / 卡牌按 roleId 显式加入剧本堆。</summary>
+    public static IEnumerable<RoleDef> TokenRoles => All.Where(r => r.Kind == RoleKind.Token);
+
+    /// <summary>随机选角池：只含 Monster，Token 永远不进随机。</summary>
+    public static IEnumerable<RoleDef> RandomPool => MonsterRoles;
+
+    public static bool IsRandomEligible(string roleId) => Get(roleId)?.Kind == RoleKind.Monster;
+
+    public static bool IsTokenRole(string roleId) => Get(roleId)?.Kind == RoleKind.Token;
 
     /// <summary>按角色里存的怪物名找模型：先精确匹配 Id.Entry，再按归一化后缀匹配（mod 怪物 ID 带前缀）。</summary>
     public static MonsterModel? FindMonster(string monsterName)
@@ -264,10 +321,10 @@ public static class RoleCatalog
         return new string(name.Where(char.IsLetterOrDigit).ToArray()).ToUpperInvariant();
     }
 
-    /// <summary>开局随机 5 条；同怪不同意图允许；条目唯一。</summary>
+    /// <summary>开局随机 5 条；同怪不同意图允许；条目唯一。只从 Monster 池抽。</summary>
     public static IReadOnlyList<RoleDef> RollStarting(int count = 5, Random? rng = null)
     {
         rng ??= Random.Shared;
-        return All.OrderBy(_ => rng.Next()).Take(count).ToList();
+        return RandomPool.OrderBy(_ => rng.Next()).Take(count).ToList();
     }
 }

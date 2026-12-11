@@ -33,7 +33,7 @@ public class NonexistentScript() : CuteMutsumiCard(2, CardType.Power, CardRarity
     private void LearnFromEveryMonster()
     {
         var known = RoleStorage.GetRoles(Owner);
-        var pool = RoleCatalog.All.Where(r => !known.Contains(r.RoleId)).ToList();
+        var pool = RoleCatalog.RandomPool.Where(r => !known.Contains(r.RoleId)).ToList();
         if (pool.Count == 0) return;
 
         var pick = Owner.RunState.Rng.UpFront.NextItem(pool);

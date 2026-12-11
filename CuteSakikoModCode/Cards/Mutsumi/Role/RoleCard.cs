@@ -40,8 +40,14 @@ public sealed class RoleCard : ModCardTemplate
     [SavedProperty]
     public string RoleId { get; set; } = "";
 
-    public override string Title =>
-        RoleCatalog.Get(RoleId)?.Title ?? LocOr(DefaultTitleKey, FallbackTitle);
+    public override string Title
+    {
+        get
+        {
+            var title = RoleCatalog.Get(RoleId)?.Title ?? LocOr(DefaultTitleKey, FallbackTitle);
+            return IsUpgraded ? title + "+" : title;
+        }
+    }
 
     public override IEnumerable<CardKeyword> CanonicalKeywords
     {
@@ -95,7 +101,7 @@ public sealed class RoleCard : ModCardTemplate
                 text.StringValue = expected;
         }
     }
-    private static string EffectTextOrDefault(string roleId)
+    private string EffectTextOrDefault(string roleId)
     {
         var role = RoleCatalog.Get(roleId);
         if (role == null)
@@ -113,7 +119,10 @@ public sealed class RoleCard : ModCardTemplate
             return string.Format(template, mortis, target);
         }
 
-        return RoleEffectText.Goldify(role.EffectText);
+        var text = IsUpgraded && !string.IsNullOrWhiteSpace(role.EffectTextUpgraded)
+            ? role.EffectTextUpgraded
+            : role.EffectText;
+        return RoleEffectText.Goldify(text);
     }
 
     private static string LocOr(string key, string fallback)

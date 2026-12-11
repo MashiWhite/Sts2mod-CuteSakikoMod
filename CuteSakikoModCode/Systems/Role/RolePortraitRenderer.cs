@@ -53,6 +53,8 @@ public static class RolePortraitRenderer
         if (string.IsNullOrEmpty(roleId) || Cache.ContainsKey(roleId)) return;
         var role = RoleCatalog.Get(roleId);
         if (role == null) return;
+        // Token 角色用静态卡面，没有怪物模型可渲染。
+        if (role.Kind == RoleKind.Token) return;
         try
         {
             await RenderRole(role);
@@ -73,6 +75,8 @@ public static class RolePortraitRenderer
                 if (Cache.ContainsKey(roleId)) continue;
                 var role = RoleCatalog.Get(roleId);
                 if (role == null) continue;
+                // Token 角色用静态卡面，跳过动态渲染，避免 5 次重试等待。
+                if (role.Kind == RoleKind.Token) continue;
 
                 try
                 {
@@ -84,7 +88,10 @@ public static class RolePortraitRenderer
                 }
             }
 
-            var missing = RoleStorage.GetRoles(player).Where(id => !Cache.ContainsKey(id)).ToList();
+            var missing = RoleStorage.GetRoles(player)
+                .Where(id => !Cache.ContainsKey(id))
+                .Where(id => RoleCatalog.Get(id)?.Kind != RoleKind.Token)
+                .ToList();
             if (missing.Count == 0) break;
 
             Node? host = (Node?)NCombatRoom.Instance ?? (Node?)NGame.Instance;

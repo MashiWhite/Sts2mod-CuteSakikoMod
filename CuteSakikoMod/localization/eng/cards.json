@@ -676,6 +676,15 @@
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.title": "Doctor, Are You There?",
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.description": "Choose 1 of 3 random [gold]Role cards[/gold] to add to your [gold]Script pile[/gold], then immediately act as it.",
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.selectPrompt": "Choose a Role card for the Script pile",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.title": "I Don't Want to See Your Face",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.description": "Choose 1 [gold]Role card[/gold] in your [gold]Script pile[/gold] and temporarily remove it for this combat.",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.selectPrompt": "Choose a Role card from the Script pile",
+  "CUTE_SAKIKO_MOD_CARD_STOP_SAYING_THAT.title": "Stop Saying That!",
+  "CUTE_SAKIKO_MOD_CARD_STOP_SAYING_THAT.description": "Gain {WordBladePower:diff()} [gold]Word Blade[/gold].\nEnd your turn.\nStun for 1 turn.",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_IN.title": "Shut-In",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_IN.description": "Gain {Block:diff()} [gold]Block[/gold].\nAdd a copy with cost 1 and [gold]Exhaust[/gold] to your [gold]discard pile[/gold].",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.title": "What Do You Want?",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "Deal {Damage:diff()} damage.\nIf the enemy intends to attack, deal 1 more hit.\n(Total hits: {TotalHits:diff()})",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.title": "Detached",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {WordBladePower:diff()} stack(s) of [gold]Word Blade[/gold].",
   "CUTE_SAKIKO_MOD_CARD_TURN_INTO_EGGPLANT.title": "Turn Into Eggplant",
@@ -723,5 +732,8 @@
   "CUTE_SAKIKO_MOD_CARD_HANDED_TO_YOU.poolCucumber": "[color=#779977]Mutsumi[/color]'s card pool",
   "CUTE_SAKIKO_MOD_CARD_HANDED_TO_YOU.poolMortis": "[red]Mortis[/red]'s card pool",
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.title": "No Need to Worry Anymore",
-  "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "Wherever this card is, when an ally would take fatal damage, heal them for 50% of their Max HP and fill their [gold]draw pile[/gold] with your [gold]deck[/gold]."
+  "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "Wherever this card is, when an ally would take fatal damage, heal them for 50% of their Max HP and fill their [gold]draw pile[/gold] with your [gold]deck[/gold].",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.title": "Mutsumi Language Model",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "Choose 1 of {Cards:diff()} random [gold]Mutsumi personas[/gold] to add to your [gold]Script pile[/gold] and immediately start acting.\nUpgraded: add the upgraded Role card.\nIf you already own every persona: the normal version has no effect; the upgraded version instead upgrades 1 owned persona card and immediately starts acting.",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "Choose a Mutsumi persona"
 }

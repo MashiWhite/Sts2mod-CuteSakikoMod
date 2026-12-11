@@ -676,6 +676,15 @@
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.title": "先生、いますか？",
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.description": "ランダムな[gold]役カード[/gold]3枚から1枚を選び、[gold]脚本の山[/gold]に加えて即座に演じる。",
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.selectPrompt": "脚本の山に加える役カードを1枚選ぶ",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.title": "あなたの顔なんて見たくない",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.description": "[gold]脚本の山[/gold]から[gold]役カード[/gold]1枚を選び、この戦闘中は一時的に取り除く。",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.selectPrompt": "脚本の山から役カードを1枚選ぶ",
+  "CUTE_SAKIKO_MOD_CARD_STOP_SAYING_THAT.title": "もう言わないで！！！",
+  "CUTE_SAKIKO_MOD_CARD_STOP_SAYING_THAT.description": "[gold]言刃[/gold]を{WordBladePower:diff()}層得る。\nターンを終了する。\n1ターン気絶させる。",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_IN.title": "引きこもり",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_IN.description": "{Block:diff()}の[gold]ブロック[/gold]を得る。\n費用1で[gold]消耗[/gold]を持つ複製1枚を[gold]捨て札[/gold]に加える。",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.title": "何の用？",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "{Damage:diff()}ダメージを与える。\n敵の意図が攻撃の場合、さらに1回ダメージを与える。\n（合計攻撃回数：{TotalHits:diff()}回）",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.title": "傍観",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.description": "{Block:diff()}の[gold]ブロック[/gold]を得る。\n[gold]言刃[/gold]を{WordBladePower:diff()}スタック得る。",
   "CUTE_SAKIKO_MOD_CARD_TURN_INTO_EGGPLANT.title": "変身ナス",
@@ -723,5 +732,8 @@
   "CUTE_SAKIKO_MOD_CARD_HANDED_TO_YOU.poolCucumber": "[color=#779977]睦[/color]のカードプール",
   "CUTE_SAKIKO_MOD_CARD_HANDED_TO_YOU.poolMortis": "[red]モーティス[/red]のカードプール",
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.title": "もう心配しないで",
-  "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "このカードがどこにあっても、味方が致命ダメージを受ける時、その味方のHPを最大HPの50%回復し、その味方の[gold]山札[/gold]をあなたの[gold]デッキ[/gold]で埋める。"
+  "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "このカードがどこにあっても、味方が致命ダメージを受ける時、その味方のHPを最大HPの50%回復し、その味方の[gold]山札[/gold]をあなたの[gold]デッキ[/gold]で埋める。",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.title": "若葉睦言語モデル",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "{Cards:diff()}枚のランダムな[gold]若葉睦の人格[/gold]から1枚を選び、[gold]脚本の山[/gold]に加えて即座に演じる。\nアップグレード後はアップグレード版の役カードを加える。\nすべての人格を所持している場合：通常版は効果なし；アップグレード版は所持している人格カード1枚をアップグレードして即座に演じる。",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "若葉睦の人格を1枚選ぶ"
 }

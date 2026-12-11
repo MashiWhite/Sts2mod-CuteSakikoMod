@@ -676,6 +676,15 @@
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.title": "医生你在吗",
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.description": "从3张随机[gold]角色牌[/gold]中选择1张加入[gold]剧本堆[/gold]，并立即扮演。",
   "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.selectPrompt": "选择1张角色牌加入剧本堆",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.title": "我不想看到你的脸",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.description": "选择1张[gold]剧本堆[/gold]内的[gold]角色牌[/gold]，在本场战斗中暂时移除。",
+  "CUTE_SAKIKO_MOD_CARD_DONT_WANT_TO_SEE_YOUR_FACE.selectPrompt": "选择1张剧本堆内的角色牌",
+  "CUTE_SAKIKO_MOD_CARD_STOP_SAYING_THAT.title": "别再说了！！！",
+  "CUTE_SAKIKO_MOD_CARD_STOP_SAYING_THAT.description": "获得{WordBladePower:diff()}层[gold]言刃[/gold]。\n结束你的回合。\n击晕1回合。",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_IN.title": "自闭",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_IN.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n将1张费用为1、带有[gold]消耗[/gold]的复制品加入[gold]弃牌堆[/gold]。",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.title": "叫我干嘛",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "造成{Damage:diff()}点伤害。\n若敌人意图为攻击，则额外造成1次伤害。\n（总计攻击{TotalHits:diff()}次）",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.title": "置身事外",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n获得{WordBladePower:diff()}层[gold]言刃[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_TURN_INTO_EGGPLANT.title": "变身茄子",
@@ -723,5 +732,8 @@
   "CUTE_SAKIKO_MOD_CARD_HANDED_TO_YOU.poolCucumber": "[color=#779977]小睦[/color]卡池",
   "CUTE_SAKIKO_MOD_CARD_HANDED_TO_YOU.poolMortis": "[red]莫提斯[/red]卡池",
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.title": "不用再担心了",
-  "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "无论何处，当有队友受到致命伤害时，为其恢复50%生命值并在其[gold]抽牌堆[/gold]中填满你的[gold]牌组[/gold]。"
+  "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "无论何处，当有队友受到致命伤害时，为其恢复50%生命值并在其[gold]抽牌堆[/gold]中填满你的[gold]牌组[/gold]。",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.title": "若叶睦语言大模型",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "从{Cards:diff()}张随机[gold]若叶睦人格[/gold]中选择1张加入[gold]剧本堆[/gold]，并立即开始扮演。\n升级后，加入升级版角色牌。\n若已拥有全部人格：普通版不产生效果；升级版改为升级1张已有人格牌并立即扮演。",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "选择1张若叶睦人格"
 }
