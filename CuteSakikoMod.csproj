@@ -75,7 +75,7 @@
         <_Sts2GameVersion Condition="'$(Sts2GameVersion)' != ''">$(Sts2GameVersion)</_Sts2GameVersion>
         <_Sts2GameVersion Condition="'$(_Sts2GameVersion)' == '' and '$(_Sts2ReleaseInfo)' != ''">$([System.Text.RegularExpressions.Regex]::Match($(_Sts2ReleaseInfo), '"version"\s*:\s*"v?([0-9]+\.[0-9]+\.[0-9]+)"').Groups[1].Value)</_Sts2GameVersion>
         <_Sts2HasNewSingletonApi>false</_Sts2HasNewSingletonApi>
-        <!-- RitsuLib 包按版本切换（2026-11-25 起 0.6.16）：
+        <!-- RitsuLib 包按版本切换（2026-12-11 起 0.6.18）：
              0.114+ 用主包（主包按最新 0.114 API 编译）；
              0.113 用 Compat.0.113.0；0.111 用 Compat.0.111.0；0.107 用 Compat.0.107.1。
              变体构建时可用 -p:RitsuLibPackageId=... 覆盖。 -->
@@ -83,7 +83,7 @@
         <RitsuLibPackageId Condition="'$(RitsuLibPackageId)' == '' and '$(_Sts2GameVersion)' != '' and $([MSBuild]::VersionGreaterThanOrEquals('$(_Sts2GameVersion)', '0.113.0'))">STS2.RitsuLib.Compat.0.113.0</RitsuLibPackageId>
         <RitsuLibPackageId Condition="'$(RitsuLibPackageId)' == '' and '$(_Sts2GameVersion)' != '' and $([MSBuild]::VersionGreaterThanOrEquals('$(_Sts2GameVersion)', '0.111.0'))">STS2.RitsuLib.Compat.0.111.0</RitsuLibPackageId>
         <RitsuLibPackageId Condition="'$(RitsuLibPackageId)' == ''">STS2.RitsuLib.Compat.0.107.1</RitsuLibPackageId>
-        <RitsuLibPackageVersion Condition="'$(RitsuLibPackageVersion)' == ''">0.6.16</RitsuLibPackageVersion>
+        <RitsuLibPackageVersion Condition="'$(RitsuLibPackageVersion)' == ''">0.6.18</RitsuLibPackageVersion>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(_Sts2GameVersion)' != '' and $([MSBuild]::VersionGreaterThanOrEquals('$(_Sts2GameVersion)', '0.113.0'))">
@@ -93,9 +93,14 @@
 
     <!-- 0.114 起：RapidShot→TwinShot、伤害结果改 DamageResults/HpLossResult（含 dryRun）、
          CardModel.UpgradeInternal(bool silent)/DowngradeInternal(int)。
-         需要按版本分叉时用 STS2_AT_LEAST_0_114_0（RitsuLib 0.6.16 同名符号）。 -->
+         需要按版本分叉时用 STS2_AT_LEAST_0_114_0（RitsuLib 0.6.18 同名符号）。 -->
     <PropertyGroup Condition="'$(_Sts2GameVersion)' != '' and $([MSBuild]::VersionGreaterThanOrEquals('$(_Sts2GameVersion)', '0.114.0'))">
         <DefineConstants>$(DefineConstants);STS2_AT_LEAST_0_114_0</DefineConstants>
+    </PropertyGroup>
+
+    <!-- 0.115 起：HP 损失 hook 增加 DamagePreviewTiming 参数。 -->
+    <PropertyGroup Condition="'$(_Sts2GameVersion)' != '' and $([MSBuild]::VersionGreaterThanOrEquals('$(_Sts2GameVersion)', '0.115.0'))">
+        <DefineConstants>$(DefineConstants);STS2_AT_LEAST_0_115_0</DefineConstants>
     </PropertyGroup>
 
     <!-- 0.108 起伤害管线带 CardPlay；0.109/0.111 起有 CardLocation。 -->
