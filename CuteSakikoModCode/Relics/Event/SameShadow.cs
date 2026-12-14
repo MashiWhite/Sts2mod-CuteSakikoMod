@@ -71,12 +71,19 @@ public sealed class SameShadow : CuteSakikoEventRelic
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource,
-        DamagePreviewTiming timing)
+        CardModel? cardSource
+#if STS2_AT_LEAST_0_115_0
+        , DamagePreviewTiming timing
+#endif
+        )
     {
         if (Owner?.Creature == null || target != Owner.Creature || _shadowTriggered) return amount;
         if (amount < Owner.Creature.CurrentHp) return amount;
+#if STS2_AT_LEAST_0_115_0
         if (timing == DamagePreviewTiming.None) _lethalHitCapped = true;
+#else
+        _lethalHitCapped = true;
+#endif
         return Math.Max(0m, Owner.Creature.CurrentHp - 1m);
     }
 
