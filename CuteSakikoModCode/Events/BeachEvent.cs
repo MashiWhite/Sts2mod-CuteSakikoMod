@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -42,7 +43,8 @@ public sealed class BeachEvent : CuteSakikoEvent
     {
         return new List<EventOption>
         {
-            new(this, GoPage2, InitialOptionKey("CONTINUE"))
+            new(this, GoPage2, InitialOptionKey("CONTINUE")),
+            new(this, GoPage3, InitialOptionKey("SKIP_STORY"))
         };
     }
 
@@ -60,10 +62,11 @@ public sealed class BeachEvent : CuteSakikoEvent
         _relicTips ??= HoverTipFactory.FromRelic<AnonSandyWetSocks>()
             .Concat(HoverTipFactory.FromRelic<SakiSandyWetSocks>())
             .ToArray();
+        var healAmount = Owner?.Creature == null ? 0m : Math.Floor(Owner.Creature.MaxHp * 0.2m);
 
         var options = new List<EventOption>
         {
-            new(this, RunIntoSea, ModOptionKey("THIRD", "RUN_INTO_SEA")),
+            OptionWithVars("THIRD", "RUN_INTO_SEA", RunIntoSea, d => d.Add("Heal", healAmount)),
             new(this, TakeNap, ModOptionKey("THIRD", "TAKE_NAP"))
         };
 
@@ -91,7 +94,7 @@ public sealed class BeachEvent : CuteSakikoEvent
     // 选项1：光脚冲进海里帮忙 → 恢复 20% 最大生命值
     private async Task RunIntoSea()
     {
-        var healAmount = Owner!.Creature.MaxHp * 0.2m;
+        var healAmount = Math.Floor(Owner!.Creature.MaxHp * 0.2m);
         await CreatureCmd.Heal(Owner.Creature, healAmount);
         SetEventFinished(PageDescription("RUN_INTO_SEA_DESC"));
     }

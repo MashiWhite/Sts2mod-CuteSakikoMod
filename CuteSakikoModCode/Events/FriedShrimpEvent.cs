@@ -1,3 +1,4 @@
+using System;
 using CuteSakikoMod.CuteSakikoModCode.Encounters.Event;
 using CuteSakikoMod.CuteSakikoModCode.Relics.Event.Doll;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -41,12 +42,13 @@ public sealed class FriedShrimpEvent : CuteSakikoEvent
             .Concat(HoverTipFactory.FromRelic<TianXiangLuoDoll>())
             .Concat(HoverTipFactory.FromRelic<AraluoDoll>())
             .ToArray();
+        var healAmount = Owner?.Creature == null ? 0m : Math.Floor(Owner.Creature.MaxHp * 0.3m);
 
         return new List<EventOption>
         {
             new(this, CrossBush, InitialOptionKey("CROSS_BUSH"), _dollHoverTips),
             new(this, Detour, InitialOptionKey("DETOUR")),
-            new(this, RestHere, InitialOptionKey("REST_HERE"))
+            OptionWithVars("INITIAL", "REST_HERE", RestHere, d => d.Add("Heal", healAmount))
         };
     }
 
@@ -69,7 +71,7 @@ public sealed class FriedShrimpEvent : CuteSakikoEvent
 
     private async Task RestHere()
     {
-        var healAmount = Owner!.Creature.MaxHp * 0.3m;
+        var healAmount = Math.Floor(Owner!.Creature.MaxHp * 0.3m);
         await CreatureCmd.Heal(Owner.Creature, healAmount);
 
         EnterCombatWithoutExitingEvent<LuoEncounterRestHere>(

@@ -32,6 +32,12 @@ public sealed class CalmnessLadyPower : CuteSakikoModPower
         if (Amount <= 0) return amount;
         if (!props.IsPoweredAttack()) return amount;
 
+#if STS2_AT_LEAST_0_115_0
+        // 0.115 的预览也会走这个 Hook；预览只影响 UI 数字，不能写入待反弹状态。
+        if (timing != DamagePreviewTiming.None)
+            return 0m;
+#endif
+
         // 记录攻击者与伤害，供后续反弹使用
         _pendingDealer = dealer;
         _pendingDamage = (int)amount;

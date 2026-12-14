@@ -1,0 +1,221 @@
+[zhs] ancients.json :: NONUPEIPE.talk.CUTE_SAKIKO_MOD_CHARACTER_CUTE_SAKI.0-1.ancient
+    哎呀，终于来了个懂我的小女孩，让我赐予你优雅的力量吧。
+
+[zhs] ancients.json :: TANX.talk.CUTE_SAKIKO_MOD_CHARACTER_CUTE_SAKI.2-2.ancient
+    [b]软弱！！但你的可爱也是一种力量！！[/b]
+[b]收下这把武器吧！！可爱的小女孩！！[/b]
+
+[zhs] ascension.json :: DREAD.STAR_ANON.description
+    每个敌方回合结束时，全局[gold]飞返打出次数[/gold]+[blue]3[/blue]，所有敌人获得[blue]1+飞返打出次数%[/blue]点[gold]力量[/gold]。
+
+[zhs] cards.json :: CUTE_SAKIKO_MOD_CARD_MAKEUP.description
+    获得{MakeupTemporaryDexterity:diff()}层临时[gold]敏捷[/gold]。
+
+[zhs] cards.json :: CUTE_SAKIKO_MOD_CARD_WITHERED_MELON_FIELD.description
+    失去1个[gold]种植槽[/gold]。
+获得{DexterityPower:diff()}点[gold]敏捷[/gold]。
+
+[zhs] characters.json :: CUTE_SAKIKO_MOD_CHARACTER_CUTE_ANON.banter.power.3
+    [color=#FF8899]看好了，这就是我的力量！[/color]
+
+[zhs] events.json :: CUTE_SAKIKO_MOD_EVENT_MASQUERADE_INVITATION_EVENT.pages.REFUSE_SUCCESS.description
+    你觉得就这样听信一些黑暗中的声音实在不妥，摇了摇头。
+黑暗中的声音叹了口气。一股力量把你从这里推了出去，不过路上似乎碰掉了什么东西。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_STRENGTH_DOWN_POWER.description
+    本回合结束时归还被临时扣除的力量。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_STRENGTH_DOWN_POWER.smartDescription
+    本回合结束时归还[blue]{Amount}[/blue]点力量。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_DEXTERITY_DOWN_POWER.description
+    本回合结束时归还被临时扣除的敏捷。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_DEXTERITY_DOWN_POWER.smartDescription
+    本回合结束时归还[blue]{Amount}[/blue]点敏捷。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_MIYAKO_BEST_FRIEND_POWER.description
+    [color=#9977CC]藤都子[/color]最好的朋友是[pink]丸君[/pink]。[pink]丸君[/pink]在场时[green]回复生命[/green]；被打败后，每回合结束时获得[gold]力量[/gold]。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_MIYAKO_BEST_FRIEND_POWER.smartDescriptionMaruDead
+    [pink]丸君[/pink]被打败后，[purple]{OwnerName}[/purple]每回合结束时获得[blue]{StrengthGain}[/blue]点[gold]力量[/gold]。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_DREAD_POWER.effect.9
+    剩余[red]9[/red]日-获得[blue]2[/blue]点[gold]力量[/gold]。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_DREAD_POWER.effect.5
+    剩余[red]5[/red]日-获得[blue]1[/blue]点[gold]敏捷[/gold]。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_STAR_ANON_DOMINION_POWER.description
+    每个敌方回合结束时，全局飞返打出次数增加，自身获得力量。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_STAR_ANON_DOMINION_POWER.smartDescription
+    每个敌方回合结束时，全局[color=#FF8899]飞返[/color]打出次数+[blue]3[/blue]，[purple]{OwnerName}[/purple]获得[blue]{StrengthGain}[/blue]点[gold]力量[/gold]。
+
+[zhs] powers.json :: CUTE_SAKIKO_MOD_POWER_MAKEUP_TEMPORARY_DEXTERITY.description
+    本回合获得层数等量临时敏捷。
+
+[eng] ascension.json :: DREAD.STAR_ANON.description
+    At the end of each enemy turn, global [gold]Flyback plays[/gold] +[blue]3[/blue]; all enemies gain [blue]1 + Flyback plays%[/blue] [gold]Strength[/gold].
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_PARKING_NEKO_FOUR.description
+    Apply {NekoTempStrengthDownPower:diff()} [gold]Cat Power[/gold].
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_BORING_WOMAN.description
+    Gain {StrengthPower:diff()} [img]CuteSakikoMod/images/ui/text/text_strength.png[/img] and {DexterityPower:diff()} [img]CuteSakikoMod/images/ui/text/text_dexterity.png[/img].
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_PICKED_STONE.description
+    Gain {PickedStoneTemporaryDexterity:diff()} [gold]Temporary Dexterity[/gold] this turn.
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_EASY_NOW.description
+    {IfUpgraded:show:ALL enemies|Target} loses {StrengthPower:diff()} Strength.
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_PROVOKE.description
+    Gain {Block:diff()} [gold]Block[/gold].
+Target enemy gains {StrengthPower:diff()} [img]CuteSakikoMod/images/ui/text/text_strength.png[/img].
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_DIFFICULT_CHOICE.description
+    Choose one: gain {PressurePower:diff()} [gold]Pressure[/gold] and {StrengthPower:diff()} [img]CuteSakikoMod/images/ui/text/text_strength.png[/img], or gain {Gold:diff()} Gold.
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_PRESSURE_OPTION.description
+    Gain {PressurePower:diff()} [gold]Pressure[/gold] and {StrengthPower:diff()} [img]CuteSakikoMod/images/ui/text/text_strength.png[/img].
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_PRESSURE_DMG.description
+    At the start of your turn, for every 5 [gold]Pressure[/gold] you have, gain {IfUpgraded:show:2|1} [img]CuteSakikoMod/images/ui/text/text_strength.png[/img]. At the end of your turn, lose that much Strength.
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_MAKEUP.description
+    Gain {MakeupTemporaryDexterity:diff()} temporary [gold]Dexterity[/gold].
+
+[eng] cards.json :: CUTE_SAKIKO_MOD_CARD_WITHERED_MELON_FIELD.description
+    Lose 1 [gold]Planting slot[/gold].
+Gain {DexterityPower:diff()} [gold]Dexterity[/gold].
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_STRENGTH_DOWN_POWER.description
+    At the end of this turn, return the temporarily reduced Strength.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_STRENGTH_DOWN_POWER.smartDescription
+    At the end of this turn, return [blue]{Amount}[/blue] Strength.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_DEXTERITY_DOWN_POWER.description
+    At the end of this turn, return the temporarily reduced Dexterity.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_DEXTERITY_DOWN_POWER.smartDescription
+    At the end of this turn, return [blue]{Amount}[/blue] Dexterity.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_BECOME_ASHES_POWER.description
+    At the end of your turn, reduce your [gold]Max HP[/gold] by [blue]{SelfDamage}[/blue].
+At the start of your turn, gain [blue]{StrengthGain}[/blue] [img]CuteSakikoMod/images/ui/text/text_strength.png[/img].
+If your HP is below 85% of your starting [gold]Max HP[/gold], double the Strength gained and enter Phase 2.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_BECOME_ASHES_POWER.smartDescription
+    At the end of your turn, reduce your [gold]Max HP[/gold] by [blue]{SelfDamage}[/blue].
+At the start of your turn, gain [blue]{StrengthGain}[/blue] [img]CuteSakikoMod/images/ui/text/text_strength.png[/img].
+Will perform: [gold]Mechanical Heart[/gold] when HP drops below [blue]{PhaseTwoThreshold}[/blue].
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_CHORD_TEMP_STRENGTH_DOWN_POWER.description
+    Lose Strength this turn.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_CHORD_TEMP_STRENGTH_DOWN_POWER.smartDescription
+    Lose {Amount} Strength this turn.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_NEKO_TEMP_STRENGTH_DOWN_POWER.description
+    Lose Strength this turn.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_NEKO_TEMP_STRENGTH_DOWN_POWER.smartDescription
+    Lose {Amount} Strength this turn.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_PRESSURE_DMG_POWER.description
+    At the start of your turn, for every 5 [gold]Pressure[/gold], gain 1 [img]CuteSakikoMod/images/ui/text/text_strength.png[/img]; at the end of your turn, lose that much Strength.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_PRESSURE_DMG_POWER.smartDescription
+    At the start of your turn, for every 5 [gold]Pressure[/gold], gain {Amount} [img]CuteSakikoMod/images/ui/text/text_strength.png[/img]; at the end of your turn, lose that much Strength.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_MIYAKO_BEST_FRIEND_POWER.description
+    [pink]Maru[/pink] is [color=#9977CC]Miyako[/color]'s best friend. While [pink]Maru[/pink] is present, she [green]heals[/green]; after [pink]Maru[/pink] is defeated, she gains [gold]Strength[/gold] at the end of each turn.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_MIYAKO_BEST_FRIEND_POWER.smartDescriptionMaruDead
+    After [pink]Maru[/pink] is defeated, [purple]{OwnerName}[/purple] gains [blue]{StrengthGain}[/blue] [gold]Strength[/gold] at the end of each turn.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_DREAD_POWER.effect.9
+    [red]9[/red] days remaining - Gain [blue]2[/blue] [gold]Strength[/gold].
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_DREAD_POWER.effect.5
+    [red]5[/red] days remaining - Gain [blue]1[/blue] [gold]Dexterity[/gold].
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_STAR_ANON_DOMINION_POWER.description
+    At the end of each enemy turn, global Flyback plays increase and this enemy gains Strength.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_STAR_ANON_DOMINION_POWER.smartDescription
+    At the end of each enemy turn, global [color=#FF8899]Flyback[/color] plays +[blue]3[/blue]; [purple]{OwnerName}[/purple] gains [blue]{StrengthGain}[/blue] [gold]Strength[/gold].
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_MAKEUP_TEMPORARY_DEXTERITY.description
+    Gain temporary Dexterity this turn.
+
+[eng] powers.json :: CUTE_SAKIKO_MOD_POWER_MAKEUP_TEMPORARY_DEXTERITY.smartDescription
+    Gain [blue]{Amount}[/blue] Dexterity this turn.
+
+[jpn] cards.json :: CUTE_SAKIKO_MOD_CARD_PICKED_STONE.description
+    このターン、{PickedStoneTemporaryDexterity:diff()}の[gold]一時敏捷[/gold]を得る。
+
+[jpn] cards.json :: CUTE_SAKIKO_MOD_CARD_EASY_NOW.description
+    {IfUpgraded:show:すべての敵|対象}は{StrengthPower:diff()}の筋力を失う。
+
+[jpn] cards.json :: CUTE_SAKIKO_MOD_CARD_PRESSURE_DMG.description
+    ターン開始時、[gold]重圧[/gold]5層につき{IfUpgraded:show:2|1}の[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]を得る。ターン終了時にその分の筋力を失う。
+
+[jpn] cards.json :: CUTE_SAKIKO_MOD_CARD_MAKEUP.description
+    {MakeupTemporaryDexterity:diff()}層の一時的な[gold]敏捷[/gold]を得る。
+
+[jpn] cards.json :: CUTE_SAKIKO_MOD_CARD_WITHERED_MELON_FIELD.description
+    [gold]植え付けスロット[/gold]を1つ失う。
+[gold]敏捷[/gold]を{DexterityPower:diff()}得る。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_STRENGTH_DOWN_POWER.description
+    このターン終了時に、一時的に減少した筋力を返却する。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_STRENGTH_DOWN_POWER.smartDescription
+    このターン終了時に[blue]{Amount}[/blue]の筋力を返却する。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_DEXTERITY_DOWN_POWER.description
+    このターン終了時に、一時的に減少した敏捷を返却する。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_TEMP_DEXTERITY_DOWN_POWER.smartDescription
+    このターン終了時に[blue]{Amount}[/blue]の敏捷を返却する。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_BECOME_ASHES_POWER.description
+    ターン終了時、[gold]最大HP[/gold]が[blue]{SelfDamage}[/blue]減少する。
+ターン開始時、[blue]{StrengthGain}[/blue]の[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]を得る。
+HPが初期[gold]最大HP[/gold]の85%を下回ると、筋力が倍になり第二段階に移行する。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_CHORD_TEMP_STRENGTH_DOWN_POWER.description
+    このターン、筋力を減少させる。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_CHORD_TEMP_STRENGTH_DOWN_POWER.smartDescription
+    このターン、{Amount}の筋力を減少させる。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_NEKO_TEMP_STRENGTH_DOWN_POWER.description
+    このターン、筋力を減少させる。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_NEKO_TEMP_STRENGTH_DOWN_POWER.smartDescription
+    このターン、{Amount}の筋力を減少させる。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_PRESSURE_DMG_POWER.description
+    ターン開始時、[gold]重圧[/gold]5層ごとに[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]1を得る。ターン終了時にその分の筋力を失う。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_PRESSURE_DMG_POWER.smartDescription
+    ターン開始時、[gold]重圧[/gold]5層ごとに[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]{Amount}を得る。ターン終了時にその分の筋力を失う。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_MIYAKO_BEST_FRIEND_POWER.description
+    [color=#9977CC]藤都子[/color]の親友は[pink]まるくん[/pink]。[pink]まるくん[/pink]がいる間は[green]回復[/green]し、倒された後は毎ターン終了時に[gold]筋力[/gold]を得る。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_MIYAKO_BEST_FRIEND_POWER.smartDescriptionMaruDead
+    [pink]まるくん[/pink]が倒された後、[purple]{OwnerName}[/purple]は毎ターン終了時に[blue]{StrengthGain}[/blue]の[gold]筋力[/gold]を得る。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_TEN_DAY_DREAD_POWER.effect.5
+    残り[red]5[/red]日-[gold]敏捷[/gold]を[blue]1[/blue]得る。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_MAKEUP_TEMPORARY_DEXTERITY.description
+    このターン、層数分の一時的な敏捷を得る。
+
+[jpn] powers.json :: CUTE_SAKIKO_MOD_POWER_MAKEUP_TEMPORARY_DEXTERITY.smartDescription
+    このターン[blue]{Amount}[/blue]層の敏捷を得る。

@@ -1,0 +1,32 @@
+{
+  "zhs": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.title": "最想当老公的榜单",
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.description": "每场战斗开始时，额外抽[blue]3[/blue]张牌，[gold]升级[/gold]你的全部[gold]手牌[/gold]。",
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.flavor": "[gold]TOP1[/gold][color=#7799CC]丰川会长[/color]，神，无需多言，至于[gold]「老公」[/gold]，是形容词。",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.title": "瓶底的一口「果汁？」",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.description": "每场战斗开始时，获得{Energy:energyIcons()}、{DexterityPower:diff()}{DexterityPower:dexterityIcon()}和{StrengthPower:diff()}{StrengthPower:strengthIcon()}。\n每场战斗结束时，失去[red]2[/red]点生命值。",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.flavor": "[color=#7799CC]「我没醉。」[/color]说这句话的时候，两个人扶着的是同一边的桌子。"
+    }
+  },
+  "eng": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.title": "The 'Most Wanted Husband' Ranking",
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.description": "At the start of each combat, draw [blue]3[/blue] additional cards, then [gold]upgrade[/gold] your entire [gold]hand[/gold].",
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.flavor": "[gold]TOP1[/gold]: [color=#7799CC]President Togawa[/color]. A god. No more needs to be said — as for [gold]'husband'[/gold], it's an adjective.",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.title": "The Last Sip of 'Juice?'",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.description": "At the start of each combat, gain {Energy:energyIcons()}, {DexterityPower:diff()}{DexterityPower:dexterityIcon()} and {StrengthPower:diff()}{StrengthPower:strengthIcon()}.\nAt the end of each combat, lose [red]2[/red] HP.",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.flavor": "[color=#7799CC]“I'm not drunk.”[/color] When these words were said, the two of them were holding on to the same side of the table."
+    }
+  },
+  "jpn": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.title": "最も夫にしたいランキング",
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.description": "各戦闘開始時、カードを追加で[blue]3[/blue]枚引き、[gold]手札[/gold]すべてのカードを[gold]アップグレード[/gold]する。",
+      "CUTE_SAKIKO_MOD_RELIC_HUSBAND_RANKING.flavor": "[gold]TOP1[/gold] [color=#7799CC]豊川会長[/color]、神、言うまでもなし。ただし[gold]「夫」[/gold]は形容詞。",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.title": "瓶底のひと口「ジュース？」",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.description": "各戦闘開始時、{Energy:energyIcons()}、{DexterityPower:diff()}{DexterityPower:dexterityIcon()}、{StrengthPower:diff()}{StrengthPower:strengthIcon()}を獲得する。\n各戦闘終了時、HPを[red]2[/red]失う。",
+      "CUTE_SAKIKO_MOD_RELIC_JUICE_BOTTOM.flavor": "[color=#7799CC]「私は酔ってない。」[/color]そう言ったとき、二人がつかまっていたのは同じ側の机だった。"
+    }
+  }
+}

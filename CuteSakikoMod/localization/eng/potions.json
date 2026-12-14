@@ -6,5 +6,8 @@
   "CUTE_SAKIKO_MOD_POTION_LIVE_BOOST.title": "LiveBoost Drink",
   "CUTE_SAKIKO_MOD_POTION_LIVE_BOOST.description": "Gain [blue]{VigorPower:diff()}[/blue] [gold]Vigor[/gold].",
   "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.title": "Vegetable Juice",
-  "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.description": "Randomly cleanse 1 [red]Debuff[/red].\nGain [blue]{WeakPower:diff()}[/blue] [gold]Weak[/gold]."
+  "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.description": "Randomly cleanse 1 [red]Debuff[/red].\nGain [blue]{WeakPower:diff()}[/blue] [gold]Weak[/gold].",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.title": "Starstone Potion",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.description": "Choose at least [blue]1[/blue] of [blue]10[/blue] random cards to permanently add to your [gold]deck[/gold].",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.selectionScreenPrompt": "Choose at least 1 card to permanently add to your deck"
 }

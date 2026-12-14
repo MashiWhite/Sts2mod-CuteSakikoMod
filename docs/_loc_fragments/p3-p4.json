@@ -1,0 +1,56 @@
+{
+  "zhs": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.title": "水中倒影的假面",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.description": "每场战斗开始时，从三种身份中随机确定一种。\n{Identity:choose(0|1|2):[gold]「丰川祥子」[/gold]：每回合开始时，获得[blue]1[/blue]张[gold]回忆[/gold]。你的[gold]回忆[/gold]牌打出后费用不再增长。|[gold]「Oblivionis」[/gold]：每回合开始时，获得[blue]1[/blue]点额外能量。|[gold]「……我就是我。」[/gold]：每回合开始时，获得[blue]5[/blue]层[gold]压力[/gold]。你每有[blue]1[/blue]层[gold]压力[/gold]，受到的伤害额外提高[blue]5[/blue]%。}",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.flavor": "[color=#7799CC]水面倒映出的那张脸，真的是我自己吗？[/color]",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.hover_title": "水中倒影的假面",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.hover_desc": "[gold]「丰川祥子」[/gold]：每回合开始时，获得[blue]1[/blue]张[gold]回忆[/gold]。你的[gold]回忆[/gold]牌打出后费用不再增长。\n[gold]「Oblivionis」[/gold]：每回合开始时，获得[blue]1[/blue]点额外能量。\n[gold]「……我就是我。」[/gold]：每回合开始时，获得[blue]5[/blue]层[gold]压力[/gold]。你每有[blue]1[/blue]层[gold]压力[/gold]，受到的伤害额外提高[blue]5[/blue]%。",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.title": "天文部的旧望远镜",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.description": "每场战斗开始时，查看[gold]抽牌堆[/gold]顶部的[blue]5[/blue]张牌，可将其中任意张移到牌堆底。",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.flavor": "[gold]天文部的旧望远镜[/gold]。镜片有些模糊，却依然能看见[gold]远方的星光[/gold]。",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.selectionScreenPrompt": "选择要移到牌堆底的牌"
+    },
+    "potions": {
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.title": "星石药水",
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.description": "从[blue]10[/blue]张随机牌中选择至少[blue]1[/blue]张牌永久加入你的[gold]牌组[/gold]。",
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.selectionScreenPrompt": "选择至少1张牌永久加入你的牌组"
+    }
+  },
+  "eng": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.title": "Water-Mirror Mask",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.description": "At the start of each combat, one of three identities is chosen at random.\n{Identity:choose(0|1|2):[gold]\"Sakiko Togawa\"[/gold]: At the start of each turn, gain [blue]1[/blue] [gold]Memory[/gold]. Your [gold]Memory[/gold] cards no longer increase in cost when played.|[gold]\"Oblivionis\"[/gold]: At the start of each turn, gain [blue]1[/blue] additional Energy.|[gold]\"...I'm just me.\"[/gold]: At the start of each turn, gain [blue]5[/blue] [gold]Pressure[/gold]. Each stack of [gold]Pressure[/gold] increases damage you take by an additional [blue]5[/blue]%.}",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.flavor": "[color=#7799CC]The face gazing back from the water's surface... is it really me?[/color]",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.hover_title": "Water-Mirror Mask",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.hover_desc": "[gold]\"Sakiko Togawa\"[/gold]: At the start of each turn, gain [blue]1[/blue] [gold]Memory[/gold]. Your [gold]Memory[/gold] cards no longer increase in cost when played.\n[gold]\"Oblivionis\"[/gold]: At the start of each turn, gain [blue]1[/blue] additional Energy.\n[gold]\"...I'm just me.\"[/gold]: At the start of each turn, gain [blue]5[/blue] [gold]Pressure[/gold]. Each stack of [gold]Pressure[/gold] increases damage you take by an additional [blue]5[/blue]%.",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.title": "The Astronomy Club's Old Telescope",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.description": "At the start of each combat, look at the top [blue]5[/blue] cards of your [gold]draw pile[/gold]. You may move any number of them to the bottom of your draw pile.",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.flavor": "[gold]An old telescope from the Astronomy Club[/gold]. Its lens is a little clouded, yet it can still see the [gold]starlight from afar[/gold].",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.selectionScreenPrompt": "Choose cards to move to the bottom of your draw pile"
+    },
+    "potions": {
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.title": "Starstone Potion",
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.description": "Choose at least [blue]1[/blue] of [blue]10[/blue] random cards to permanently add to your [gold]deck[/gold].",
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.selectionScreenPrompt": "Choose at least 1 card to permanently add to your deck"
+    }
+  },
+  "jpn": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.title": "水鏡の仮面",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.description": "各戦闘開始時、3つの姿からランダムに1つが選ばれる。\n{Identity:choose(0|1|2):[gold]「豊川祥子」[/gold]：各ターン開始時、[gold]メモリー[/gold]を[blue]1[/blue]枚得る。プレイした[gold]メモリー[/gold]のコストは増加しなくなる。|[gold]「Oblivionis」[/gold]：各ターン開始時、追加で[blue]1[/blue]点のエネルギーを得る。|[gold]「……私は私。」[/gold]：各ターン開始時、[blue]5[/blue]層の[gold]重圧[/gold]を得る。[gold]重圧[/gold]1層につき、受けるダメージがさらに[blue]5[/blue]%増加する。}",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.flavor": "[color=#7799CC]水面に映るその顔は、本当に自分なのだろうか。[/color]",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.hover_title": "水鏡の仮面",
+      "CUTE_SAKIKO_MOD_RELIC_WATER_MASK.hover_desc": "[gold]「豊川祥子」[/gold]：各ターン開始時、[gold]メモリー[/gold]を[blue]1[/blue]枚得る。プレイした[gold]メモリー[/gold]のコストは増加しなくなる。\n[gold]「Oblivionis」[/gold]：各ターン開始時、追加で[blue]1[/blue]点のエネルギーを得る。\n[gold]「……私は私。」[/gold]：各ターン開始時、[blue]5[/blue]層の[gold]重圧[/gold]を得る。[gold]重圧[/gold]1層につき、受けるダメージがさらに[blue]5[/blue]%増加する。",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.title": "天文部の古い望遠鏡",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.description": "各戦闘開始時、[gold]山札[/gold]の上から[blue]5[/blue]枚のカードを見る。好きな枚数を山札の一番下に移せる。",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.flavor": "[gold]天文部にあった古い望遠鏡[/gold]。少し曇ったレンズでも、[gold]遠くの星明かり[/gold]は見える。",
+      "CUTE_SAKIKO_MOD_RELIC_TELESCOPE.selectionScreenPrompt": "山札の一番下に移すカードを選ぶ"
+    },
+    "potions": {
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.title": "星石のポーション",
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.description": "ランダムな[blue]10[/blue]枚のカードから[blue]1[/blue]枚以上を選んで、[gold]デッキ[/gold]に永久に追加する。",
+      "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.selectionScreenPrompt": "デッキに永久に追加するカードを1枚以上選ぶ"
+    }
+  }
+}

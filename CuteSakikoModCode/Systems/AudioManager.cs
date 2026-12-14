@@ -101,8 +101,34 @@ public static class AudioManager
         else Callable.From(StopMusicInternal).CallDeferred();
     }
 
+    /// <summary>
+    ///     当前是否有 AudioManager 自己的循环型 mod BGM 在占用（如灰爱音音乐）。
+    ///     专辑 BGM 用它判断恢复原版 BGM 时会不会和别的 mod 音乐抢声道。
+    /// </summary>
+    internal static bool HasActiveModMusic =>
+        _musicPlayer != null && GodotObject.IsInstanceValid(_musicPlayer) && _musicPlayer.Playing;
+
+    /// <summary>
+    ///     sumimi 专辑开始/续播前调用：停掉 AudioManager 的循环型 mod BGM，并把“接管原版 BGM”的
+    ///     责任转交给专辑（清掉 _nativeMusicStopped，避免专辑播放中战斗结束时旧逻辑恢复原版音乐）。
+    /// </summary>
+    internal static void StopModLoopMusicForAlbum()
+    {
+        if (_musicPlayer != null)
+        {
+            if (GodotObject.IsInstanceValid(_musicPlayer))
+            {
+                _musicPlayer.Stop();
+                _musicPlayer.QueueFree();
+            }
+            _musicPlayer = null;
+        }
+        _currentMusicPath = null;
+        _nativeMusicStopped = false;
+    }
+
     // ==================== 内部实现 ====================
-    private static bool IsMainThread()
+    internal static bool IsMainThread()
     {
         return OS.GetMainThreadId() == OS.GetThreadCallerId();
     }
@@ -145,7 +171,7 @@ public static class AudioManager
         }
     }
 
-    private static AudioStream? LoadAudioStream(string path)
+    internal static AudioStream? LoadAudioStream(string path)
     {
         if (string.IsNullOrEmpty(path)) return null;
         if (_streamCache.TryGetValue(path, out var cached)) return cached;
@@ -207,6 +233,10 @@ public static class AudioManager
 
     private static AudioStreamPlayer? PlayMusicInternal(string filePath, float baseVolume)
     {
+        // P8 sumimi 专辑播放期间独占 BGM；其它 mod 循环音乐（如灰爱音）此时不抢播，避免两首歌叠在一起。
+        // 专辑暂停/放完/清理后再调用 PlayMusic 则完全走原有流程。
+        if (AlbumMusicManager.IsPlaying) return null;
+
         if (_currentMusicPath == filePath && _musicPlayer?.Playing == true)
             return _musicPlayer;
         var stream = LoadAudioStream(filePath);
@@ -247,6 +277,12 @@ public static class AudioManager
         _musicPlayer?.QueueFree();
         _musicPlayer = null;
         _currentMusicPath = null;
+
+        // ModConfig.EnableAudio 的 setter 在关闭音频时会调用 AudioManager.StopMusic()。
+        // 此时专辑也要停下、记录进度并交出原版 BGM，而不是继续响或变成静音。
+        if (!ModConfig.EnableAudio && AlbumMusicManager.IsPlaying)
+            AlbumMusicManager.PauseForAudioDisabled();
+
         if (_nativeMusicStopped)
         {
             NRunMusicController.Instance?.UpdateMusic();
@@ -261,6 +297,7 @@ public static class AudioManager
             var linearVol = CalculateFinalBgmVolume(1f);
             _musicPlayer.VolumeDb = LinearToDb(linearVol);
         }
+        AlbumMusicManager.RefreshVolume();
     }
 
     private static float CalculateFinalSfxVolume(float baseVolume)
@@ -272,7 +309,7 @@ public static class AudioManager
         return Mathf.Clamp(baseVolume * master * sfx * mod, 0f, 1f);
     }
 
-    private static float CalculateFinalBgmVolume(float baseVolume)
+    internal static float CalculateFinalBgmVolume(float baseVolume)
     {
         var settings = SaveManager.Instance?.SettingsSave;
         var master = settings?.VolumeMaster ?? 1f;
@@ -281,7 +318,7 @@ public static class AudioManager
         return Mathf.Clamp(baseVolume * master * bgm * mod, 0f, 1f);
     }
 
-    private static float LinearToDb(float linear)
+    internal static float LinearToDb(float linear)
     {
         if (linear <= 0f) return -80f;
         return 20f * Mathf.Log(linear) / Mathf.Log(10f);

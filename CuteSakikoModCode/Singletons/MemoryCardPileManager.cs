@@ -1,6 +1,7 @@
-﻿using CuteSakikoMod.CuteSakikoModCode.CardPiles;
+using CuteSakikoMod.CuteSakikoModCode.CardPiles;
 using CuteSakikoMod.CuteSakikoModCode.Others;
 using CuteSakikoMod.CuteSakikoModCode.Powers.Debuff;
+using CuteSakikoMod.CuteSakikoModCode.Relics.Event;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Memory;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -63,8 +64,14 @@ public sealed class MemoryCardPileManager : HookedSingletonModel
     {
         public static void Postfix(CardModel __instance)
         {
-            if (__instance.Keywords.Contains(MemoryKeyword))
-                __instance.EnergyCost.AddThisCombat(1);
+            if (!__instance.Keywords.Contains(MemoryKeyword)) return;
+            if (!__instance.IsMutable) return;
+
+            var owner = __instance.Owner;
+            if (owner != null && owner.Relics.OfType<WaterMask>().Any(mask => mask.PreventsMemoryCostGrowth))
+                return;
+
+            __instance.EnergyCost.AddThisCombat(1);
         }
     }
 }
