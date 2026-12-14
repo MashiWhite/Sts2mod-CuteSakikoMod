@@ -1,3 +1,4 @@
+using System;
 using CuteSakikoMod.CuteSakikoModCode.Character.Mujica;
 using CuteSakikoMod.CuteSakikoModCode.Relics.Event;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -16,8 +17,6 @@ namespace CuteSakikoMod.CuteSakikoModCode.Events;
 [RegisterSharedEvent]
 public sealed class MasqueradeInvitationEvent : CuteSakikoEvent
 {
-    private IHoverTip[]? _relicHoverTips;
-
     public override EventAssetProfile AssetProfile => new(
         InitialPortraitPath: "res://CuteSakikoMod/images/events/masquerade_invitation.png"
     );
@@ -44,17 +43,19 @@ public sealed class MasqueradeInvitationEvent : CuteSakikoEvent
 
     private Task EnterDarkness()
     {
+        var healAmount = Owner?.Creature == null ? 0m : Math.Floor(Owner.Creature.MaxHp * 0.15m);
+        var lossAmount = Owner?.Creature == null ? 0m : Math.Floor(Owner.Creature.MaxHp * 0.05m);
         var options = new List<EventOption>
         {
-            new(this, Accept, ModOptionKey("SECOND", "ACCEPT")),
-            new(this, Refuse, ModOptionKey("SECOND", "REFUSE"))
+            OptionWithVars("SECOND", "ACCEPT", Accept, d => d.Add("Heal", healAmount)),
+            OptionWithVars("SECOND", "REFUSE", Refuse, d => d.Add("HpLoss", lossAmount))
+                .ThatDoesDamage(lossAmount)
         };
 
         if (HasSakiPlayer())
         {
-            _relicHoverTips ??= HoverTipFactory.FromRelic<MasqueradeRhapsody>().ToArray();
-            options.Add(new EventOption(this, BlindPerformance, ModOptionKey("SECOND", "BLIND_PERFORMANCE"),
-                _relicHoverTips));
+            options.Add(RelicOptionWithCustomText<MasqueradeRhapsody>(
+                "SECOND", "BLIND_PERFORMANCE", BlindPerformance));
         }
         else
         {
@@ -74,14 +75,14 @@ public sealed class MasqueradeInvitationEvent : CuteSakikoEvent
 
     private async Task Accept()
     {
-        var healAmount = Owner!.Creature.MaxHp * 0.15m;
+        var healAmount = Math.Floor(Owner!.Creature.MaxHp * 0.15m);
         await CreatureCmd.Heal(Owner.Creature, healAmount);
         SetEventFinished(PageDescription("ACCEPT_SUCCESS"));
     }
 
     private async Task Refuse()
     {
-        var lossAmount = Owner!.Creature.MaxHp * 0.05m;
+        var lossAmount = Math.Floor(Owner!.Creature.MaxHp * 0.05m);
         await CreatureCmd.Damage
         (
             new ThrowingPlayerChoiceContext(),

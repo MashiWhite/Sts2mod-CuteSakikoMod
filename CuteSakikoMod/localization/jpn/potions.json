@@ -6,5 +6,8 @@
   "CUTE_SAKIKO_MOD_POTION_LIVE_BOOST.title": "LiveBoostドリンク",
   "CUTE_SAKIKO_MOD_POTION_LIVE_BOOST.description": "[blue]{VigorPower:diff()}[/blue]層の[gold]活力[/gold]を得る。",
   "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.title": "野菜ジュース",
-  "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.description": "ランダムに[red]デバフ[/red]を1つ除去する。\n[blue]{WeakPower:diff()}[/blue]層の[gold]弱体[/gold]を得る。"
+  "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.description": "ランダムに[red]デバフ[/red]を1つ除去する。\n[blue]{WeakPower:diff()}[/blue]層の[gold]弱体[/gold]を得る。",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.title": "星石のポーション",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.description": "ランダムな[blue]10[/blue]枚のカードから[blue]1[/blue]枚以上を選んで、[gold]デッキ[/gold]に永久に追加する。",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.selectionScreenPrompt": "デッキに永久に追加するカードを1枚以上選ぶ"
 }

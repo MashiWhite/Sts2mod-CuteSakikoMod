@@ -9,8 +9,6 @@ namespace CuteSakikoMod.CuteSakikoModCode.Systems.Chord;
 /// </summary>
 public static class ChordAudioHelper
 {
-    private static readonly string AudioDir = AudioManager.AudioDirectory;
-
     private static readonly string[] StrumFiles =
         { "guitar_strum1.mp3", "guitar_strum2.mp3", "guitar_strum3.mp3", "guitar_strum4.mp3", "guitar_strum5.mp3" };
 
@@ -19,7 +17,7 @@ public static class ChordAudioHelper
     /// <summary>播放一次随机的吉他扫弦音效。</summary>
     public static void PlayStrumSound()
     {
-        var sfx = Path.Combine(AudioDir, StrumFiles[_rand.Next(StrumFiles.Length)]);
+        var sfx = AudioManager.ResolveAudioPath(StrumFiles[_rand.Next(StrumFiles.Length)]);
         AudioManager.PlaySound(sfx);
     }
 }

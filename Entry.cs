@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 using CuteSakikoMod.CuteSakikoModCode.CardPiles;
+using CuteSakikoMod.CuteSakikoModCode.Localization;
 using CuteSakikoMod.CuteSakikoModCode.Monsters.Weak;
 using CuteSakikoMod.CuteSakikoModCode.NetMessage;
 using CuteSakikoMod.CuteSakikoModCode.Nodes.SakiButton;
@@ -500,6 +501,7 @@ public class Entry
         // 4. Harmony 补丁
         var harmony = new Harmony("White.CuteSakikoMod");
         harmony.PatchAll();
+        LocManagerIconFormatters.EnsureInitialized();
         ModelDbDedupePatches.Apply();
 
         // 5. 提前注册自定义牌堆
@@ -513,6 +515,12 @@ public class Entry
             {
                 WritePolicy = RunSavedDataWritePolicy.WhenSet,
                 SyncLobbyOnChange = false
+            });
+        FourSeasonsManager.RunDataSlot = runDataStore.Register<FourSeasonsRunData>("FourSeasonsRunData",
+            options: new RunSavedDataOptions
+            {
+                WritePolicy = RunSavedDataWritePolicy.WhenSet,
+                SyncLobbyOnChange = true
             });
         FlybackManager.PlayerDataSlot = runDataStore.RegisterPerPlayer<PlayerFlybackData>("FlybackPlayerData",
             options: new RunSavedDataOptions

@@ -9,8 +9,8 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace CuteSakikoMod.CuteSakikoModCode.Cards.Rana.Uncommon;
 
 /// <summary>
-///     狂喵病爆发：造成 8 点伤害。本回合每打出过 1 张猫咪，本牌伤害 +3。
-///     升级：8 → 10，每张 +3 → +5。
+///     狂喵病爆发：造成 8 点伤害。本回合每打出过 1 张猫咪，本牌伤害 +5。
+///     升级：8 → 10，每张 +5 → +7（保留原升级增量 +2）。
 /// </summary>
 public class MeowRampage : CuteRanaCard
 {
@@ -21,7 +21,7 @@ public class MeowRampage : CuteRanaCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(8m),
-        new ExtraDamageVar(3m),
+        new ExtraDamageVar(5m),
         new CalculatedDamageVar(ValueProp.Move)
             .WithMultiplier((card, _) =>
             {
@@ -45,6 +45,6 @@ public class MeowRampage : CuteRanaCard
     protected override void OnUpgrade()
     {
         DynamicVars["CalculationBase"].UpgradeValueBy(2m); // 8 → 10
-        DynamicVars["ExtraDamage"].UpgradeValueBy(2m);     // +3 → +5
+        DynamicVars["ExtraDamage"].UpgradeValueBy(2m);     // +5 → +7
     }
 }

@@ -1,0 +1,20 @@
+{
+  "zhs": {
+    "events": {
+      "CUTE_SAKIKO_MOD_EVENT_RESULT_SKIP.title": "跳过剧情",
+      "CUTE_SAKIKO_MOD_EVENT_RESULT_SKIP.description": "立即退出该事件。"
+    }
+  },
+  "eng": {
+    "events": {
+      "CUTE_SAKIKO_MOD_EVENT_RESULT_SKIP.title": "Skip Story",
+      "CUTE_SAKIKO_MOD_EVENT_RESULT_SKIP.description": "Leave this event immediately."
+    }
+  },
+  "jpn": {
+    "events": {
+      "CUTE_SAKIKO_MOD_EVENT_RESULT_SKIP.title": "ストーリーをスキップ",
+      "CUTE_SAKIKO_MOD_EVENT_RESULT_SKIP.description": "ただちにこのイベントを終了する。"
+    }
+  }
+}

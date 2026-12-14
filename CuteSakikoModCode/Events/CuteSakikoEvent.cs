@@ -1,5 +1,15 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using CuteSakikoMod.CuteSakikoModCode.Others.Config;
+using Godot;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Events;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -12,6 +22,14 @@ namespace CuteSakikoMod.CuteSakikoModCode.Events;
 /// </summary>
 public abstract class CuteSakikoEvent : ModEventTemplate
 {
+    private const string ResultSkipOptionKey = "CUTE_SAKIKO_MOD_EVENT_RESULT_SKIP";
+
+    private List<string>? _pagedKeys;
+    private int _pagedIndex;
+    private Func<Task>? _pagedDone;
+    private bool _pagedFinal;
+    private bool _pagedAllowSkip;
+
     /// <summary>
     ///     本事件是否需要 mod 角色才能解锁全部选项。
     ///     true  → 受“需要 mod 角色的事件”开关控制（如沙滩、情感二重奏、错位）。
@@ -108,5 +126,214 @@ public abstract class CuteSakikoEvent : ModEventTemplate
     protected virtual bool IsAllowedInternal(IRunState runState)
     {
         return true;
+    }
+
+    /// <summary>
+    ///     生成一个带动态描述变量的选项。描述里的 {Heal} / {HpLoss} / {MaxHpLoss}
+    ///     由 addVars 写入实际数值，避免让玩家自己拿百分比算血量。
+    /// </summary>
+    protected EventOption OptionWithVars(
+        string page,
+        string option,
+        Func<Task>? onChosen,
+        Action<LocString>? addVars = null,
+        params IHoverTip[] hoverTips)
+    {
+        var title = L10NLookup($"{Id.Entry}.pages.{page}.options.{option}.title");
+        var description = L10NLookup($"{Id.Entry}.pages.{page}.options.{option}.description");
+        addVars?.Invoke(description);
+        var textKey = page == "INITIAL" ? InitialOptionKey(option) : ModOptionKey(page, option);
+        return new EventOption(this, onChosen, title, description, textKey, hoverTips);
+    }
+
+    /// <summary>
+    ///     生成一个带遗物悬浮提示的选项，保留事件自己的对话标题/效果描述。
+    ///     与 EventOption.FromRelic 等价，但不会把标题/描述替换成遗物名。
+    /// </summary>
+    protected EventOption RelicOptionWithCustomText<T>(
+        string page,
+        string option,
+        Func<Task>? onChosen,
+        params IHoverTip[] extraHoverTips) where T : RelicModel
+    {
+        var relic = ModelDb.Relic<T>().ToMutable();
+        relic.Owner = Owner;
+        var title = L10NLookup($"{Id.Entry}.pages.{page}.options.{option}.title");
+        var description = L10NLookup($"{Id.Entry}.pages.{page}.options.{option}.description");
+        var hoverTips = HoverTipFactory.FromRelic(relic).Concat(extraHoverTips).ToArray();
+        var textKey = page == "INITIAL" ? InitialOptionKey(option) : ModOptionKey(page, option);
+        return new EventOption(this, onChosen, title, description, textKey, hoverTips)
+            .WithRelic(relic);
+    }
+
+    /// <summary>
+    ///     自动分页：读取 BASE__1、BASE__2…（不存在则退回 BASE），
+    ///     每页只带 CONTINUE，最后一页点完调用 onDone。
+    /// </summary>
+    protected Task ShowPagedPage(string basePageKey, Func<Task> onDone, bool allowSkip = false)
+    {
+        _pagedKeys = CollectChunkKeys(basePageKey, includeBaseFirst: false);
+        _pagedIndex = 0;
+        _pagedDone = onDone;
+        _pagedFinal = false;
+        _pagedAllowSkip = allowSkip;
+        return ShowCurrentPagedChunk();
+    }
+
+    /// <summary>
+    ///     自动分页的终点页：前面的 chunk 用 CONTINUE，最后一页直接 SetEventFinished。
+    /// </summary>
+    protected Task ShowPagedFinal(string basePageKey)
+    {
+        var keys = CollectChunkKeys(basePageKey, includeBaseFirst: false);
+        if (keys.Count == 1 && keys[0] == basePageKey)
+        {
+            SetEventFinished(LookupPage(keys[0]));
+            return Task.CompletedTask;
+        }
+        _pagedKeys = keys;
+        _pagedIndex = 0;
+        _pagedDone = null;
+        _pagedFinal = true;
+        _pagedAllowSkip = false;
+        if (keys.Count == 1)
+        {
+            SetEventFinished(LookupPage(keys[0]));
+            _pagedKeys = null;
+            return Task.CompletedTask;
+        }
+        return ShowCurrentPagedChunk();
+    }
+
+    /// <summary>
+    ///     初始页自动分页：INITIAL 本身是第 1 页，额外读取 INITIAL__2、INITIAL__3…
+    /// </summary>
+    protected IReadOnlyList<EventOption> BeginPagedInitialOptions(string basePageKey, Func<Task> onDone)
+    {
+        _pagedKeys = CollectChunkKeys(basePageKey, includeBaseFirst: true);
+        _pagedIndex = 0;
+        _pagedDone = onDone;
+        _pagedFinal = false;
+        _pagedAllowSkip = false;
+        return new List<EventOption>
+        {
+            new(this, AdvancePagedChunk, InitialOptionKey("CONTINUE"))
+        };
+    }
+
+    private List<string> CollectChunkKeys(string basePageKey, bool includeBaseFirst)
+    {
+        var keys = new List<string>();
+        if (includeBaseFirst)
+        {
+            keys.Add(basePageKey);
+            for (var i = 2; ; i++)
+            {
+                var key = $"{basePageKey}__{i}";
+                if (!LocString.Exists("events", $"{Id.Entry}.pages.{key}.description")) break;
+                keys.Add(key);
+            }
+        }
+        else
+        {
+            for (var i = 1; ; i++)
+            {
+                var key = $"{basePageKey}__{i}";
+                if (!LocString.Exists("events", $"{Id.Entry}.pages.{key}.description")) break;
+                keys.Add(key);
+            }
+            if (keys.Count == 0) keys.Add(basePageKey);
+        }
+        return keys;
+    }
+
+    private LocString LookupPage(string pageKey)
+        => L10NLookup($"{Id.Entry}.pages.{pageKey}.description");
+
+    private Task ShowCurrentPagedChunk()
+    {
+        var key = _pagedKeys![_pagedIndex];
+        var options = new List<EventOption>
+        {
+            new(this, AdvancePagedChunk, ModOptionKey(key, "CONTINUE"))
+        };
+
+        // 选项后的结局分页也允许跳过：直接退出事件，不展示剩余页面。
+        if (_pagedFinal && _pagedIndex < _pagedKeys.Count - 1)
+            options.Add(new(this, SkipPagedFinal, ResultSkipOptionKey));
+        else if (!_pagedFinal && _pagedAllowSkip && _pagedIndex < _pagedKeys.Count - 1)
+            options.Add(new(this, SkipPagedOutcome, ResultSkipOptionKey));
+
+        SetEventState(LookupPage(key), options);
+        return Task.CompletedTask;
+    }
+
+    private Task SkipPagedFinal()
+    {
+        if (!_pagedFinal || _pagedKeys == null || _pagedKeys.Count == 0)
+            return Task.CompletedTask;
+
+        return ExitEventImmediately();
+    }
+
+    /// <summary>奖励/选项后的普通分页（ShowPagedPage）直接退出事件。</summary>
+    private Task SkipPagedOutcome()
+    {
+        if (_pagedFinal || !_pagedAllowSkip) return Task.CompletedTask;
+
+        return ExitEventImmediately();
+    }
+
+    /// <summary>
+    ///     结局跳过：直接结束当前事件并回到地图，不再展示剩余的结局分页。
+    ///     SetEventFinished 后调用 NEventRoom.Proceed（延迟一帧，等这次选项回调/同步收尾）。
+    /// </summary>
+    private Task ExitEventImmediately()
+    {
+        _pagedKeys = null;
+        _pagedDone = null;
+        _pagedIndex = 0;
+        _pagedFinal = false;
+        _pagedAllowSkip = false;
+        SetEventFinished(new LocString("events", ResultSkipOptionKey + ".description"));
+        Callable.From(() => NEventRoom.Proceed()).CallDeferred();
+        return Task.CompletedTask;
+    }
+
+    private async Task AdvancePagedChunk()
+    {
+        _pagedIndex++;
+        if (_pagedKeys == null)
+        {
+            if (_pagedDone != null) await _pagedDone();
+            return;
+        }
+
+        if (_pagedFinal)
+        {
+            if (_pagedIndex < _pagedKeys.Count - 1)
+            {
+                await ShowCurrentPagedChunk();
+                return;
+            }
+            var lastKey = _pagedKeys[_pagedIndex];
+            _pagedKeys = null;
+            _pagedFinal = false;
+            _pagedAllowSkip = false;
+            SetEventFinished(LookupPage(lastKey));
+            return;
+        }
+
+        if (_pagedIndex < _pagedKeys.Count)
+        {
+            await ShowCurrentPagedChunk();
+            return;
+        }
+
+        var done = _pagedDone;
+        _pagedKeys = null;
+        _pagedDone = null;
+        _pagedAllowSkip = false;
+        if (done != null) await done();
     }
 }

@@ -61,6 +61,14 @@
         <Sts2DataDir>$(Sts2Path)/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_x86_64</Sts2DataDir>
     </PropertyGroup>
 
+    <!-- 游戏安装目录（固定指向安装本体，不随 -p:Sts2Path 覆盖）：
+         SmartFormat / ZString 只在安装目录里，按版本 refs 目录没有。 -->
+    <PropertyGroup>
+        <Sts2InstallDataDir Condition="'$(IsWindows)' == 'true'">$(SteamLibraryPath)/common/Slay the Spire 2/data_sts2_windows_x86_64</Sts2InstallDataDir>
+        <Sts2InstallDataDir Condition="'$(IsLinux)' == 'true'">$(SteamLibraryPath)/common/Slay the Spire 2/data_sts2_linuxbsd_x86_64</Sts2InstallDataDir>
+        <Sts2InstallDataDir Condition="'$(IsOSX)' == 'true'">$(SteamLibraryPath)/common/Slay the Spire 2/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_x86_64</Sts2InstallDataDir>
+    </PropertyGroup>
+
     <PropertyGroup>
         <NoWarn>$(NoWarn);MSB3270</NoWarn>
     </PropertyGroup>
@@ -127,6 +135,22 @@
         </Reference>
         <Reference Include="Steamworks.NET">
             <HintPath>$(Sts2DataDir)/Steamworks.NET.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SmartFormat" Condition="Exists('$(Sts2DataDir)/SmartFormat.dll')">
+            <HintPath>$(Sts2DataDir)/SmartFormat.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SmartFormat" Condition="!Exists('$(Sts2DataDir)/SmartFormat.dll')">
+            <HintPath>$(Sts2InstallDataDir)/SmartFormat.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SmartFormat.ZString" Condition="Exists('$(Sts2DataDir)/SmartFormat.ZString.dll')">
+            <HintPath>$(Sts2DataDir)/SmartFormat.ZString.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SmartFormat.ZString" Condition="!Exists('$(Sts2DataDir)/SmartFormat.ZString.dll')">
+            <HintPath>$(Sts2InstallDataDir)/SmartFormat.ZString.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>

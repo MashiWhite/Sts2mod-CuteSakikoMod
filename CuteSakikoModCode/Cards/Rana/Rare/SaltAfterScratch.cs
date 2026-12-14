@@ -10,8 +10,8 @@ namespace CuteSakikoMod.CuteSakikoModCode.Cards.Rana.Rare;
 
 /// <summary>
 ///     猫抓完就撒盐：造成 8 点伤害。
-///     本场战斗每打出过 1 张猫咪，本牌伤害 +2。
-///     升级：8 → 10，每张 +2 → +4。
+///     本场战斗每打出过 1 张猫咪，本牌伤害 +3。
+///     升级：8 → 10，每张 +3 → +5。
 ///     计数来源：NekoCounterManager（战斗作用域单例，ModelDb.Singleton 访问）。
 /// </summary>
 public class SaltAfterScratch : CuteRanaCard
@@ -23,7 +23,7 @@ public class SaltAfterScratch : CuteRanaCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(8m),
-        new ExtraDamageVar(2m),
+        new ExtraDamageVar(3m),
         new CalculatedDamageVar(ValueProp.Move)
             .WithMultiplier((card, _) =>
             {
@@ -47,6 +47,6 @@ public class SaltAfterScratch : CuteRanaCard
     protected override void OnUpgrade()
     {
         DynamicVars["CalculationBase"].UpgradeValueBy(2m); // 8 → 10
-        DynamicVars["ExtraDamage"].UpgradeValueBy(2m);     // +2 → +4
+        DynamicVars["ExtraDamage"].UpgradeValueBy(2m);     // +3 → +5
     }
 }

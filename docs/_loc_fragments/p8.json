@@ -1,0 +1,26 @@
+{
+  "zhs": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.title": "sumimi专辑",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.description": "每场战斗第二回合，选择一张手牌遗忘。\n[gold]右键[/gold]播放[gold]《Here, the world!》[/gold]。再次[gold]右键[/gold]暂停。",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.flavor": "[sine][gold]和你一起 为这个世界献上祝福！[/gold][/sine]",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.selectionScreenPrompt": "选择一张手牌遗忘"
+    }
+  },
+  "eng": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.title": "sumimi Album",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.description": "On the second turn of each combat, choose a card in your hand to forget.\n[gold]Right-click[/gold] to play [gold]\"Here, the world!\"[/gold]. Right-click again to pause.",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.flavor": "[sine][gold]Together with you, blessings upon this world![/gold][/sine]",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.selectionScreenPrompt": "Choose a card in your hand to forget"
+    }
+  },
+  "jpn": {
+    "relics": {
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.title": "sumimiアルバム",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.description": "各戦闘の2ターン目に、手札を1枚選んで忘れる。\n[gold]右クリック[/gold]で[gold]『Here, the world!』[/gold]を再生。もう一度[gold]右クリック[/gold]で一時停止。",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.flavor": "[sine][gold]あなたと一緒に、この世界に祝福を！[/gold][/sine]",
+      "CUTE_SAKIKO_MOD_RELIC_SUMIMI_ALBUM.selectionScreenPrompt": "手札から1枚選んで忘れる"
+    }
+  }
+}

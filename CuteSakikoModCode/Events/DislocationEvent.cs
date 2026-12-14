@@ -39,7 +39,11 @@ public sealed class DislocationEvent : CuteSakikoEvent
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
-        return new List<EventOption> { new(this, GoPage2, InitialOptionKey("CONTINUE")) };
+        return new List<EventOption>
+        {
+            new(this, GoPage2, InitialOptionKey("CONTINUE")),
+            new(this, GoPage4, InitialOptionKey("SKIP_STORY"))
+        };
     }
 
     private Task GoPage2()

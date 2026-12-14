@@ -1,3 +1,4 @@
+using System;
 using CuteSakikoMod.CuteSakikoModCode.Character.Mujica;
 using CuteSakikoMod.CuteSakikoModCode.Character.Mygo;
 using CuteSakikoMod.CuteSakikoModCode.Relics.Event;
@@ -41,7 +42,8 @@ public sealed class SteamEvent : CuteSakikoEvent
     {
         return new List<EventOption>
         {
-            new(this, ListenClosely, InitialOptionKey("LISTEN_CLOSELY"))
+            new(this, ListenClosely, InitialOptionKey("LISTEN_CLOSELY")),
+            new(this, WatchClosely, InitialOptionKey("SKIP_STORY"))
         };
     }
 
@@ -61,10 +63,11 @@ public sealed class SteamEvent : CuteSakikoEvent
     private Task WatchClosely()
     {
         _relicTips ??= HoverTipFactory.FromRelic<MaskInSteam>().ToArray();
+        var healAmount = Owner?.Creature == null ? 0m : Math.Floor(Owner.Creature.MaxHp * 0.2m);
 
         var options = new List<EventOption>
         {
-            new(this, SitAtEdge, ModOptionKey("THIRD", "SIT_AT_EDGE")),
+            OptionWithVars("THIRD", "SIT_AT_EDGE", SitAtEdge, d => d.Add("Heal", healAmount)),
             new(this, TakePhoto, ModOptionKey("THIRD", "TAKE_PHOTO"))
         };
 
@@ -88,7 +91,7 @@ public sealed class SteamEvent : CuteSakikoEvent
     // 选项1：在池边坐下泡脚 → 恢复 20% 最大生命值
     private async Task SitAtEdge()
     {
-        var healAmount = Owner!.Creature.MaxHp * 0.2m;
+        var healAmount = Math.Floor(Owner!.Creature.MaxHp * 0.2m);
         await CreatureCmd.Heal(Owner.Creature, healAmount);
         SetEventFinished(PageDescription("SIT_AT_EDGE_DESC"));
     }

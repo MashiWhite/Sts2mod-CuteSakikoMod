@@ -119,6 +119,15 @@ public class TimeWatch : CuteSakikoEventRelic
     private void SetGloryBossEncounter()
     {
         if (Owner?.RunState == null) return;
+
+        // 四季虫歌优先走共享兼容 helper：有 TimeWatch 时星爱音第一、立希第二；
+        // 没有 TimeWatch 时立希第一。普通模式只有单 Boss 槽时取星爱音。
+        if (Owner.Relics.Any(relic => relic is FourSeasonsSong))
+        {
+            GloryBossCompat.Apply(Owner);
+            return;
+        }
+
         var gloryAct = Owner.RunState.Acts.FirstOrDefault(act => act is Glory);
         if (gloryAct == null) return;
 
