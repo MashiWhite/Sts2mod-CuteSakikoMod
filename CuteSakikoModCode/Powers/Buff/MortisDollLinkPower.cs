@@ -23,31 +23,120 @@ public sealed class MortisDollLinkPower : CuteSakikoModPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override decimal ModifyHpLostAfterOsty(
+    /// <summary>记录致死一击的未格挡伤害，供 AfterDeath 补结算。</summary>
+    private int _pendingLethalDamage;
+
+    public override decimal ModifyHpLostAfterOstyLate(
         Creature target,
         decimal amount,
         ValueProp props,
         Creature? dealer,
+        CardModel? cardSource
+#if STS2_AT_LEAST_0_115_0
+        , DamagePreviewTiming timing
+#endif
+        )
+    {
+        if (target != Owner) return amount;
+
+#if STS2_AT_LEAST_0_115_0
+        if (timing != DamagePreviewTiming.None) return amount;
+#endif
+
+        if (amount <= 0 || Owner.CurrentHp <= 0)
+        {
+            _pendingLethalDamage = 0;
+            return amount;
+        }
+
+        // 只有这一击足以致死时才需要补结算；非致死交给 AfterDamageReceived。
+        _pendingLethalDamage = amount >= Owner.CurrentHp
+            ? (int)Math.Ceiling(amount)
+            : 0;
+
+        return amount;
+    }
+
+    public override async Task AfterDamageReceived(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        DamageResult result,
+        ValueProp props,
+        Creature? dealer,
         CardModel? cardSource)
     {
-        if (target != Owner || amount <= 0) return amount;
+        if (target != Owner) return;
+
+        _pendingLethalDamage = 0;
+
+        // UnblockedDamage 只含实际掉血，OverkillDamage 另算；两者相加才是这一笔伤害。
+        var sharedDamage = result.UnblockedDamage + result.OverkillDamage;
+        if (sharedDamage <= 0) return;
 
         var player = Owner.Player;
         var doll = player?.PlayerCombatState?.GetPet<MortisDoll>();
-        if (doll == null || !doll.IsAlive) return amount;
+        if (doll == null || !doll.IsAlive) return;
 
         // 玩偶吃同一笔未格挡伤害；玩家伤害不转移、不减免。
-        _ = DamageCompat.Damage(
-            new ThrowingPlayerChoiceContext(),
+        await DamageCompat.Damage(
+            choiceContext,
             doll,
-            amount,
+            sharedDamage,
             ValueProp.Unpowered,
             null,
             null,
             null);
 
         MortisDollUI.Refresh(player);
+    }
 
-        return amount;
+#if STS2_AT_LEAST_0_113_0
+    public override async Task AfterDeath(
+        PlayerChoiceContext choiceContext,
+        Creature creature,
+        CardModel? source,
+        bool wasRemovalPrevented,
+        float deathAnimLength)
+#else
+    public override async Task AfterDeath(
+        PlayerChoiceContext choiceContext,
+        Creature creature,
+        bool wasRemovalPrevented,
+        float deathAnimLength)
+#endif
+    {
+        if (creature != Owner) return;
+
+        if (wasRemovalPrevented)
+        {
+            _pendingLethalDamage = 0;
+            return;
+        }
+
+        var player = Owner.Player;
+        var doll = player?.PlayerCombatState?.GetPet<MortisDoll>();
+
+        var sharedDamage = _pendingLethalDamage;
+        _pendingLethalDamage = 0;
+
+        if (doll == null || !doll.IsAlive) return;
+
+        // 致死一击也共享；然后无论共享伤害是否打死玩偶，都清掉它，避免死亡玩家的玩偶继续行动。
+        if (sharedDamage > 0)
+        {
+            await DamageCompat.Damage(
+                choiceContext,
+                doll,
+                sharedDamage,
+                ValueProp.Unpowered,
+                null,
+                null,
+                null);
+        }
+
+        if (doll.IsAlive)
+            await CreatureCmd.Kill(doll);
+
+        MortisDollUI.Refresh(player);
     }
 }

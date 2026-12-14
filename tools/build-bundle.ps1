@@ -9,9 +9,9 @@
 #   compat/<版本>/CuteSakikoMod.Compat.dll + compat-target.txt
 #
 # 用法：
-#   pwsh -File tools\build-bundle.ps1 -GameVersions '0.107.1,0.111.0,0.113.0,0.114.0' -Deploy
+#   pwsh -File tools\build-bundle.ps1 -GameVersions '0.107.1,0.111.0,0.113.0,0.114.0,0.115.0' -Deploy
 param(
-    [string[]]$GameVersions = @('0.107.1', '0.111.0', '0.113.0', '0.114.0'),
+    [string[]]$GameVersions = @('0.107.1', '0.111.0', '0.113.0', '0.114.0', '0.115.0'),
     [string]$OutDir = 'E:\SLJT2\.build-check\mainmod-bundle',
     [switch]$Deploy,
     [string]$ModsDir = 'E:\SteamLibrary\steamapps\common\Slay the Spire 2\mods'
@@ -34,8 +34,8 @@ function Resolve-RefsDir([string]$Version) {
 }
 
 function Resolve-RitsuLib([string]$Version) {
-    # RitsuLib 0.6.16 起支持 0.114：主包按 0.114 API 编译，旧版本必须用对应的 Compat 包。
-    $pkgVersion = '0.6.16'
+    # RitsuLib 0.6.18（2026-12-11）：主包按 0.114 API 编译，旧版本必须用对应的 Compat 包。
+    $pkgVersion = '0.6.18'
     if ([version]$Version -ge [version]'0.114.0') {
         return @{
             Id = 'STS2.RitsuLib'

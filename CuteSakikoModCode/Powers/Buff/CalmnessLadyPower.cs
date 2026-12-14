@@ -22,7 +22,11 @@ public sealed class CalmnessLadyPower : CuteSakikoModPower
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource
+#if STS2_AT_LEAST_0_115_0
+        , DamagePreviewTiming timing
+#endif
+        )
     {
         if (target != Owner) return amount;
         if (Amount <= 0) return amount;

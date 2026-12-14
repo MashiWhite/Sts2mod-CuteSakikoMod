@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -56,7 +56,11 @@ public sealed class BeatingHeartPower : CuteSakikoModPower
         Decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource
+#if STS2_AT_LEAST_0_115_0
+        , DamagePreviewTiming timing
+#endif
+        )
     {
         if (target != Owner || amount <= 0) return amount;
 

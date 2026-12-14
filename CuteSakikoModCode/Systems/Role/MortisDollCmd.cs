@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -49,6 +49,15 @@ public static class MortisDollCmd
             DollProxies.Remove(doll);
             return;
         }
+
+        // 玩家已经死亡时，玩偶不再行动，并立即清掉，避免死亡队友的玩偶继续输出。
+        var owner = doll.PetOwner;
+        if (owner?.Creature is { IsAlive: false })
+        {
+            await CreatureCmd.Kill(doll);
+            return;
+        }
+
         var combatState = doll.CombatState;
         if (combatState == null) return;
         if (!DollIntentEffects.TryGetValue(doll, out var e)) return;

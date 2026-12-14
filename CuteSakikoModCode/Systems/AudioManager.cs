@@ -4,6 +4,9 @@ using CuteSakikoMod.CuteSakikoModCode.Others.Config;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Saves;
+#if STS2_AT_LEAST_0_115_0
+using MegaCrit.Sts2.Core.Modding;
+#endif
 using FileAccess = Godot.FileAccess;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Systems;
@@ -13,11 +16,13 @@ public static class AudioManager
     // ---- 内部节点 ----
     private static Node? _audioRoot;
 
+#if !STS2_AT_LEAST_0_115_0
     private static string? _audioDir;
 
     /// <summary>
     /// 加载器结构下程序集位于 compat/&lt;游戏版本&gt;/，而音频固定在 mod 根目录的 audio/。
     /// 因此从程序集目录向上逐层查找第一个真实存在的 audio 目录。
+    /// 0.115 起改用 ModStorage 读取，不再做这一步文件系统扫描。
     /// </summary>
     public static string AudioDirectory
     {
@@ -40,13 +45,26 @@ public static class AudioManager
             return _audioDir;
         }
     }
+#endif
 
-    public static string ResolveAudioPath(string fileName) => Path.Combine(AudioDirectory, fileName);
+    public static string ResolveAudioPath(string fileName)
+    {
+#if STS2_AT_LEAST_0_115_0
+        // 0.115 起由 ModStorage.ReadModFolderBytes 读取，逻辑路径相对 mod 根目录。
+        return "audio/" + fileName.Replace('\\', '/');
+#else
+        return Path.Combine(AudioDirectory, fileName);
+#endif
+    }
 
     // ---- 音乐播放器 ----
     private static AudioStreamPlayer? _musicPlayer;
     private static string? _currentMusicPath;
     private static bool _nativeMusicStopped;
+
+    // ---- 音频流缓存 ----
+    private static readonly Dictionary<string, AudioStream> _streamCache =
+        new(StringComparer.OrdinalIgnoreCase);
 
     // ---- 音效去重字典 ----
     private static readonly Dictionary<string, AudioStreamPlayer> _activeSfx = new();
@@ -100,37 +118,54 @@ public static class AudioManager
         root.AddChild(_audioRoot);
     }
 
-    private static AudioStream? LoadAudioStream(string path)
+    private static byte[]? ReadAudioBytes(string path)
     {
-        if (string.IsNullOrEmpty(path)) return null;
         try
         {
-            byte[] data;
+#if STS2_AT_LEAST_0_115_0
+            if (!path.StartsWith("res://", StringComparison.OrdinalIgnoreCase)
+                && !Path.IsPathRooted(path))
+            {
+                return ModStorage.For("CuteSakikoMod").ReadModFolderBytes(path);
+            }
+#endif
+
             if (path.StartsWith("res://", StringComparison.OrdinalIgnoreCase))
             {
                 using var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
-                if (file == null) return null;
-                data = file.GetBuffer((long)file.GetLength());
-            }
-            else
-            {
-                if (!File.Exists(path)) return null;
-                data = File.ReadAllBytes(path);
+                return file?.GetBuffer((long)file.GetLength());
             }
 
-            var ext = Path.GetExtension(path).ToLowerInvariant();
-            return ext switch
-            {
-                ".mp3" => new AudioStreamMP3 { Data = data },
-                ".ogg" => AudioStreamOggVorbis.LoadFromBuffer(data),
-                ".wav" => AudioStreamWav.LoadFromBuffer(data),
-                _ => null
-            };
+            if (!File.Exists(path)) return null;
+            return File.ReadAllBytes(path);
         }
         catch
         {
             return null;
         }
+    }
+
+    private static AudioStream? LoadAudioStream(string path)
+    {
+        if (string.IsNullOrEmpty(path)) return null;
+        if (_streamCache.TryGetValue(path, out var cached)) return cached;
+
+        var data = ReadAudioBytes(path);
+        if (data == null) return null;
+
+        var ext = Path.GetExtension(path).ToLowerInvariant();
+        AudioStream? stream = ext switch
+        {
+            ".mp3" => new AudioStreamMP3 { Data = data },
+            ".ogg" => AudioStreamOggVorbis.LoadFromBuffer(data),
+            ".wav" => AudioStreamWav.LoadFromBuffer(data),
+            _ => null
+        };
+
+        if (stream != null)
+            _streamCache[path] = stream;
+
+        return stream;
     }
 
     private static void PlaySoundInternal(string filePath, float baseVolume)

@@ -59,7 +59,11 @@ public sealed class MovementNotFinishedPower : CuteSakikoModPower
         Decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource
+#if STS2_AT_LEAST_0_115_0
+        , DamagePreviewTiming timing
+#endif
+        )
     {
         if (target != Owner || amount <= 0) return amount;
         var reduction = GetDamageReduction();

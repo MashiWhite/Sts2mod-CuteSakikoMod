@@ -23,8 +23,6 @@ namespace CuteSakikoMod.CuteSakikoModCode.Relics.Rana.Starter;
 public class MatchaParfait : CuteRanaRelic, IModRightClickableRelic,
     IRelicExtraIconAmountLabelSpecsProvider, IRelicExtraIconAmountLabelsChangeSource
 {
-    private static readonly string AudioDir = AudioManager.AudioDirectory;
-
     private static readonly string[] ParfaitSfxFiles =
     {
         "rana1.mp3", "rana2.mp3", "rana3.mp3", "rana4.mp3", "rana5.mp3",
@@ -189,7 +187,7 @@ public class MatchaParfait : CuteRanaRelic, IModRightClickableRelic,
         for (var i = 0; i < amount; i++)
         {
             // 播放随机音效
-            var sfx = Path.Combine(AudioDir, ParfaitSfxFiles[_rand.Next(ParfaitSfxFiles.Length)]);
+            var sfx = AudioManager.ResolveAudioPath(ParfaitSfxFiles[_rand.Next(ParfaitSfxFiles.Length)]);
             AudioManager.PlaySound(sfx);
 
             CurrentTurnCount++;

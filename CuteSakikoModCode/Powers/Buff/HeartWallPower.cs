@@ -64,7 +64,11 @@ public sealed class HeartWallPower : CuteSakikoModPower
     // 免疫判定：只对 Owner 自己生效，只看 Owner 自己的免疫表
     public override decimal ModifyHpLostAfterOsty(
         Creature target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource
+#if STS2_AT_LEAST_0_115_0
+        , DamagePreviewTiming timing
+#endif
+        )
     {
         if (target != Owner || amount <= 0) return amount;
         if (cardSource != null && State.ImmuneCardIds.Contains(cardSource.Id))
