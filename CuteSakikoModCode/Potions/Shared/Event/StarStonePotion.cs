@@ -33,10 +33,13 @@ public sealed class StarStonePotion : CuteSakikoSharedPotion
         if (character == null) return;
 
         var options = CardCreationOptions.ForNonCombatWithUniformOdds(new[] { character.CardPool });
-        var rewardPool = options.GetPossibleCards(player)
-            .Where(c => (c.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare)
-                        && c.IsAllowedInRun(player.RunState))
-            .ToList();
+        var rewardCards = options.GetPossibleCards(player)
+            .Where(c => c.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare);
+#if STS2_AT_LEAST_0_113_0
+        // IsAllowedInRun 是 0.113 才加入的：旧版 GetPossibleCards 已经按各自卡池/条件过滤。
+        rewardCards = rewardCards.Where(c => c.IsAllowedInRun(player.RunState));
+#endif
+        var rewardPool = rewardCards.ToList();
         if (rewardPool.Count == 0) return;
 
         var rng = player.RunState.Rng.CombatCardGeneration;

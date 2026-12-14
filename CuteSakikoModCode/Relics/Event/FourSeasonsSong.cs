@@ -16,6 +16,7 @@ public sealed class FourSeasonsSong : CuteSakikoEventRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
 
+#if CSK_GAME_108_OR_NEWER
     public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
@@ -23,6 +24,14 @@ public sealed class FourSeasonsSong : CuteSakikoEventRelic
         Creature? dealer,
         CardModel? cardSource,
         CardPlay? cardPlay)
+#else
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource)
+#endif
     {
         if (Owner?.Creature == null || target != Owner.Creature) return 1m;
         if (Owner.RunState?.CurrentRoom?.RoomType != RoomType.Event) return 1m;

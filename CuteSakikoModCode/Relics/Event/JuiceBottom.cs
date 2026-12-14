@@ -6,6 +6,9 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
+#if !STS2_AT_LEAST_0_114_0
+using MegaCrit.Sts2.Core.ValueProps;
+#endif
 
 namespace CuteSakikoMod.CuteSakikoModCode.Relics.Event;
 
@@ -75,7 +78,12 @@ public sealed class JuiceBottom : CuteSakikoEventRelic
         var loss = Math.Min(2m, creature.CurrentHp - 1m);
         if (loss <= 0m) return Task.CompletedTask;
 
+#if STS2_AT_LEAST_0_114_0
         creature.LoseHpInternal(loss);
+#else
+        // 0.107～0.113 的 LoseHpInternal 仍要求 ValueProp；直接扣血用 Unpowered。
+        creature.LoseHpInternal(loss, ValueProp.Unpowered);
+#endif
         Flash();
         return Task.CompletedTask;
     }

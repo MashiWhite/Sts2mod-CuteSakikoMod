@@ -96,6 +96,7 @@ public sealed class FourSeasons : CuteSakikoEventRelic
         return Task.CompletedTask;
     }
 
+#if CSK_GAME_108_OR_NEWER
     public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
@@ -103,6 +104,14 @@ public sealed class FourSeasons : CuteSakikoEventRelic
         Creature? dealer,
         CardModel? cardSource,
         CardPlay? cardPlay)
+#else
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource)
+#endif
     {
         return GetSeasonIndex() switch
         {
