@@ -1,8 +1,10 @@
 using CuteSakikoMod.CuteSakikoModCode.Others.Config;
+using System.Reflection;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Rooms;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Systems;
 
@@ -21,9 +23,17 @@ public static class AlbumMusicManager
     private static Node? _albumAudioRoot;
     private static bool _isPlaying;
     private static double _resumePositionSeconds;
+    private static string? _savedNativeTrack;
 
     // 仅用于「专辑自己调用 NRunMusicController.StopMusic()」时，避免被 StopMusic 的 Harmony 前缀当成外部停曲。
     private static bool _suppressingNativeForAlbum;
+
+    internal static bool IsSuppressingNativeTakeover => _suppressingNativeForAlbum;
+
+    private static readonly FieldInfo? NativeCurrentTrackField = typeof(NRunMusicController)
+        .GetField("_currentTrack", BindingFlags.Instance | BindingFlags.NonPublic);
+    private static readonly FieldInfo? NativeCurrentAmbienceField = typeof(NRunMusicController)
+        .GetField("_currentAmbience", BindingFlags.Instance | BindingFlags.NonPublic);
 
     public static bool IsPlaying => _isPlaying;
 
@@ -193,6 +203,14 @@ public static class AlbumMusicManager
         var controller = NRunMusicController.Instance;
         if (controller == null) return;
 
+        // 记下停播前的原版曲目：恢复时用 PlayCustomMusic 原样续回，不再让 UpdateMusic 按 seed 重选。
+        try { _savedNativeTrack = NativeCurrentTrackField?.GetValue(controller) as string; }
+        catch { _savedNativeTrack = null; }
+
+        // 这里仍然调用原版 StopMusic 的「停事件 + 清状态」，但 UnloadActBanks 会被
+        // SumimiAlbumKeepActBankPatch 跳过：专辑播放期间原版仍会调 UpdateTrack / UpdateMusicParameter /
+        // TriggerCampfireGoingOut 等往 _proxy 发 FMOD 参数，音库被卸后这些调用会让底层 FMOD 直接崩
+        // （工坊反馈 BUG-E-1215-01）。只跳过这一次接管触发的卸载，其它 StopMusic 调用方不受影响。
         _suppressingNativeForAlbum = true;
         try
         {
@@ -202,6 +220,11 @@ public static class AlbumMusicManager
         {
             _suppressingNativeForAlbum = false;
         }
+
+        // StopMusic 只释放了 _ambienceEv（stop_ambience），没有清 _currentAmbience；
+        // 清成 null，恢复时 UpdateAmbience 才会重新建环境音事件。
+        try { NativeCurrentAmbienceField?.SetValue(controller, null); }
+        catch { /* 反射失败只是环境音恢复晚一拍，不影响本修复 */ }
     }
 
     private static void RestoreNativeMusic()
@@ -209,7 +232,31 @@ public static class AlbumMusicManager
         // 正常路径下其它 mod 循环音乐在专辑播放期间会被 AudioManager.PlayMusicInternal 忽略，这里是兜底：
         // 若仍有人占用，就不抢原版 BGM，让它按自己的 StopMusic 流程恢复。
         if (AudioManager.HasActiveModMusic) return;
-        NRunMusicController.Instance?.UpdateMusic();
+        var controller = NRunMusicController.Instance;
+        if (controller == null) return;
+
+        var savedTrack = _savedNativeTrack;
+        _savedNativeTrack = null;
+        try
+        {
+            if (!string.IsNullOrEmpty(savedTrack))
+            {
+                // 原样续回停播前那首（同名曲目不会按 seed 重抽）；音库本次 takeover 没有卸载，直接可用。
+                NativeCurrentTrackField?.SetValue(controller, savedTrack);
+                controller.PlayCustomMusic(savedTrack);
+            }
+            else
+            {
+                controller.UpdateMusic();
+            }
+            // 专辑播放期间这些原版回调都被拦掉了，恢复后按当前房间把参数/环境音同步回去。
+            controller.UpdateTrack();
+            controller.UpdateAmbience();
+        }
+        catch (Exception e)
+        {
+            GD.PushWarning($"[CuteSakikoMod] sumimi 专辑恢复原版 BGM 异常: {e}");
+        }
     }
 
     private static void EnsureAudioRoot()
@@ -233,6 +280,7 @@ public static class AlbumMusicManager
 
         _isPlaying = false;
         _resumePositionSeconds = 0;
+        _savedNativeTrack = null;
         var player = _player;
         _player = null;
         if (player != null && GodotObject.IsInstanceValid(player))
@@ -244,9 +292,14 @@ public static class AlbumMusicManager
 }
 
 // ==================== 原版 BGM 接管锁 ====================
-// 播放期间：原版 RunMusicController 的换曲入口全部跳过（换幕 UpdateMusic、遭遇战 CustomBgm、事件临时曲）。
-// 暂停 / 自然放完 / 清理后再调用 UpdateMusic 时 IsPlaying 已为 false，前缀放行，正常恢复原版 BGM。
-// 换房间 / 战斗结束只调用 UpdateTrack（只改 FMOD 参数），本就不起播原版音乐，因此无需拦截。
+// 播放期间：原版 RunMusicController 的所有 _proxy 回调入口全部跳过。
+//  - 换曲入口：UpdateMusic / PlayCustomMusic / StopCustomMusic（否则原版 BGM 又会被放出来）。
+//  - 只改 FMOD 参数的回调：UpdateTrack / UpdateMusicParameter / TriggerCampfireGoingOut /
+//    ToggleMerchantTrack / TriggerEliteSecondPhase / UpdateAmbience / UpdateCustomTrack。
+//    它们原先被当成「无需拦截」；但 StopMusic 会 UnloadActBanks() 卸载当前幕音库，之后原版照常
+//    发 FMOD 参数会让底层直接崩（工坊反馈 BUG-E-1215-01）。现在接管时不卸音库（见下方
+//    KeepActBankPatch），播放中这些入口也一律跳过；暂停时 RestoreNativeMusic 用 savedTrack 续播，
+//    再调 UpdateTrack / UpdateAmbience 把当前房间的状态同步回去。
 
 [HarmonyPatch(typeof(NRunMusicController), "UpdateMusic")]
 internal static class SumimiAlbumSuppressUpdateMusicPatch
@@ -264,6 +317,63 @@ internal static class SumimiAlbumSuppressPlayCustomMusicPatch
 internal static class SumimiAlbumSuppressStopCustomMusicPatch
 {
     private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+[HarmonyPatch(typeof(NRunMusicController), "UpdateTrack", new Type[0])]
+internal static class SumimiAlbumSuppressUpdateTrackPatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+#if STS2_AT_LEAST_0_113_0
+[HarmonyPatch(typeof(NRunMusicController), "UpdateTrack", typeof(RoomType))]
+internal static class SumimiAlbumSuppressUpdateTrackByRoomPatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+#endif
+
+[HarmonyPatch(typeof(NRunMusicController), "UpdateMusicParameter")]
+internal static class SumimiAlbumSuppressUpdateMusicParameterPatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+[HarmonyPatch(typeof(NRunMusicController), "TriggerCampfireGoingOut")]
+internal static class SumimiAlbumSuppressTriggerCampfireGoingOutPatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+[HarmonyPatch(typeof(NRunMusicController), "ToggleMerchantTrack")]
+internal static class SumimiAlbumSuppressToggleMerchantTrackPatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+[HarmonyPatch(typeof(NRunMusicController), "TriggerEliteSecondPhase")]
+internal static class SumimiAlbumSuppressTriggerEliteSecondPhasePatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+[HarmonyPatch(typeof(NRunMusicController), "UpdateAmbience")]
+internal static class SumimiAlbumSuppressUpdateAmbiencePatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+[HarmonyPatch(typeof(NRunMusicController), "UpdateCustomTrack")]
+internal static class SumimiAlbumSuppressUpdateCustomTrackPatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsPlaying;
+}
+
+// 仅在专辑自己接管时跳过 StopMusic 里的 UnloadActBanks；其它调用方（死亡 / 退出 / 节点销毁）照常卸载。
+[HarmonyPatch(typeof(NRunMusicController), "UnloadActBanks")]
+internal static class SumimiAlbumKeepActBankPatch
+{
+    private static bool Prefix() => !AlbumMusicManager.IsSuppressingNativeTakeover;
 }
 
 [HarmonyPatch(typeof(NRunMusicController), "StopMusic")]

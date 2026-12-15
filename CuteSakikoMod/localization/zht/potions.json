@@ -1,0 +1,13 @@
+{
+  "CUTE_SAKIKO_MOD_POTION_CAFE.title": "咖啡",
+  "CUTE_SAKIKO_MOD_POTION_CAFE.description": "獲得[blue]{PressurePower:diff()}[/blue]層[gold]壓力[/gold]。",
+  "CUTE_SAKIKO_MOD_POTION_ASAHI_BEER.title": "朝日啤酒",
+  "CUTE_SAKIKO_MOD_POTION_ASAHI_BEER.description": "造成[blue]{Damage:diff()}[/blue]點傷害，給予[blue]{PressurePower:diff()}[/blue]層[gold]壓力[/gold]。",
+  "CUTE_SAKIKO_MOD_POTION_LIVE_BOOST.title": "LiveBoost飲料",
+  "CUTE_SAKIKO_MOD_POTION_LIVE_BOOST.description": "獲得[blue]{VigorPower:diff()}[/blue]層[gold]活力[/gold]。",
+  "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.title": "蔬菜汁",
+  "CUTE_SAKIKO_MOD_POTION_VEGETABLE_JUICE.description": "隨機清除1個[red]負面效果[/red]。\n獲得[blue]{WeakPower:diff()}[/blue]層[gold]虛弱[/gold]。",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.title": "星石藥水",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.description": "從[blue]10[/blue]張隨機牌中選擇至少[blue]1[/blue]張牌永久加入你的[gold]牌組[/gold]。",
+  "CUTE_SAKIKO_MOD_POTION_STAR_STONE_POTION.selectionScreenPrompt": "選擇至少1張牌永久加入你的牌組"
+}

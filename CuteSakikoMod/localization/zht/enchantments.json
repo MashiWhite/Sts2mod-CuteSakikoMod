@@ -1,0 +1,8 @@
+{
+  "CUTE_SAKIKO_MOD_ENCHANTMENT_PLAY_ENCHANTMENT.title": "演奏",
+  "CUTE_SAKIKO_MOD_ENCHANTMENT_PLAY_ENCHANTMENT.extraCardText": "打出時演奏最新儲存的[gold]和弦[/gold]。",
+  "CUTE_SAKIKO_MOD_ENCHANTMENT_PLAY_ENCHANTMENT.description": "打出這張牌時，演奏最新儲存的[gold]和弦[/gold]。",
+  "CUTE_SAKIKO_MOD_ENCHANTMENT_MY_GO_ENCHANTMENT.title": "MyGo了",
+  "CUTE_SAKIKO_MOD_ENCHANTMENT_MY_GO_ENCHANTMENT.extraCardText": "回合結束後，隨機移動到任意[gold]牌堆[/gold]內。",
+  "CUTE_SAKIKO_MOD_ENCHANTMENT_MY_GO_ENCHANTMENT.description": "回合結束後，隨機移動到任意[gold]牌堆[/gold]內。"
+}

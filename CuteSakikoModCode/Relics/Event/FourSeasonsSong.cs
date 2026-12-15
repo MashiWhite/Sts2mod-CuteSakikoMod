@@ -9,7 +9,7 @@ namespace CuteSakikoMod.CuteSakikoModCode.Relics.Event;
 
 /// <summary>
 ///     四季虫歌：
-///     在「？」房间内受到的伤害 -50%；失去最大生命值时少失去 1 点（最低到 0）。
+///     在「？」房间内受到的伤害 -50%；失去最大生命值时少失去 1 点（最低到 0，所有来源，不限房间）。
 ///     最大生命损失由 FourSeasonsSongMaxHpPatch 统一拦截。
 /// </summary>
 public sealed class FourSeasonsSong : CuteSakikoEventRelic
