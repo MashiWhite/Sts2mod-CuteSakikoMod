@@ -1,0 +1,9 @@
+{
+  "FORMAT_COUNT": "{Count}",
+  "FLYBACK_COUNT.title": "飛返打出次數",
+  "FLYBACK_COUNT.description": "這個敵人將使你的[gold]飛返打出次數[/gold]增加[blue]{Count}[/blue]。",
+  "RELOAD_COUNT.title": "讀檔次數",
+  "RELOAD_COUNT.description": "這個敵人將使你的[gold]讀檔次數[/gold]增加[blue]{Count}[/blue]。",
+  "FLYBACK_DOUBLE.title": "飛返打出次數翻倍",
+  "FLYBACK_DOUBLE.description": "這個敵人將使你的[gold]飛返打出次數[/gold]翻倍。"
+}

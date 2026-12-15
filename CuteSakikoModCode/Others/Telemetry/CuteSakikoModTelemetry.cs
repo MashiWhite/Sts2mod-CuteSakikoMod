@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.Json.Nodes;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using STS2RitsuLib.Settings;
 using STS2RitsuLib.Telemetry;
@@ -227,7 +228,29 @@ public static class CuteSakikoModTelemetry
     {
         var dict = props != null ? new Dictionary<string, object?>(props) : new Dictionary<string, object?>();
         dict["mod_version"] = ModVersion;
+        AddRunContext(dict);
         return dict;
+    }
+
+    /// <summary>
+    ///     给所有业务事件补齐当前跑局维度（event.choices / room_button.clicked 等旧事件之前缺）。
+    ///     已显式传入的字段不覆盖；run_history 仍以 SerializableRun 自身的 ascension 等为准。
+    /// </summary>
+    private static void AddRunContext(Dictionary<string, object?> dict)
+    {
+        try
+        {
+            var state = RunManager.Instance?.DebugOnlyGetState();
+            if (state == null) return;
+            if (!dict.ContainsKey("ascension")) dict["ascension"] = state.AscensionLevel;
+            if (!dict.ContainsKey("player_count")) dict["player_count"] = state.Players.Count;
+            if (!dict.ContainsKey("is_multiplayer")) dict["is_multiplayer"] = state.Players.Count > 1;
+            if (!dict.ContainsKey("game_mode")) dict["game_mode"] = state.GameMode.ToString();
+        }
+        catch
+        {
+            // 遥测补字段不能影响游戏流程。
+        }
     }
 
     public static void Track(string eventName, Dictionary<string, object?>? properties = null)

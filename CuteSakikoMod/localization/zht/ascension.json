@@ -1,0 +1,7 @@
+{
+  "DREAD.GREY_ANON.description": "同一張牌每回合最多對敵人造成[blue]3[/blue]次傷害。",
+  "DREAD.MIYAKO.description": "根據場上不同性別玩家數量，所有敵人受到的[gold]傷害[/gold]與造成的[gold]傷害[/gold]發生變化。",
+  "DREAD.TEN_DAY.description": "使敵人按天數獲得增益。",
+  "DREAD.CHOCOLATE_SNAIL.description": "本幕所有敵人獲得[blue]4[/blue]層[gold]再生[/gold]。",
+  "DREAD.STAR_ANON.description": "每個敵方回合結束時，全局[gold]飛返打出次數[/gold]+[blue]3[/blue]，所有敵人獲得[blue]1+飛返打出次數%[/blue][img]CuteSakikoMod/images/ui/text/text_strength.png[/img]。"
+}
