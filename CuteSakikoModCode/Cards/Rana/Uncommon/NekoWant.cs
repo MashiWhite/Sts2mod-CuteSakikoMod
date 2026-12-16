@@ -30,16 +30,13 @@ public class NekoWant : CuteRanaCard
         var original = chosen.FirstOrDefault();
         if (original == null) return;
 
-        var combatState = Owner.Creature?.CombatState;
-        if (combatState == null) return;
-
         var copies = DynamicVars.Cards.IntValue;
         for (var i = 0; i < copies; i++)
         {
+            // CreateClone() 内部走 CardScope.CloneCard → CombatState.CloneCard，已把克隆体登记进 CombatState，
+            // 且克隆体继承 Owner。原 0.4.18 补的 AddCard(clone, Owner) 会重复登记并在 Owner setter 抛
+            // 「already has an owner」，本地日志里 PlayCardAction 因此异常、卡在选牌确认后。
             var clone = original.CreateClone(); // 完美克隆：保留升级、附魔等所有状态
-            // CreateClone 不会登记 CombatState；不登记的话 CoopDesyncContinue 会报
-            // "Combat card missing creation identity"，联机后续动作直接失步。
-            combatState.AddCard(clone, Owner);
             clone.AddKeyword(CardKeyword.Exhaust); // 额外赋予消耗
             await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, Owner);
         }
