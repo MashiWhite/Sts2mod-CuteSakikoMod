@@ -16,6 +16,10 @@ internal static class EventTextMaskPatch
 {
     private static void Postfix(NEventLayout __instance, EventModel eventModel)
     {
+        // 先古之民“丰川祥子？”也以 CUTE_SAKIKO_MOD_EVENT_ 开头，会被下面按前缀加的普通事件文字黑幕误伤。
+        // 2026-12-16 按用户要求只回滚先古界面（保留普通事件的遮罩）。
+        if (eventModel is AncientEventModel)
+            return;
         if (eventModel == null ||
             !eventModel.Id.Entry.StartsWith("CUTE_SAKIKO_MOD_EVENT_", StringComparison.Ordinal))
             return;

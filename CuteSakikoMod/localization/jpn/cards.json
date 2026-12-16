@@ -324,7 +324,7 @@
   "CUTE_SAKIKO_MOD_CARD_CURTAIN_CALL.title": "ギター奏：カーテンコール",
   "CUTE_SAKIKO_MOD_CARD_CURTAIN_CALL.description": "{Damage:diff()}ダメージを与える。\n毎ターン最初に[color=#FF8899]コード[/color]を[gold]演奏[/gold]した時、このカードを手札に戻す。",
   "CUTE_SAKIKO_MOD_CARD_PROVOKE.title": "挑発",
-  "CUTE_SAKIKO_MOD_CARD_PROVOKE.description": "{Block:diff()}の[gold]ブロック[/gold]を得る。\n対象の敵は{StrengthPower:diff()}の[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]を得る。",
+  "CUTE_SAKIKO_MOD_CARD_PROVOKE.description": "{Block:diff()}の[gold]ブロック[/gold]を得る。\nカードを1枚引く。\n対象の敵は{StrengthPower:diff()}の[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]を得る。",
   "CUTE_SAKIKO_MOD_CARD_FEATHER_BIRDS.title": "同じ穴の狢",
   "CUTE_SAKIKO_MOD_CARD_FEATHER_BIRDS.description": "すべての敵に{Damage:diff()}ダメージを与えて{PressurePower:diff()}層の[gold]重圧[/gold]を付与し、自身も{PressurePower:diff()}層の[gold]重圧[/gold]を得る。",
   "CUTE_SAKIKO_MOD_CARD_LOFT_MOON.title": "屋根裏の月",

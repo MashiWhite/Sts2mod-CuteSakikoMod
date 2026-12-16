@@ -15,7 +15,7 @@ public class StageConfidence() : CuteSakikoModCard(0, CardType.Skill, CardRarity
 
     protected override IEnumerable<DynamicVar> CanonicalVars
     {
-        get { yield return new BlockVar(10m, ValueProp.Move); }
+        get { yield return new BlockVar(8m, ValueProp.Move); }
     }
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips

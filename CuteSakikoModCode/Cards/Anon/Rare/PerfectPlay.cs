@@ -11,7 +11,7 @@ namespace CuteSakikoMod.CuteSakikoModCode.Cards.Anon.Rare;
 
 public class PerfectPlay : CuteAnonCard
 {
-    public PerfectPlay() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+    public PerfectPlay() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
     }
 
