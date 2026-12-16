@@ -124,15 +124,20 @@ public class MatchaParfait : CuteRanaRelic, IModRightClickableRelic,
         return Charges > 0;
     }
 
-    public async Task OnRightClick(ModRightClickExecutionContext context)
+    public Task OnRightClick(ModRightClickExecutionContext context)
+        => ExecuteRightClickEffect(context.Player, context.PlayerChoiceContext);
+
+    /// <summary>
+    ///     右键食用芭菲的实际效果。既供 RitsuLib 默认右键回调使用，也供本 mod 自己的联机同步动作使用。
+    /// </summary>
+    public async Task ExecuteRightClickEffect(Player player, PlayerChoiceContext? choiceContext)
     {
-        var player = context.Player;
         try
         {
             Entry.Logger.Info("[芭菲] 效果开始");
-            await CardPileCmd.Draw(context.PlayerChoiceContext, DrawAmount, player);
+            await CardPileCmd.Draw(choiceContext, DrawAmount, player);
             await PlayerCmd.GainEnergy(EnergyGain, player);
-            await RemoveCharges(this, 1, context.PlayerChoiceContext, true);
+            await RemoveCharges(this, 1, choiceContext, true);
             Entry.Logger.Info("[芭菲] 效果完成");
         }
         catch (Exception ex)
