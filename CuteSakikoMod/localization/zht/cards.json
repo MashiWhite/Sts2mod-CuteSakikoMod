@@ -326,7 +326,7 @@
   "CUTE_SAKIKO_MOD_CARD_CURTAIN_CALL.title": "弦奏：謝幕",
   "CUTE_SAKIKO_MOD_CARD_CURTAIN_CALL.description": "造成{Damage:diff()}點傷害。\n每回合第一次[gold]演奏[/gold][gold]和弦[/gold]時，將此牌移回[gold]手牌[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_PROVOKE.title": "挑釁",
-  "CUTE_SAKIKO_MOD_CARD_PROVOKE.description": "獲得{Block:diff()}點[gold]格擋[/gold]。\n使目標敵人獲得{StrengthPower:diff()}[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]。",
+  "CUTE_SAKIKO_MOD_CARD_PROVOKE.description": "獲得{Block:diff()}點[gold]格擋[/gold]。\n抽1張牌。\n使目標敵人獲得{StrengthPower:diff()}[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]。",
   "CUTE_SAKIKO_MOD_CARD_FEATHER_BIRDS.title": "一丘之貉",
   "CUTE_SAKIKO_MOD_CARD_FEATHER_BIRDS.description": "對所有敵人造成{Damage:diff()}點傷害並給予{PressurePower:diff()}層[gold]壓力[/gold]，自身獲得{PressurePower:diff()}層[gold]壓力[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_LOFT_MOON.title": "閣樓之月",

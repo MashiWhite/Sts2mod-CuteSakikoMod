@@ -23,7 +23,7 @@ public class ParfaitDeliveryNeko : CuteRanaCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CutesakiKeywords.Parfait.GetModCardKeyword()];
 
-        public ParfaitDeliveryNeko() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+        public ParfaitDeliveryNeko() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
     }
 

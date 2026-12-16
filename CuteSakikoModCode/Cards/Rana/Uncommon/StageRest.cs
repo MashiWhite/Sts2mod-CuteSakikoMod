@@ -8,7 +8,7 @@ namespace CuteSakikoMod.CuteSakikoModCode.Cards.Rana.Uncommon;
 
 public class StageRest : CuteRanaCard
 {
-    public StageRest() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public StageRest() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
     }
 
@@ -19,8 +19,8 @@ public class StageRest : CuteRanaCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new EnergyVar(2), // 下回合能量
-        new CardsVar(2) // 下回合抽牌
+        new EnergyVar(1), // 下回合能量
+        new CardsVar(1) // 下回合抽牌
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -34,7 +34,7 @@ public class StageRest : CuteRanaCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Energy.UpgradeValueBy(1); // 2 → 3
-        DynamicVars.Cards.UpgradeValueBy(1); // 2 → 3
+        DynamicVars.Energy.UpgradeValueBy(1); // 1 → 2
+        DynamicVars.Cards.UpgradeValueBy(1); // 1 → 2
     }
 }

@@ -28,7 +28,10 @@ public class Provoke() : CuteAnonCard(1, CardType.Skill, CardRarity.Common, Targ
         var blockAmount = DynamicVars.Block.IntValue;
         await CreatureCmd.GainBlock(Owner.Creature, blockAmount, ValueProp.Move, cardPlay);
 
-        // 2. 使目标敌人获得力量
+        // 2. 抽1张牌
+        await CardPileCmd.Draw(choiceContext, 1, Owner);
+
+        // 3. 使目标敌人获得力量
         var strengthAmount = DynamicVars["StrengthPower"].IntValue;
         await PowerCmd.Apply<StrengthPower>(choiceContext, cardPlay.Target, strengthAmount, Owner.Creature, this);
     }

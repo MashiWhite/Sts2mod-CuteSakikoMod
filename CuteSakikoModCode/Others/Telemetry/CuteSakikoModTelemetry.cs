@@ -462,6 +462,12 @@ public static class CuteSakikoModTelemetry
                         player["discovered_relics_names"] = LocalizeModelIdArray(dr, LocalizeRelic);
                 }
 
+            // v7.3：给每位玩家补皮肤 / 初始牌组 / 初始遗物（读取跑局开始快照；
+            // 读档等没有快照时从本局保存的皮肤预设重建）。失败不影响原有 run_history 上传。
+            if (root["players"] is JsonArray loadoutPlayers)
+                RunLoadoutTelemetry.AttachToRunPlayers(loadoutPlayers,
+                    RunManager.Instance?.DebugOnlyGetState());
+
             // ============ events_seen / modifiers ============
             if (root["events_seen"] is JsonArray eventsSeen)
                 root["events_seen_names"] = LocalizeModelIdArray(eventsSeen, LocalizeEvent);

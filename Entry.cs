@@ -504,6 +504,7 @@ public class Entry
         harmony.PatchAll();
         LocManagerIconFormatters.EnsureInitialized();
         ModelDbDedupePatches.Apply();
+        AncientConfigsPlusCompat.Init();
 
         // 5. 提前注册自定义牌堆
         MemoryCardPile.Register(ModId);
@@ -598,6 +599,7 @@ public class Entry
         CharacterSkinRegistry.Register(new AnonSkinRegistry());
         CharacterSkinRegistry.Register(new RanaSkinRegistry());
         CharacterSkinRegistry.Register(new MutsumiSkinRegistry());
+        RunLoadoutTelemetry.Init();
 
         // 8.3 挂三个 UI 面板
         var skinReg = ModNodeAttachmentRegistry.For(ModId);

@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Cards.Saki.Rare;
 
-public class MusicaCaelestis() : CuteSakikoModCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class MusicaCaelestis() : CuteSakikoModCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> AdditionalHoverTips
     {
@@ -33,6 +33,6 @@ public class MusicaCaelestis() : CuteSakikoModCard(2, CardType.Power, CardRarity
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1); // 2 → 1
+        EnergyCost.UpgradeBy(-1); // 3 → 2
     }
 }

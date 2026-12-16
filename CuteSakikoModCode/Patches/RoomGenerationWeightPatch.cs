@@ -17,6 +17,14 @@ namespace CuteSakikoMod.CuteSakikoModCode.Patches
     [HarmonyPriority(Priority.Low)] 
     public static class RoomGenerationWeightPatch
     {
+        // ACP 的 ActModel.GenerateRooms Postfix 会在下面这个 Postfix 之前先跑；兜底在开跑前再试一次
+        // 安装 ACP 兼容补丁（正常情况下 Entry.Init / AssemblyLoad 已装好）。
+        [HarmonyPrefix]
+        public static void Prefix()
+        {
+            AncientConfigsPlusCompat.TryApply();
+        }
+
         public static void Postfix(RunManager __instance)
         {
             // 关闭 mod 怪物时，权重补丁也不能再往 Boss/Ancient 列表里替换 mod 内容。

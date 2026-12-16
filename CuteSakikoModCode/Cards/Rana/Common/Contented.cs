@@ -15,7 +15,7 @@ public class Contented : CuteRanaCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(40m, ValueProp.Move)
+        new DamageVar(45m, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -40,6 +40,6 @@ public class Contented : CuteRanaCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(10m); // 40 → 50
+        DynamicVars.Damage.UpgradeValueBy(10m); // 45 → 55
     }
 }
