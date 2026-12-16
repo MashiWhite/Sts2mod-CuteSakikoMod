@@ -18,7 +18,7 @@ namespace CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Rare;
 /// <summary>
 ///     若叶睦语言大模型（莫提斯金卡）：2c 能力。
 ///     从 3 张随机若叶睦人格（RoleCatalog.TokenRoles，动态池）中选 1 张加入剧本堆，并立即开始扮演；
-///     升级后加入升级版角色牌。人格池不硬编码，后续新增 Token 角色会自动进入候选。
+///     升级后选中的角色牌为升级版（角色牌+）。人格池不硬编码，后续新增 Token 角色会自动进入候选。
 /// </summary>
 public class MutsumiLlm() : CuteMutsumiCard(2, CardType.Power, CardRarity.Rare, TargetType.Self),
     IMutsumiArchetypeCard
@@ -44,15 +44,17 @@ public class MutsumiLlm() : CuteMutsumiCard(2, CardType.Power, CardRarity.Rare, 
         var all = RoleCatalog.TokenRoles.ToList();
         if (all.Count == 0) return;
 
+        // 三选一的查重回退（不写进卡牌描述）：
+        // 未拥有的角色可抽中；已有未升级角色牌时，只有升级版本牌可再次抽中，用于把它升成角色牌+；
+        // 已有升级版角色牌时，无论本牌是否升级都排除。
         var known = RoleStorage.GetRoles(Owner);
-        var unknown = all.Where(r => !known.Contains(r.RoleId)).ToList();
-
-        // 全部人格已拥有：普通版不产生任何效果；升级版改为升级已有角色牌并立即扮演。
-        var upgradingExisting = unknown.Count == 0;
-        if (upgradingExisting && !IsUpgraded) return;
+        var pool = all
+            .Where(r => !known.Contains(r.RoleId)
+                        || (IsUpgraded && !RoleStorage.IsRoleUpgraded(Owner, r.RoleId)))
+            .ToList();
+        if (pool.Count == 0) return;
 
         var offerCount = DynamicVars.Cards.IntValue;
-        var pool = upgradingExisting ? all : unknown;
         var rng = Owner.RunState.Rng.CombatCardSelection;
         var picks = pool.OrderBy(_ => rng.NextInt(1_000_000)).Take(offerCount).ToList();
         if (picks.Count == 0) return;
@@ -63,11 +65,7 @@ public class MutsumiLlm() : CuteMutsumiCard(2, CardType.Power, CardRarity.Rare, 
             var option = combatState.CreateCard<RoleCard>(Owner);
             option.SyncRole(role.RoleId);
 
-            // 新人格：升级版预览升级后的角色牌；已有人格：按现有升级状态显示，选中后再升级。
-            var previewUpgraded = upgradingExisting
-                ? RoleStorage.IsRoleUpgraded(Owner, role.RoleId)
-                : IsUpgraded;
-            if (previewUpgraded)
+            if (IsUpgraded)
             {
                 option.UpgradeInternal();
                 option.FinalizeUpgradeInternal();
@@ -90,8 +88,7 @@ public class MutsumiLlm() : CuteMutsumiCard(2, CardType.Power, CardRarity.Rare, 
 
         if (string.IsNullOrEmpty(roleId)) return;
 
-        // 全新人格按卡牌升级状态加入；全部已拥有时，升级版把选中的人格牌升级。
-        RoleStorage.GrantTokenRole(Owner, roleId, upgradingExisting || IsUpgraded);
+        RoleStorage.GrantTokenRole(Owner, roleId, IsUpgraded);
         await RoleActivation.ActNow(Owner, roleId);
     }
 }

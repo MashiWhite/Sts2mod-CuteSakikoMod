@@ -23,8 +23,13 @@ public class WhatDoYouWant() : CuteMutsumiCard(1, CardType.Attack, CardRarity.Co
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(7m, ValueProp.Move),
+        new CalculationBaseVar(1m),
+        new CalculationExtraVar(1m),
         AttackHitCountVar.CreateCalculated("TotalHits", (_, target) => IsAttackIntent(target) ? 1m : 0m)
     ];
+
+    protected override bool ShouldGlowGoldInternal =>
+        CombatState?.HittableEnemies.Any(e => IsAttackIntent(e)) ?? false;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

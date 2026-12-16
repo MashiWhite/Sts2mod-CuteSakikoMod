@@ -684,7 +684,7 @@
   "CUTE_SAKIKO_MOD_CARD_SHUT_IN.title": "自闭",
   "CUTE_SAKIKO_MOD_CARD_SHUT_IN.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n将1张费用为1、带有[gold]消耗[/gold]的复制品加入[gold]弃牌堆[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.title": "叫我干嘛",
-  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "造成{Damage:diff()}点伤害。\n若敌人意图为攻击，则额外造成1次伤害。\n（总计攻击{TotalHits:diff()}次）",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "造成{Damage:diff()}点伤害。\n若敌人意图为攻击，则额外造成1次伤害。",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.title": "置身事外",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n获得{WordBladePower:diff()}层[gold]言刃[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_TURN_INTO_EGGPLANT.title": "变身茄子",
@@ -734,6 +734,11 @@
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.title": "不用再担心了",
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "无论何处，当有队友受到致命伤害时，为其恢复50%生命值并在其[gold]抽牌堆[/gold]中填满你的[gold]牌组[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.title": "若叶睦语言大模型",
-  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "从{Cards:diff()}张随机[gold]若叶睦人格[/gold]中选择1张加入[gold]剧本堆[/gold]，并立即开始扮演。\n升级后，加入升级版角色牌。\n若已拥有全部人格：普通版不产生效果；升级版改为升级1张已有人格牌并立即扮演。",
-  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "选择1张若叶睦人格"
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "选择1张{IfUpgraded:show:[gold]角色牌+[/gold]|[gold]角色牌[/gold]}加入[gold]剧本堆[/gold]，并立即开始扮演。",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "选择1张角色牌",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.title": "翻涌的回忆",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.description": "抽到这张牌时，{IfUpgraded:show:选择[gold]弃牌堆[/gold]中1张牌并与其交换位置|与[gold]弃牌堆[/gold]中1张随机牌交换位置}。",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.selectPrompt": "选择1张弃牌堆中的牌交换位置",
+  "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.title": "对的对的不对不对",
+  "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.description": "随机触发下列1种效果：\n-造成{Damage:diff()}点伤害。\n-获得{Block:diff()}点[gold]格挡[/gold]。{IfUpgraded:show:\n-抽{Cards:diff()}张牌。|}"
 }

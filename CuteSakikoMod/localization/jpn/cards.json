@@ -684,7 +684,7 @@
   "CUTE_SAKIKO_MOD_CARD_SHUT_IN.title": "引きこもり",
   "CUTE_SAKIKO_MOD_CARD_SHUT_IN.description": "{Block:diff()}の[gold]ブロック[/gold]を得る。\n費用1で[gold]消耗[/gold]を持つ複製1枚を[gold]捨て札[/gold]に加える。",
   "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.title": "何の用？",
-  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "{Damage:diff()}ダメージを与える。\n敵の意図が攻撃の場合、さらに1回ダメージを与える。\n（合計攻撃回数：{TotalHits:diff()}回）",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "{Damage:diff()}ダメージを与える。\n敵の意図が攻撃の場合、さらに1回ダメージを与える。",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.title": "傍観",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.description": "{Block:diff()}の[gold]ブロック[/gold]を得る。\n[gold]言刃[/gold]を{WordBladePower:diff()}スタック得る。",
   "CUTE_SAKIKO_MOD_CARD_TURN_INTO_EGGPLANT.title": "変身ナス",
@@ -734,6 +734,11 @@
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.title": "もう心配しないで",
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "このカードがどこにあっても、味方が致命ダメージを受ける時、その味方のHPを最大HPの50%回復し、その味方の[gold]山札[/gold]をあなたの[gold]デッキ[/gold]で埋める。",
   "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.title": "若葉睦言語モデル",
-  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "{Cards:diff()}枚のランダムな[gold]若葉睦の人格[/gold]から1枚を選び、[gold]脚本の山[/gold]に加えて即座に演じる。\nアップグレード後はアップグレード版の役カードを加える。\nすべての人格を所持している場合：通常版は効果なし；アップグレード版は所持している人格カード1枚をアップグレードして即座に演じる。",
-  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "若葉睦の人格を1枚選ぶ"
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "{IfUpgraded:show:[gold]役カード+[/gold]|[gold]役カード[/gold]}を1枚選び、[gold]脚本の山[/gold]に加えて即座に演じる。",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "役カードを1枚選ぶ",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.title": "たぎるメモリー",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.description": "このカードを引いた時、{IfUpgraded:show:[gold]捨て札[/gold]から1枚選んでこのカードと入れ替える|[gold]捨て札[/gold]のランダムな1枚と入れ替える}。",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.selectPrompt": "捨て札から入れ替えるカードを1枚選ぶ",
+  "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.title": "そうそう、違う違う",
+  "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.description": "次のうちランダムに1つの効果を発動する：\n-{Damage:diff()}ダメージを与える。\n-{Block:diff()}の[gold]ブロック[/gold]を得る。{IfUpgraded:show:\n-カードを{Cards:diff()}枚引く。|}"
 }

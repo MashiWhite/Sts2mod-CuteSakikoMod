@@ -684,7 +684,7 @@
   "CUTE_SAKIKO_MOD_CARD_SHUT_IN.title": "Shut-In",
   "CUTE_SAKIKO_MOD_CARD_SHUT_IN.description": "Gain {Block:diff()} [gold]Block[/gold].\nAdd a copy with cost 1 and [gold]Exhaust[/gold] to your [gold]discard pile[/gold].",
   "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.title": "What Do You Want?",
-  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "Deal {Damage:diff()} damage.\nIf the enemy intends to attack, deal 1 more hit.\n(Total hits: {TotalHits:diff()})",
+  "CUTE_SAKIKO_MOD_CARD_WHAT_DO_YOU_WANT.description": "Deal {Damage:diff()} damage.\nIf the enemy intends to attack, deal 1 more hit.",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.title": "Detached",
   "CUTE_SAKIKO_MOD_CARD_DETACHED.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {WordBladePower:diff()} stack(s) of [gold]Word Blade[/gold].",
   "CUTE_SAKIKO_MOD_CARD_TURN_INTO_EGGPLANT.title": "Turn Into Eggplant",
@@ -734,6 +734,11 @@
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.title": "No Need to Worry Anymore",
   "CUTE_SAKIKO_MOD_CARD_NO_NEED_TO_WORRY.description": "Wherever this card is, when an ally would take fatal damage, heal them for 50% of their Max HP and fill their [gold]draw pile[/gold] with your [gold]deck[/gold].",
   "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.title": "Mutsumi Language Model",
-  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "Choose 1 of {Cards:diff()} random [gold]Mutsumi personas[/gold] to add to your [gold]Script pile[/gold] and immediately start acting.\nUpgraded: add the upgraded Role card.\nIf you already own every persona: the normal version has no effect; the upgraded version instead upgrades 1 owned persona card and immediately starts acting.",
-  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "Choose a Mutsumi persona"
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.description": "Choose 1 {IfUpgraded:show:[gold]Role card+[/gold]|[gold]Role card[/gold]} to add to your [gold]Script pile[/gold], then immediately start acting.",
+  "CUTE_SAKIKO_MOD_CARD_MUTSUMI_LLM.selectPrompt": "Choose a Role card",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.title": "Surging Memories",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.description": "When drawn, {IfUpgraded:show:choose 1 card in your [gold]discard pile[/gold] and swap places with it|swap places with a random card in your [gold]discard pile[/gold]}.",
+  "CUTE_SAKIKO_MOD_CARD_SURGING_MEMORY.selectPrompt": "Choose a card in your discard pile to swap with",
+  "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.title": "Right, Right, Wrong, Wrong",
+  "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.description": "Trigger 1 of the following effects at random:\n-Deal {Damage:diff()} damage.\n-Gain {Block:diff()} [gold]Block[/gold].{IfUpgraded:show:\n-Draw {Cards:diff()} cards.|}"
 }
