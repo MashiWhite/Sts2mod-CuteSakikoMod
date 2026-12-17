@@ -21,7 +21,6 @@ namespace CuteSakikoMod.CuteSakikoModCode.Relics.Event;
 public sealed class SameShadow : CuteSakikoEventRelic
 {
     private bool _shadowTriggered;
-    private bool _lethalHitCapped;
 
     public override RelicRarity Rarity => RelicRarity.Event;
 
@@ -48,7 +47,6 @@ public sealed class SameShadow : CuteSakikoEventRelic
     {
         await base.BeforeCombatStart();
         _shadowTriggered = false;
-        _lethalHitCapped = false;
 
         // 进战斗就判断一次：如果已经低于 20%，不等挨打，立刻触发。
         if (Owner?.Creature != null && Owner.Creature.CurrentHp < Owner.Creature.MaxHp * 0.2m)
@@ -65,6 +63,9 @@ public sealed class SameShadow : CuteSakikoEventRelic
     ///     致命一击也按「低于 20%」处理：先把这一击的 HP 损失压到最多留 1 点，
     ///     让目标活到 AfterDamageReceived，再在那里回复到 20% 并给敏捷/力量。
     ///     文本不写这个防死效果。
+    ///     注意：这里只返回伤害数值，不能再顺手记「本击致死」的共享状态——后续
+    ///     ModifyHpLostAfterOstyLate（如大小姐的从容、Buffer）或其他后置减伤仍可能把本次伤害归零；
+    ///     是否触发统一以实际结算后的 CurrentHp 为准（见 AfterDamageReceived）。
     /// </summary>
     public override decimal ModifyHpLostAfterOsty(
         Creature target,
@@ -79,11 +80,6 @@ public sealed class SameShadow : CuteSakikoEventRelic
     {
         if (Owner?.Creature == null || target != Owner.Creature || _shadowTriggered) return amount;
         if (amount < Owner.Creature.CurrentHp) return amount;
-#if STS2_AT_LEAST_0_115_0
-        if (timing == DamagePreviewTiming.None) _lethalHitCapped = true;
-#else
-        _lethalHitCapped = true;
-#endif
         return Math.Max(0m, Owner.Creature.CurrentHp - 1m);
     }
 
@@ -97,9 +93,13 @@ public sealed class SameShadow : CuteSakikoEventRelic
     {
         if (Owner?.Creature == null || target != Owner.Creature || _shadowTriggered) return;
 
-        // 20% 整不算「低于」；致命一击已被 ModifyHpLostAfterOsty 留到 1 点，会走到这里。
+        // 只认实际结算后的当前生命：ModifyHpLostAfterOsty 算出的致死会被后续
+        // ModifyHpLostAfterOstyLate（大小姐的从容、Buffer 等）或其他后置减伤改成 0，
+        // 若沿用 Modify 阶段的旧标志就会在实际没掉血/生命仍高于 20% 时误触发力敏。
+        // 真致死已被 ModifyHpLostAfterOsty 留到 1 点，此处 CurrentHp 必然低于 20%，正常触发；
+        // 20% 整不算「低于」。
         var threshold = Owner.Creature.MaxHp * 0.2m;
-        if (!_lethalHitCapped && Owner.Creature.CurrentHp >= threshold) return;
+        if (Owner.Creature.CurrentHp >= threshold) return;
 
         await TriggerShadow(choiceContext);
     }
@@ -109,7 +109,6 @@ public sealed class SameShadow : CuteSakikoEventRelic
         if (Owner?.Creature == null || _shadowTriggered) return;
 
         _shadowTriggered = true;
-        _lethalHitCapped = false;
         var threshold = Owner.Creature.MaxHp * 0.2m;
         var missing = threshold - Owner.Creature.CurrentHp;
         if (missing > 0) await CreatureCmd.Heal(Owner.Creature, missing);
