@@ -339,4 +339,8 @@
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.title": "もう見ないで",
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.description": "次にプレイするカードは[gold]手札[/gold]に戻る。",
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.smartDescription": "次にプレイする[blue]{Amount}[/blue]枚のカードは[gold]手札[/gold]に戻る。"
+,
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.title": "窒息",
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.description": "[gold]窒息[/gold]に侵されたモンスターはターン開始時にスタック数と等しい固定[gold]トゥルーダメージ[/gold]を受ける。毎ターン、[gold]窒息[/gold]は[blue]1[/blue]減少する。",
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "{OnPlayer:自身の|敵の}ターン開始時、[blue]{Amount}[/blue]の固定[gold]トゥルーダメージ[/gold]を受け、[gold]窒息[/gold]が[blue]1[/blue]減少する。"
 }

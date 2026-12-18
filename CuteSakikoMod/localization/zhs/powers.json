@@ -339,4 +339,8 @@
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.title": "不要再看了",
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.description": "下一张打出的牌回到[gold]手牌[/gold]。",
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.smartDescription": "下[blue]{Amount}[/blue]张打出的牌回到[gold]手牌[/gold]。"
+,
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.title": "窒息",
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.description": "窒息的生物会在自身回合开始时受到等同于层数的固定[gold]真实伤害[/gold]。窒息层数每回合减少[blue]1[/blue]。",
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "在{OnPlayer:你的回合|其回合}开始时受到[blue]{Amount}[/blue]点固定[gold]真实伤害[/gold]，然后将[gold]窒息[/gold]层数减少[blue]1[/blue]。"
 }

@@ -64,10 +64,6 @@
   "CUTE_SAKIKO_MOD_CARD_RANA_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "CUTE_SAKIKO_MOD_CARD_BUY_PARFAIT.title": "Buy Parfait",
   "CUTE_SAKIKO_MOD_CARD_BUY_PARFAIT.description": "Spend {Gold:diff()} Gold to buy 1 [gold]Matcha Parfait[/gold].",
-  "CUTE_SAKIKO_MOD_CARD_EAT_PARFAIT.title": "Devour",
-  "CUTE_SAKIKO_MOD_CARD_EAT_PARFAIT.description": "Consume 2 [gold]Matcha Parfaits[/gold], heal {Heal:diff()} HP.",
-  "CUTE_SAKIKO_MOD_CARD_STORM_INHALE.title": "Storm Inhale",
-  "CUTE_SAKIKO_MOD_CARD_STORM_INHALE.description": "Consume {IfUpgraded:show:1|2} [gold]Matcha {IfUpgraded:plural:Parfait|Parfaits}[/gold], heal {Heal:diff()} HP. Draw {Cards:diff()} cards, gain {Energy:energyIcons()}.",
   "CUTE_SAKIKO_MOD_CARD_PARFAIT_TREAT.title": "Someone's Treat",
   "CUTE_SAKIKO_MOD_CARD_PARFAIT_TREAT.description": "For the rest of this combat, consuming [gold]Matcha Parfaits[/gold] via cards no longer reduces your stock.",
   "CUTE_SAKIKO_MOD_CARD_WALL_NEKO.title": "Cat",
@@ -750,4 +746,23 @@
   "CUTE_SAKIKO_MOD_CARD_NO_I_WANT_A_HUG.selectPrompt": "Choose a card in your draw pile to move to the bottom of your discard pile",
   "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.title": "Right, Right, Wrong, Wrong",
   "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.description": "Trigger 1 of the following effects at random:\n-Deal {Damage:diff()} damage.\n-Gain {Block:diff()} [gold]Block[/gold].{IfUpgraded:show:\n-Draw {Cards:diff()} cards.|}"
+,
+  "CUTE_SAKIKO_MOD_CARD_TEACH_ME_TO_BE_REAL.title": "Teach Me to Be \"The Real Thing\"",
+  "CUTE_SAKIKO_MOD_CARD_TEACH_ME_TO_BE_REAL.description": "Gain the [gold]Starter Relic[/gold] that the target ally currently has in combat."
+,
+  "CUTE_SAKIKO_MOD_CARD_SHUT_UP.title": "You, Shut Up!",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_UP.description": "Deal {Damage:diff()} damage.\nIf the enemy intends to attack, [gold]Stun[/gold] it and gain [gold]Word Blade[/gold] equal to half its attack intent."
+,
+  "CUTE_SAKIKO_MOD_CARD_CHOKE_YOU.title": "Strangle You",
+  "CUTE_SAKIKO_MOD_CARD_CHOKE_YOU.description": "Deal {Damage:diff()} damage.\nApply {SuffocationPower:diff()} [gold]Suffocation[/gold]."
+,
+  "CUTE_SAKIKO_MOD_CARD_PLUCK_STRINGS.title": "Pluck the Strings",
+  "CUTE_SAKIKO_MOD_CARD_PLUCK_STRINGS.description": "Deal {Damage:diff()} damage.\nGain {Block:diff()} [gold]Block[/gold].\nWhile in [gold]Live Rush[/gold], double this card's damage and Block."
+,
+  "CUTE_SAKIKO_MOD_CARD_PANIC.title": "Panic",
+  "CUTE_SAKIKO_MOD_CARD_PANIC.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {WeakPower:diff()} [gold]Weak[/gold]."
+,
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.title": "Hands Off My Stuff!",
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.description": "{IfUpgraded:show:All Skill cards in your hand gain|Choose 1 Skill card in your hand and give it} [gold]Retain[/gold].",
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.selectionScreenPrompt": "Choose a Skill card in your hand to gain Retain"
 }

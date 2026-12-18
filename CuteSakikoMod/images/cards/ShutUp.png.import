@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2bpiuwkjk8d0"
-path="res://.godot/imported/EatParfait.png-a248f5e59cf0f6df1108595c6c6d2ade.ctex"
+uid="uid://cotp4b1joye2c"
+path="res://.godot/imported/ShutUp.png-ccea5d106f66c3aa1bfc8362e717665d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://CuteSakikoMod/images/cards/EatParfait.png"
-dest_files=["res://.godot/imported/EatParfait.png-a248f5e59cf0f6df1108595c6c6d2ade.ctex"]
+source_file="res://CuteSakikoMod/images/cards/ShutUp.png"
+dest_files=["res://.godot/imported/ShutUp.png-ccea5d106f66c3aa1bfc8362e717665d.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

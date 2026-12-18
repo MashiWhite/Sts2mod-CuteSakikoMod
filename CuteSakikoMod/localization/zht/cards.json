@@ -64,10 +64,6 @@
   "CUTE_SAKIKO_MOD_CARD_RANA_DEFEND.description": "獲得{Block:diff()}點[gold]格擋[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_BUY_PARFAIT.title": "買芭菲",
   "CUTE_SAKIKO_MOD_CARD_BUY_PARFAIT.description": "花費{Gold:diff()}金幣，購買1杯[gold]抹茶芭菲[/gold]。",
-  "CUTE_SAKIKO_MOD_CARD_EAT_PARFAIT.title": "大口朵頤",
-  "CUTE_SAKIKO_MOD_CARD_EAT_PARFAIT.description": "食用2杯[gold]抹茶芭菲[/gold]，回復{Heal:diff()}點生命。",
-  "CUTE_SAKIKO_MOD_CARD_STORM_INHALE.title": "暴風吸入",
-  "CUTE_SAKIKO_MOD_CARD_STORM_INHALE.description": "食用{ParfaitCount:diff()}杯[gold]抹茶芭菲[/gold]，回復{Heal:diff()}點生命。抽{Cards:diff()}張牌，獲得{Energy:energyIcons()}。",
   "CUTE_SAKIKO_MOD_CARD_PARFAIT_TREAT.title": "有人請客",
   "CUTE_SAKIKO_MOD_CARD_PARFAIT_TREAT.description": "本場戰鬥中，用卡牌食用[gold]抹茶芭菲[/gold]不再減少存量。",
   "CUTE_SAKIKO_MOD_CARD_WALL_NEKO.title": "貓",
@@ -750,4 +746,23 @@
   "CUTE_SAKIKO_MOD_CARD_NO_I_WANT_A_HUG.selectPrompt": "選擇1張抽牌堆內的牌移到棄牌堆底",
   "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.title": "對的對的不對不對",
   "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.description": "隨機觸發下列1種效果：\n-造成{Damage:diff()}點傷害。\n-獲得{Block:diff()}點[gold]格擋[/gold]。{IfUpgraded:show:\n-抽{Cards:diff()}張牌。|}"
+,
+  "CUTE_SAKIKO_MOD_CARD_TEACH_ME_TO_BE_REAL.title": "教我變成“本物”",
+  "CUTE_SAKIKO_MOD_CARD_TEACH_ME_TO_BE_REAL.description": "獲得目標隊友現在戰鬥中持有的[gold]初始遺物[/gold]。"
+,
+  "CUTE_SAKIKO_MOD_CARD_SHUT_UP.title": "你給我閉嘴",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_UP.description": "造成{Damage:diff()}點傷害。\n若敵人意圖為攻擊，則擊暈該敵人，並使你獲得等同於其攻擊意圖一半層數的[gold]言刃[/gold]。"
+,
+  "CUTE_SAKIKO_MOD_CARD_CHOKE_YOU.title": "掐死你",
+  "CUTE_SAKIKO_MOD_CARD_CHOKE_YOU.description": "造成{Damage:diff()}點傷害。\n給予{SuffocationPower:diff()}層[gold]窒息[/gold]。"
+,
+  "CUTE_SAKIKO_MOD_CARD_PLUCK_STRINGS.title": "指動琴鳴",
+  "CUTE_SAKIKO_MOD_CARD_PLUCK_STRINGS.description": "造成{Damage:diff()}點傷害。\n獲得{Block:diff()}點[gold]格擋[/gold]。\n在[gold]萊蕪爽[/gold]期間，此牌的傷害與格擋翻倍。"
+,
+  "CUTE_SAKIKO_MOD_CARD_PANIC.title": "驚恐",
+  "CUTE_SAKIKO_MOD_CARD_PANIC.description": "獲得{Block:diff()}點[gold]格擋[/gold]。\n獲得{WeakPower:diff()}層[gold]虛弱[/gold]。"
+,
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.title": "別搶我的東西",
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.description": "{IfUpgraded:show:手牌中的所有技能牌獲得|選擇1張手牌中的技能牌，為其添加}[gold]保留[/gold]。",
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.selectionScreenPrompt": "選擇1張手牌中的技能牌使其獲得保留"
 }

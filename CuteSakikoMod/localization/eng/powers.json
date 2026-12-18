@@ -339,4 +339,8 @@
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.title": "Stop Looking",
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.description": "The next card you play returns to your [gold]hand[/gold].",
   "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.smartDescription": "The next [blue]{Amount}[/blue] cards you play return to your [gold]hand[/gold]."
+,
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.title": "Suffocation",
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.description": "Suffocating creatures take fixed [gold]true damage[/gold] equal to its stacks at the start of their turn. Each turn, Suffocation is reduced by [blue]1[/blue].",
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "At the start of {OnPlayer:your turn, take|its turn, takes} [blue]{Amount}[/blue] fixed [gold]true damage[/gold], then reduce [gold]Suffocation[/gold] by [blue]1[/blue]."
 }

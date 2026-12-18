@@ -64,10 +64,6 @@
   "CUTE_SAKIKO_MOD_CARD_RANA_DEFEND.description": "{Block:diff()}[gold]ブロック[/gold]を得る。",
   "CUTE_SAKIKO_MOD_CARD_BUY_PARFAIT.title": "パフェを買う",
   "CUTE_SAKIKO_MOD_CARD_BUY_PARFAIT.description": "{Gold:diff()}ゴールドを消費し、1杯の[gold]抹茶パフェ[/gold]を買う。",
-  "CUTE_SAKIKO_MOD_CARD_EAT_PARFAIT.title": "がつがつ食べる",
-  "CUTE_SAKIKO_MOD_CARD_EAT_PARFAIT.description": "[gold]抹茶パフェ[/gold]を2杯食べ、HPを{Heal:diff()}回復する。",
-  "CUTE_SAKIKO_MOD_CARD_STORM_INHALE.title": "嵐のように吸い込む",
-  "CUTE_SAKIKO_MOD_CARD_STORM_INHALE.description": "{IfUpgraded:show:1|2}杯の[gold]抹茶パフェ[/gold]を食べ、HPを{Heal:diff()}回復する。カードを{Cards:diff()}枚引き、{Energy:energyIcons()}を得る。",
   "CUTE_SAKIKO_MOD_CARD_PARFAIT_TREAT.title": "おごり",
   "CUTE_SAKIKO_MOD_CARD_PARFAIT_TREAT.description": "この戦闘中、カードで[gold]抹茶パフェ[/gold]を食べても在庫が減らなくなる。",
   "CUTE_SAKIKO_MOD_CARD_WALL_NEKO.title": "猫",
@@ -750,4 +746,23 @@
   "CUTE_SAKIKO_MOD_CARD_NO_I_WANT_A_HUG.selectPrompt": "山札からカードを1枚選び、捨て札の一番下に置く",
   "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.title": "そうそう、違う違う",
   "CUTE_SAKIKO_MOD_CARD_RIGHT_RIGHT_WRONG_WRONG.description": "次のうちランダムに1つの効果を発動する：\n-{Damage:diff()}ダメージを与える。\n-{Block:diff()}の[gold]ブロック[/gold]を得る。{IfUpgraded:show:\n-カードを{Cards:diff()}枚引く。|}"
+,
+  "CUTE_SAKIKO_MOD_CARD_TEACH_ME_TO_BE_REAL.title": "「本物」になる方法を教えて",
+  "CUTE_SAKIKO_MOD_CARD_TEACH_ME_TO_BE_REAL.description": "対象の味方が現在戦闘で所持している[gold]スターターレリック[/gold]を獲得する。"
+,
+  "CUTE_SAKIKO_MOD_CARD_SHUT_UP.title": "だまってなさい！",
+  "CUTE_SAKIKO_MOD_CARD_SHUT_UP.description": "{Damage:diff()}ダメージを与える。\n敵の意図が攻撃の場合、その敵を[gold]気絶[/gold]させ、その攻撃意図の半分に相当する[gold]言刃[/gold]を得る。"
+,
+  "CUTE_SAKIKO_MOD_CARD_CHOKE_YOU.title": "絞め殺す",
+  "CUTE_SAKIKO_MOD_CARD_CHOKE_YOU.description": "{Damage:diff()}ダメージを与える。\n{SuffocationPower:diff()}層の[gold]窒息[/gold]を付与する。"
+,
+  "CUTE_SAKIKO_MOD_CARD_PLUCK_STRINGS.title": "指先の調べ",
+  "CUTE_SAKIKO_MOD_CARD_PLUCK_STRINGS.description": "{Damage:diff()}ダメージを与える。\n{Block:diff()}[gold]ブロック[/gold]を得る。\n[gold]ライブ爽[/gold]期間中、このカードのダメージとブロックは2倍になる。"
+,
+  "CUTE_SAKIKO_MOD_CARD_PANIC.title": "おびえ",
+  "CUTE_SAKIKO_MOD_CARD_PANIC.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n[gold]弱体[/gold]を{WeakPower:diff()}層得る。"
+,
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.title": "私のものを取らないで！",
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.description": "{IfUpgraded:show:手札にあるすべてのスキルカードに|手札からスキルカードを1枚選び、}[gold]保留[/gold]を付与する。",
+  "CUTE_SAKIKO_MOD_CARD_DONT_SNATCH_MY_STUFF.selectionScreenPrompt": "手札からスキルカードを1枚選び、保留を付与する"
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CuteSakikoMod.CuteSakikoModCode.Others.Config;
 using Godot;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Events;
@@ -296,7 +297,11 @@ public abstract class CuteSakikoEvent : ModEventTemplate
         _pagedFinal = false;
         _pagedAllowSkip = false;
         SetEventFinished(new LocString("events", ResultSkipOptionKey + ".description"));
-        Callable.From(() => NEventRoom.Proceed()).CallDeferred();
+        // 多人：选项回调会对所有玩家的 EventModel 副本在各端执行；只有本地玩家自己的事件完成才应关闭
+        // 本地事件界面/回地图。否则 A 点「跳过剧情（立即退出）」时，B 的客户端也会执行到这条回调，
+        // NEventRoom.Proceed() 会把 B 的事件界面直接顶掉（像是 B 自动跳过/弹出到地图）。
+        if (LocalContext.IsMe(Owner))
+            Callable.From(() => NEventRoom.Proceed()).CallDeferred();
         return Task.CompletedTask;
     }
 
