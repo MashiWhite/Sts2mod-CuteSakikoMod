@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://b15l4gw3eo5rf"]
+
+[ext_resource type="Texture2D" uid="uid://b2lmgjg0lfqj4" path="res://CuteSakikoMod/images/skin/mujica/mutsumi/mortis/character_icon_mortis.png" id="1_3vrqn"]
+
+[node name="MutsumiIcon" type="TextureRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_3vrqn")
+expand_mode = 1
+stretch_mode = 5

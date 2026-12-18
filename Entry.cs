@@ -600,6 +600,15 @@ public class Entry
         CharacterSkinRegistry.Register(new AnonSkinRegistry());
         CharacterSkinRegistry.Register(new RanaSkinRegistry());
         CharacterSkinRegistry.Register(new MutsumiSkinRegistry());
+
+        // 读档只触发 RitsuLib 的 RunLoadedEvent（不触发 RunManager.RunStarted）。
+        // 该事件发生在 RunState.FromSerializable 导入 RunSavedData 之后，可安全恢复本机/远端皮肤。
+        RitsuLibFramework.SubscribeLifecycle<RunLoadedEvent>(evt =>
+        {
+            var netService = RunManager.Instance?.NetService;
+            if (netService != null && evt.RunState != null)
+                SkinResolver.SyncFromRun(evt.RunState, netService.NetId);
+        });
         RunLoadoutTelemetry.Init();
 
         // 8.3 挂三个 UI 面板

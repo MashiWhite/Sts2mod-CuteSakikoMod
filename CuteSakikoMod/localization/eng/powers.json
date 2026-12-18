@@ -335,5 +335,8 @@
   "CUTE_SAKIKO_MOD_POWER_MASK_BLOCK_WATCH_POWER.smartDescription": "If your [gold]Block[/gold] is depleted before your next turn, take [blue]{Amount}[/blue] damage.",
   "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.title": "Withered Melon Field",
   "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.description": "Lose [gold]Planting slots[/gold] equal to the number of stacks.",
-  "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.smartDescription": "Lose [blue]{Amount}[/blue] [gold]Planting slots[/gold]."
+  "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.smartDescription": "Lose [blue]{Amount}[/blue] [gold]Planting slots[/gold].",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.title": "Stop Looking",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.description": "The next card you play returns to your [gold]hand[/gold].",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.smartDescription": "The next [blue]{Amount}[/blue] cards you play return to your [gold]hand[/gold]."
 }

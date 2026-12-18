@@ -335,5 +335,8 @@
   "CUTE_SAKIKO_MOD_POWER_MASK_BLOCK_WATCH_POWER.smartDescription": "下回合开始前若[gold]格挡[/gold]耗尽，受到[blue]{Amount}[/blue]点伤害。",
   "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.title": "枯萎的瓜田",
   "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.description": "失去等同于层数的[gold]种植槽[/gold]。",
-  "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.smartDescription": "失去[blue]{Amount}[/blue]个[gold]种植槽[/gold]。"
+  "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.smartDescription": "失去[blue]{Amount}[/blue]个[gold]种植槽[/gold]。",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.title": "不要再看了",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.description": "下一张打出的牌回到[gold]手牌[/gold]。",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.smartDescription": "下[blue]{Amount}[/blue]张打出的牌回到[gold]手牌[/gold]。"
 }

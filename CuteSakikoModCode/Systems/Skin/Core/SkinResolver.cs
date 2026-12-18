@@ -96,24 +96,50 @@ public static class SkinResolver
             var netId = player.NetId;
             foreach (var registry in CharacterSkinRegistry.GetAll())
             {
-                var choice = SkinDataStore.GetRunChoice(player, registry.CharacterType);
+                var charType = registry.CharacterType;
                 var isLocal = netId == localNetId;
+                var hasRunChoice = SkinDataStore.TryGetRunChoice(run, netId, charType, out var choice);
+                var source = "run";
 
-                GD.Print($"[SkinResolver]   player={netId} char={registry.CharacterType.Name} " +
-                         $"art={choice.ArtSkinIndex} isLocal={isLocal}");
+                if (isLocal && !hasRunChoice)
+                {
+                    // 新一局如果本机没改过皮肤，角色选择界面可能只靠本地缓存显示 Mortis，
+                    // 大厅贡献里没有显式记录。此时不能用默认 0 覆盖显示中的选择；
+                    // 保留本地缓存并回填进本局数据，后续保存/读档才能继续用同一套皮肤和预设。
+                    choice = _localCache.TryGetValue(charType, out var cached)
+                        ? cached.Clone()
+                        : new CharacterSkinChoice();
+                    source = "local-preserved";
+                }
+                else if (!hasRunChoice)
+                {
+                    choice = new CharacterSkinChoice();
+                    source = "default";
+                }
+
+                GD.Print($"[SkinResolver]   player={netId} char={charType.Name} " +
+                         $"art={choice.ArtSkinIndex} isLocal={isLocal} source={source}");
 
                 if (isLocal)
-                    _localCache[registry.CharacterType] = choice.Clone(); // ★ 强制覆盖
+                {
+                    _localCache[charType] = choice.Clone();
+                    // 只写当前角色本身；本机其它角色未参与本局，不需要写进存档。
+                    if (player.Character?.GetType() == charType)
+                        SkinDataStore.SetRunChoice(run, netId, charType, choice);
+                }
                 else
-                    CacheRemote(netId, registry.CharacterType, choice);
+                {
+                    CacheRemote(netId, charType, choice);
+                }
             }
         }
     }
 
     /// <summary>
     ///     从大厅数据同步（用于角色选择界面）。
-    ///     forceResetLocal = true：进入角色选择界面时调用，清空并重建本机缓存。
-    ///     forceResetLocal = false：事件回调时调用，只更新远端缓存。
+    ///     forceResetLocal 仅为调用兼容保留：不再清空本机缓存。
+    ///     大厅里有本机显式数据才覆盖本机；没有时保留已有本地选择，避免界面刚选的
+    ///     皮肤/卡组被默认值冲掉。远端只缓存大厅已有数据。
     /// </summary>
     public static void SyncFromLobby(StartRunLobby lobby, bool forceResetLocal = false)
     {

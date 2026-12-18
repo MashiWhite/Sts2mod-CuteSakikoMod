@@ -1,12 +1,11 @@
 using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Relics.Mutsumi.Starter;
@@ -26,10 +25,11 @@ public class SilenceRelic : CuteMutsumiRelic
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WordBladePower>()];
 
-    public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    /// <summary>按「打出攻击牌」置位，不依赖该牌是否实际产生 AttackCommand。</summary>
+    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (Owner == null) return Task.CompletedTask;
-        if (command.Attacker == Owner.Creature && command.ModelSource is CardModel)
+        if (Owner == null || cardPlay?.Card == null) return Task.CompletedTask;
+        if (cardPlay.Card.Owner == Owner && cardPlay.Card.Type == CardType.Attack)
             _playedAttackThisTurn = true;
         return Task.CompletedTask;
     }

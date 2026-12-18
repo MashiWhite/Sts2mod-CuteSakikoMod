@@ -49,6 +49,24 @@ public sealed class MutsumiSkinRegistry : ICharacterSkinRegistry
                 "res://CuteSakikoMod/images/skin/mujica/mutsumi/tsukinomori_high_winter/multiplayer_hand_rock.png",
                 "res://CuteSakikoMod/images/skin/mujica/mutsumi/tsukinomori_high_winter/multiplayer_hand_paper.png",
                 "res://CuteSakikoMod/images/skin/mujica/mutsumi/tsukinomori_high_winter/multiplayer_hand_scissors.png"),
+            SharedPresets),
+
+        CharacterSkinDefinition.FromPresets(
+            "mortis",
+            "CUTE_SAKIKO_MOD_MUTSUMI_SKIN_MORTIS",
+            new SkinAssets(
+                "res://CuteSakikoMod/scenes/skin/mujica/mutsumi/mortis/mortis.tscn",
+                "res://CuteSakikoMod/scenes/skin/mujica/mujica_energy_counter.tscn",
+                "res://CuteSakikoMod/scenes/skin/mujica/mutsumi/mortis/mortis_merchant.tscn",
+                "res://CuteSakikoMod/scenes/skin/mujica/mutsumi/mortis/mortis_rest_site.tscn",
+                "res://CuteSakikoMod/images/skin/mujica/mutsumi/mortis/character_icon_mortis.png",
+                "res://CuteSakikoMod/images/skin/mujica/mutsumi/mortis/character_icon_mortis_outline.png",
+                "res://CuteSakikoMod/scenes/skin/mujica/mutsumi/mortis/mortis_icon.tscn",
+                "res://CuteSakikoMod/scenes/skin/mujica/mutsumi/card_trail_mutsumi.tscn",
+                "res://CuteSakikoMod/images/skin/mujica/mutsumi/mortis/multiplayer_hand_point.png",
+                "res://CuteSakikoMod/images/skin/mujica/mutsumi/mortis/multiplayer_hand_rock.png",
+                "res://CuteSakikoMod/images/skin/mujica/mutsumi/mortis/multiplayer_hand_paper.png",
+                "res://CuteSakikoMod/images/skin/mujica/mutsumi/mortis/multiplayer_hand_scissors.png"),
             SharedPresets)
     ];
 }

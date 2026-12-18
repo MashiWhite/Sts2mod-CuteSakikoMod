@@ -2,12 +2,10 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Relics.Mutsumi.Starter;
@@ -16,30 +14,24 @@ namespace CuteSakikoMod.CuteSakikoModCode.Relics.Mutsumi.Starter;
 [RegisterTouchOfOrobasRefinement(typeof(BarbedChatter))]
 public class TalkativeRelic : CuteMutsumiRelic
 {
-    private readonly HashSet<CardModel> _creditedCards = new();
-
     public override RelicRarity Rarity => RelicRarity.Starter;
 
     protected virtual int WordBladePerAttack => 1;
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WordBladePower>()];
 
-    public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    /// <summary>
+    ///     按「打出攻击牌」触发（CardType.Attack），不是等到产生 AttackCommand / 造成伤害才触发。
+    ///     因而没有实际攻击指令的攻击牌也照常计数；同一张牌的重放每次打出各计一次。
+    ///     在 AfterCardPlayed 发放，不会立刻被本张牌的攻击消耗，留给下一张攻击牌。
+    /// </summary>
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (Owner == null) return;
-        if (command.Attacker != Owner.Creature) return;
-        if (command.ModelSource is not CardModel card) return;
-
-        // 同一张攻击牌可能有多个 AttackCommand；只算“打出一张攻击牌”一次。
-        if (!_creditedCards.Add(card)) return;
+        if (Owner == null || cardPlay?.Card == null) return;
+        if (cardPlay.Card.Owner != Owner) return;
+        if (cardPlay.Card.Type != CardType.Attack) return;
 
         await PowerCmd.Apply<WordBladePower>(choiceContext, Owner.Creature, WordBladePerAttack, Owner.Creature, null);
         Flash();
-    }
-
-    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        _creditedCards.Remove(cardPlay.Card);
-        return Task.CompletedTask;
     }
 }

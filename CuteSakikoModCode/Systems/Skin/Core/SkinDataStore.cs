@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib;
@@ -75,6 +75,25 @@ public static class SkinDataStore
         var player = run.Players.FirstOrDefault(p => p.NetId == netId);
         if (player == null) return new CharacterSkinChoice();
         return GetRunChoice(player, characterType);
+    }
+
+    /// <summary>尝试读取本局已提交的显式选择；不创建默认 state，用于区分「没写过」与「明确选了默认」。</summary>
+    public static bool TryGetRunChoice(RunState run, ulong netId, Type characterType,
+        out CharacterSkinChoice choice)
+    {
+        choice = new CharacterSkinChoice();
+        if (!Data.TryGet(run, netId, out var state) || state == null) return false;
+        if (!state.Choices.TryGetValue(Key(characterType), out var stored)) return false;
+        choice = stored.Clone();
+        return true;
+    }
+
+    /// <summary>把本机选择写进本局存档数据，确保后续保存/读档仍能恢复同一套皮肤与预设。</summary>
+    public static void SetRunChoice(RunState run, ulong netId, Type characterType, CharacterSkinChoice choice)
+    {
+        var key = Key(characterType);
+        var copy = choice.Clone();
+        Data.Modify(run, netId, state => state.Choices[key] = copy);
     }
 
     /// <summary>检查某玩家在某角色类型上是否在大厅数据里已有记录。</summary>

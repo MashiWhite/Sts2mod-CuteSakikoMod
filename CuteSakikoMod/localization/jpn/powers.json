@@ -335,5 +335,8 @@
   "CUTE_SAKIKO_MOD_POWER_MASK_BLOCK_WATCH_POWER.smartDescription": "次のターン開始までに[gold]ブロック[/gold]が尽きた場合、[blue]{Amount}[/blue]ダメージを受ける。",
   "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.title": "枯れた瓜畑",
   "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.description": "スタック数に等しい[gold]植え付けスロット[/gold]を失う。",
-  "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.smartDescription": "[gold]植え付けスロット[/gold]を[blue]{Amount}[/blue]つ失う。"
+  "CUTE_SAKIKO_MOD_POWER_WITHERED_MELON_FIELD_POWER.smartDescription": "[gold]植え付けスロット[/gold]を[blue]{Amount}[/blue]つ失う。",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.title": "もう見ないで",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.description": "次にプレイするカードは[gold]手札[/gold]に戻る。",
+  "CUTE_SAKIKO_MOD_POWER_STOP_LOOKING_POWER.smartDescription": "次にプレイする[blue]{Amount}[/blue]枚のカードは[gold]手札[/gold]に戻る。"
 }

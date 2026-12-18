@@ -37,7 +37,7 @@ public static class SkinSubmenuOpenedPatch
             return;
         }
 
-        // ★ 进入角色选择界面：完全重建本机缓存（清掉上次大厅残留）
+        // 进入角色选择界面：按大厅数据同步；无本机数据时保留已有本地选择，不清表。
         SkinResolver.SyncFromLobby(lobby, true);
 
         var type = lobby.LocalPlayer.character?.GetType();
