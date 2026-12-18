@@ -55,8 +55,8 @@ public class CrychicSakiko : CuteSakikoEventRelic
         if (selected == null) return;
 
         var card = runState.CreateCard(ModelDb.GetById<CardModel>(selected.Id), owner);
-        await CardPileCmd.Add(card, PileType.Deck);
-        CardCmd.Preview(card);
+        var addResult = await CardPileCmd.Add(card, PileType.Deck);
+        CardCmd.PreviewCardPileAdd(addResult);
     }
 
     public override ActMap ModifyGeneratedMap(IRunState runState, ActMap map, int actIndex)

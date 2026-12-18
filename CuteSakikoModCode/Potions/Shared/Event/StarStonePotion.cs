@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Potions.Shared.Event;
@@ -57,6 +58,7 @@ public sealed class StarStonePotion : CuteSakikoSharedPotion
 
         var combatState = CombatManager.Instance.IsInProgress ? player.Creature?.CombatState : null;
         var handCopies = new List<CardModel>();
+        var addedResults = new List<CardPileAddResult>();
 
         foreach (var candidate in candidates)
         {
@@ -67,7 +69,9 @@ public sealed class StarStonePotion : CuteSakikoSharedPotion
             }
 
             var canonical = candidate.CanonicalInstance;
-            await CardPileCmd.Add(candidate, PileType.Deck);
+            var addResult = await CardPileCmd.Add(candidate, PileType.Deck);
+            if (addResult.success)
+                addedResults.Add(addResult);
 
             if (combatState != null)
                 handCopies.Add(combatState.CreateCard(canonical, player));
@@ -77,6 +81,17 @@ public sealed class StarStonePotion : CuteSakikoSharedPotion
         {
             foreach (var handCopy in handCopies)
                 await CardPileCmd.AddGeneratedCardToCombat(handCopy, PileType.Hand, player);
+        }
+
+        // 牌组顶栏只在 Deck 的 CardAddFinished 后刷新数量；CardPileCmd.Add 本身不会触发它，
+        // 需要由 PreviewCardPileAdd 的卡牌飞行预览结束回调 InvokeCardAddFinished。
+        // 一次选多张时合并为一次预览；超过 5 张改用 MessyLayout，避免横向排布出屏。
+        if (addedResults.Count > 0)
+        {
+            var style = addedResults.Count <= 5
+                ? CardPreviewStyle.HorizontalLayout
+                : CardPreviewStyle.MessyLayout;
+            CardCmd.PreviewCardPileAdd(addedResults, 1.2f, style);
         }
     }
 }

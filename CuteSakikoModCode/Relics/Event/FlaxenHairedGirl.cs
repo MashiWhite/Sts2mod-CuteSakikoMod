@@ -100,6 +100,7 @@ public class FlaxenHairedGirl : CuteSakikoEventRelic
         }
 
         // 加入牌组
-        await CardPileCmd.Add(newCard, PileType.Deck);
+        var addResult = await CardPileCmd.Add(newCard, PileType.Deck);
+        CardCmd.PreviewCardPileAdd(addResult);
     }
 }

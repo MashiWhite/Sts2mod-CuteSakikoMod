@@ -104,7 +104,8 @@ public class TimeWatch : CuteSakikoEventRelic
         if (!_flybackAdded && Owner != null)
         {
             var flyback = Owner.RunState.CreateCard<Flyback>(Owner);
-            await CardPileCmd.Add(flyback, PileType.Deck);
+            var addResult = await CardPileCmd.Add(flyback, PileType.Deck);
+            CardCmd.PreviewCardPileAdd(addResult);
             _flybackAdded = true;
             Flash();
         }

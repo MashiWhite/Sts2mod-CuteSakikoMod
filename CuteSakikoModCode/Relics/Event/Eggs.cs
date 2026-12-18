@@ -1,4 +1,4 @@
-﻿using CuteSakikoMod.CuteSakikoModCode.Cards.Eggs;
+using CuteSakikoMod.CuteSakikoModCode.Cards.Eggs;
 using CuteSakikoMod.CuteSakikoModCode.Others;
 using CuteSakikoMod.CuteSakikoModCode.Singletons;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -75,9 +75,9 @@ public sealed class Eggs : CuteSakikoEventRelic
 
         var canonical = ModelDb.GetById<CardModel>(selectedCard.Id);
         var permanentCard = player.RunState.CreateCard(canonical, player);
-        await CardPileCmd.Add(permanentCard, PileType.Deck);
+        var addResult = await CardPileCmd.Add(permanentCard, PileType.Deck);
         EggCardGainedEvent.Trigger(permanentCard);
-        CardCmd.Preview(permanentCard);
+        CardCmd.PreviewCardPileAdd(addResult);
 
         if (player.Creature.CombatState != null)
         {
