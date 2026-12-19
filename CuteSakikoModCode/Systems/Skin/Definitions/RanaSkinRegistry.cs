@@ -16,7 +16,6 @@ public sealed class RanaSkinRegistry : ICharacterSkinRegistry
             [
                 (typeof(RanaStrike), 4),
                 (typeof(RanaDefend), 4),
-                (typeof(EatParfait), 1),
                 (typeof(WantLive), 1)
             ])
         ],
