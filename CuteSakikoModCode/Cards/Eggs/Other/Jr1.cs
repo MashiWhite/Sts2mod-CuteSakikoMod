@@ -1,15 +1,21 @@
 ﻿using CuteSakikoMod.CuteSakikoModCode.Cards.Mod;
 using MegaCrit.Sts2.Core.Commands;
+using CuteSakikoMod.CuteSakikoModCode.Others;
+using CuteSakikoMod.CuteSakikoModCode.Singletons;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Keywords;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Cards.Eggs.Other;
 
 public class Jr1() : OtherModTokenCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        [CutesakiKeywords.Remove.GetModCardKeyword()];
+
     protected override IEnumerable<IHoverTip> AdditionalHoverTips
     {
         get
@@ -25,7 +31,7 @@ public class Jr1() : OtherModTokenCard(0, CardType.Attack, CardRarity.Common, Ta
         {
             yield return new DamageVar("lowdamage", 8m, ValueProp.Move); // 单次高伤
             yield return new DamageVar(10m, ValueProp.Move); // 单次高伤
-            yield return new RepeatVar(2); // 两次低伤次数
+            yield return AttackHitCountVar.Create(2); // 两次低伤次数
         }
     }
 
@@ -37,7 +43,7 @@ public class Jr1() : OtherModTokenCard(0, CardType.Attack, CardRarity.Common, Ta
         var lowDamage = DynamicVars["lowdamage"].IntValue;
         await DamageCmd.Attack(lowDamage)
             .FromCard(this, cardPlay)
-            .WithHitCount(2)
+            .WithHitCount(DynamicVars["Repeat"].IntValue)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
@@ -55,7 +61,7 @@ public class Jr1() : OtherModTokenCard(0, CardType.Attack, CardRarity.Common, Ta
             CardCmd.Upgrade(jr2);
         await CardPileCmd.AddGeneratedCardToCombat(jr2, PileType.Hand, Owner);
 
-        await CardPileCmd.RemoveFromCombat(this);
+        await CardRemovalManager.Instance.RemoveOnPlayAsync(this);
     }
 
     protected override void OnUpgrade()

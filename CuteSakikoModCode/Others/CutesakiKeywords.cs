@@ -30,6 +30,8 @@ namespace CuteSakikoMod.CuteSakikoModCode.Others;
     CardDescriptionPlacement = ModKeywordCardDescriptionPlacement.BeforeCardDescription)]
 [RegisterOwnedCardKeyword(nameof(Pancake))]
 [RegisterOwnedCardKeyword(nameof(Noteify))]
+[RegisterOwnedCardKeyword(nameof(Remove),
+    CardDescriptionPlacement = ModKeywordCardDescriptionPlacement.AfterCardDescription)]
 
 
 public class CutesakiKeywords
@@ -83,4 +85,5 @@ public class CutesakiKeywords
 
     public static readonly string
         AnonNote = ModContentRegistry.GetQualifiedKeywordId(Entry.ModId, nameof(AnonNote));
+    public static readonly string Remove = ModContentRegistry.GetQualifiedKeywordId(Entry.ModId, nameof(Remove));
 }
