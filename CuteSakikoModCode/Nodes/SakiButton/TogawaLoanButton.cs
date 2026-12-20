@@ -187,49 +187,10 @@ public partial class TogawaLoanButton : ModActionButton
         try
         {
             var player = _player!;
-            var relic = player.GetRelic<TgwCard>();
-
-            string loanKind;
-            int principal;
-            int debt;
-            int level;
-
-            if (relic == null)
-            {
-                var obtained = await RelicCmd.Obtain<TgwCard>(player);
-                if (obtained == null) return;
-
-                loanKind = "first";
-                principal = obtained.LoanPrincipal;
-                debt = obtained.LoanDebt;
-                level = obtained.Level;
-
-                obtained.Debt = debt;
-                obtained.MarkLoaned(player);
-
-                obtained.SetLoaning(true);
-                try { await PlayerCmd.GainGold(principal, player); }
-                finally { obtained.SetLoaning(false); }
-                obtained.Flash();
-                TrySubscribe();
-            }
-            else
-            {
-                if (!relic.CanLoan(player)) return;
-
-                loanKind = "repeat";
-                principal = relic.LoanPrincipal;
-                debt = relic.LoanDebt;
-                level = relic.Level;
-
-                relic.Debt = debt;
-                relic.MarkLoaned(player);
-
-                relic.SetLoaning(true);
-                try { await PlayerCmd.GainGold(principal, player); }
-                finally { relic.SetLoaning(false); }
-                relic.Flash();
-            }
+            var result = await TgwLoanService.TryTakeLoanAsync(player);
+            if (result == null) return;
+            var loan = result.Value;
+            TrySubscribe();
 
             try
             {
@@ -238,10 +199,10 @@ public partial class TogawaLoanButton : ModActionButton
                     CuteSakikoModTelemetry.GetCurrentFloor(player),
                     new Dictionary<string, object?>
                     {
-                        ["loan_kind"] = loanKind,
-                        ["principal"] = principal,
-                        ["debt"] = debt,
-                        ["level"] = level
+                        ["loan_kind"] = loan.IsFirst ? "first" : "repeat",
+                        ["principal"] = loan.Principal,
+                        ["debt"] = loan.Debt,
+                        ["level"] = loan.Level
                     });
             }
             catch (Exception ex)
