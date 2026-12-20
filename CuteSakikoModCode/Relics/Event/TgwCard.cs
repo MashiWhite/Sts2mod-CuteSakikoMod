@@ -240,6 +240,45 @@ public class TgwCard : CuteSakikoEventRelic, IModRightClickableRelic
 
     // —— 右键结清 ——
 
+    /// <summary>
+    /// 黎明之星轮盘「兑换筹码离开」的自动还款：房主已按可用现金+手牌筹码核对并扣除欠款，
+    /// 这里只清 TgwCard 的欠款并走与全额还款一致的等级/限制状态变化，不再扣一次金币。
+    /// </summary>
+    public bool RepayFromRoulette()
+    {
+        if (Debt <= 0) return false;
+        var owner = Owner;
+        if (owner == null) return false;
+        var debtBefore = Debt;
+        var levelBefore = Level;
+        Debt = 0;
+        if (Level < 3) Level++;
+        ConsecutiveCombats = 0;
+        ShopLimitActive = false;
+        Flash();
+        if (LocalContext.IsMe(owner))
+        {
+            try
+            {
+                CuteSakikoModTelemetry.CaptureTgwRepaid(
+                    owner.Character.Id.Entry,
+                    CuteSakikoModTelemetry.GetCurrentFloor(owner),
+                    debtBefore,
+                    debtBefore,
+                    0,
+                    true,
+                    levelBefore,
+                    Level);
+            }
+            catch (Exception ex)
+            {
+                Entry.Logger.Warn($"[TgwCard] Roulette repayment telemetry failed: {ex.Message}");
+            }
+        }
+        NotifyLoanButton();
+        return true;
+    }
+
     public bool CanHandleRightClickLocal(ModRightClickContext context)
     {
         var owner = Owner;

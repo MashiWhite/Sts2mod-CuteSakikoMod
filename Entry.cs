@@ -671,6 +671,8 @@ public class Entry
                 var netService = RunManager.Instance?.NetService;
                 if (netService != null)
                     RelicSwapCoordinator.Init(netService);
+                // 黎明之星轮盘赌：每局重置状态并注册房主权威的联机快照消息。
+                CuteSakikoMod.CuteSakikoModCode.Systems.DawnStar.DawnStarRouletteSession.Init(netService);
                 // ★ 直接传 netService.NetId，避免依赖先前 SetLocalNetId 是否成功
                 if (netService != null && runState != null)
                     SkinResolver.SyncFromRun(runState, netService.NetId);
