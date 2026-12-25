@@ -50,6 +50,8 @@ public class MessyPlay() : CuteAnonCard(2, CardType.Power, CardRarity.Rare, Targ
 
     protected override void OnUpgrade()
     {
-        // 升级效果由 UpdateThreshold 内部处理
+        // 卡面的 Threshold 与 OnPlay 已有能力分支共用此变量：3 → 2。
+        // 首次施加时 MessyPlayPower.AfterApplied 仍按 cardSource.IsUpgraded 取 2。
+        DynamicVars["Threshold"].UpgradeValueBy(-1m);
     }
 }
