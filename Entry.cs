@@ -506,6 +506,7 @@ public class Entry
         ModelDbDedupePatches.Apply();
         AncientConfigsPlusCompat.Init();
         ParfaitRightClickSync.Init();
+        RightClickSafetySync.Init();
 
         // 5. 提前注册自定义牌堆
         MemoryCardPile.Register(ModId);

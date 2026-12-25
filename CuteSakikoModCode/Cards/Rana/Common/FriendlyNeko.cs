@@ -21,7 +21,7 @@ public class FriendlyNeko : CuteRanaCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(5m, ValueProp.Move)
+        new DamageVar(6m, ValueProp.Move)
     ];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips
@@ -38,10 +38,12 @@ public class FriendlyNeko : CuteRanaCard
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
-        // 2. 获取猫咪卡牌池
+        // 2. 获取猫咪卡牌池，并排除当前消耗堆里已有的猫咪（猫咪 / 猫咪+ 同 Id，均不可再选）
+        var exhaustedIds = PileType.Exhaust.GetPile(Owner)?.Cards.Select(c => c.Id).ToHashSet() ?? [];
         var allNekoCards = ModelDb.CardPool<CuteSakikoTokenCardPool>()
             .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
             .Where(c => c.Keywords.Contains(CutesakiKeywords.Neko.GetModCardKeyword()))
+            .Where(c => !exhaustedIds.Contains(c.Id))
             .ToList();
 
         if (allNekoCards.Count == 0) return;
@@ -83,6 +85,6 @@ public class FriendlyNeko : CuteRanaCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3m); // 5 → 8
+        DynamicVars.Damage.UpgradeValueBy(3m); // 6 → 9
     }
 }
