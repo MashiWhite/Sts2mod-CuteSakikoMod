@@ -249,6 +249,8 @@
   "CUTE_SAKIKO_MOD_CARD_FANTASY_STAGE.description": "Perform all stored [color=#FF8899]Chords[/color] twice.\nDeal {Damage:diff()} damage to ALL enemies.",
   "CUTE_SAKIKO_MOD_CARD_FLYBACK.title": "Flyback",
   "CUTE_SAKIKO_MOD_CARD_FLYBACK.description": "Deal {Damage:diff()} damage.\nDraw {Cards:diff()} cards.",
+  "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.title": "Wear and Tear",
+  "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.description": "[red]This card's effect seems to wear down because of reloading...[/red]",
   "CUTE_SAKIKO_MOD_CARD_LINGERING_TASTE.title": "Lingering Taste",
   "CUTE_SAKIKO_MOD_CARD_LINGERING_TASTE.description": "When your stored [color=#FF8899]Chords[/color] overflow, they are automatically [gold]Performed[/gold].",
   "CUTE_SAKIKO_MOD_CARD_WHEN_PERFORM.title": "When to Perform?",

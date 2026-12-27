@@ -99,32 +99,26 @@ public sealed class TimeWatchPower : CuteSakikoModPower
         UpdateHealPercent();
     }
 
-    // 仅额外百分比： (飞返打出次数% × 读档次数)
-    private float GetExtraHealPercent()
+    // 回血率百分比：5% + 25% × 成长进度 u（5%～30%）。
+    private float GetHealPercent()
     {
         var playCount = FlybackManager.Instance?.TotalPlayCount ?? 0;
         var reloads = FlybackManager.GetReloadCount();
-        return StarAnonScaling.ExtraHealPercent(playCount, reloads);
+        return StarAnonScaling.HealPercent(playCount, reloads);
     }
 
-    // 总治疗百分比 = 基础10% + 额外百分比
-    private float GetTotalHealPercent()
-    {
-        return 10f + GetExtraHealPercent();
-    }
-
-    // 实际预期恢复量（使用总百分比）
+    // 实际预期恢复量（上回合未格挡伤害 × 当前回血率）。
     private int GetExpectedHealAmount()
     {
-        var totalPercent = GetTotalHealPercent();
-        return (int)Math.Ceiling(_damageTakenThisTurn * totalPercent / 50f);
+        var healPercent = GetHealPercent();
+        return (int)Math.Ceiling(_damageTakenThisTurn * healPercent / 100f);
     }
 
-    // 更新 HealPercent 动态变量（只显示额外部分）
+    // 更新 HealPercent 动态变量（显示当前总回血率，5～30）。
     private void UpdateHealPercent()
     {
-        var extra = GetExtraHealPercent();
-        DynamicVars["HealPercent"].BaseValue = (decimal)Math.Round(extra, 1);
+        var percent = GetHealPercent();
+        DynamicVars["HealPercent"].BaseValue = (decimal)Math.Round(percent, 2);
     }
 
     private void UpdateExpectedHeal()

@@ -249,6 +249,8 @@
   "CUTE_SAKIKO_MOD_CARD_FANTASY_STAGE.description": "ストックしているすべての[color=#FF8899]コード[/color]を2回演奏する。\nすべての敵に{Damage:diff()}ダメージを与える。",
   "CUTE_SAKIKO_MOD_CARD_FLYBACK.title": "フライバック",
   "CUTE_SAKIKO_MOD_CARD_FLYBACK.description": "{Damage:diff()}ダメージを与える。\nカードを{Cards:diff()}枚引く。",
+  "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.title": "飛返の摩耗",
+  "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.description": "[red]このカードの効果はリロードによって摩耗しているようだ…[/red]",
   "CUTE_SAKIKO_MOD_CARD_LINGERING_TASTE.title": "余韻",
   "CUTE_SAKIKO_MOD_CARD_LINGERING_TASTE.description": "ストックしている[color=#FF8899]コード[/color]が溢れた時、溢れた分が自動的に[gold]演奏[/gold]される。",
   "CUTE_SAKIKO_MOD_CARD_WHEN_PERFORM.title": "いつ演奏するの？",
