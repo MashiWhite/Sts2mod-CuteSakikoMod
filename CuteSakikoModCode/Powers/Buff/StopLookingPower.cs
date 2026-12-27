@@ -1,73 +1,65 @@
 using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Uncommon;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 
 /// <summary>
-///     不要再看了：下 Amount 张打出的牌回到手牌（可叠层；smartDescription 显示剩余张数）。
-///     只有真正落进弃牌堆或消耗堆的已打出牌才回手并扣 1 层；
-///     能力牌、被移除的牌已经离开战斗，不消耗层数；
-///     「不要再看了」本身不触发回手（所有副本，不是只排除刚造出 Power 的来源牌），防 0 费循环。
+///     不要再看了：除「不要再看了」自身外，下 Amount 张打出的牌结算完成后回到手牌（可叠层）。
+///     回手放在 AfterCardPlayedLate（原版 MakeItSo / RightHandHand 同款时机）：此时该牌仍在 Play 堆、
+///     OnPlay 已结束、结果堆尚未搬移，此时 CardPileCmd.Add(card, Hand) 由原版正常处理 NCard/Holder。
+///     旧实现在 AfterCardChangedPilesLate 里等牌先落进弃牌/消耗堆再立刻回手，此时 NCard 还在打出队列上，
+///     回手会和即将清理的 holder/节点冲突（duplicate-to-hand、NCard disposed、ObjectDisposedException 刷屏）。
+///     只对本来会去弃牌堆或消耗堆的牌生效（能力牌/被移除的牌 ResultPile 不是 Discard/Exhaust，不扣层）；
+///     手牌已满时不回手、不扣层；不再看了自身（所有副本）跳过；嵌套自动打出的牌只算最外层。
 /// </summary>
 public sealed class StopLookingPower : CuteSakikoModPower
 {
-    // 进入 Play 的首张牌。嵌套自动打出时保留外层牌，它才是“下一张打出的牌”。
-    private CardModel? _nextPlayedCard;
-    private bool _returning;
+    private readonly List<CardModel> _playStack = new();
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override bool AllowNegative => false;
 
-    public override async Task AfterCardChangedPilesLate(
-        CardModel card,
-        PileType oldPileType,
-        AbstractModel? clonedBy)
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
-        if (_returning) return;
+        _playStack.Add(cardPlay.Card);
+        return Task.CompletedTask;
+    }
+
+    public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        var card = cardPlay.Card;
+        var isRoot = _playStack.Count == 1 && ReferenceEquals(_playStack[0], card);
+        var index = _playStack.LastIndexOf(card);
+        if (index >= 0) _playStack.RemoveAt(index);
+        if (!isRoot) return; // 嵌套自动打出（如茄子重放）只算最外层那张
 
         var player = Owner?.Player;
         if (player == null || card.Owner != player) return;
-
-        // 这类卡本身不触发回手 Power（不按来源实例排除；所有副本都跳过）：
-        // 否则已有 Power 时再打出「不要再看了」会被回手，0 费可无限循环。
         if (card is StopLooking) return;
-
-        var pileType = card.Pile?.Type;
-        if (pileType == PileType.Play)
-        {
-            // 手动 / 自动出牌都先进入 Play 再结算 OnPlay。
-            if (oldPileType == PileType.Play) return;
-            if (_nextPlayedCard != null && _nextPlayedCard.Pile?.Type == PileType.Play) return;
-            _nextPlayedCard = card;
-            return;
-        }
-
-        if (card != _nextPlayedCard) return;
-        _nextPlayedCard = null;
-
-        // 能力牌 / 被移除的牌最终 Pile 为 None：无法回手，也不扣层。
-        if (pileType != PileType.Discard && pileType != PileType.Exhaust) return;
         if (Amount <= 0) return;
+        if (!cardPlay.IsLastInSeries) return;
+        if (cardPlay.ResultPile != PileType.Discard && cardPlay.ResultPile != PileType.Exhaust) return;
 
-        // 手牌已满时保持原堆、不扣层，避免 CardPileCmd.Add 自动改送入弃牌堆。
         var hand = PileType.Hand.GetPile(player);
         if (hand == null || hand.Cards.Count >= CardPile.MaxCardsInHand) return;
 
-        _returning = true;
-        try
-        {
-            Flash();
-            await CardPileCmd.Add(card, PileType.Hand);
-            if (card.Pile?.Type == PileType.Hand)
-                await PowerCmd.Decrement(this);
-        }
-        finally
-        {
-            _returning = false;
-        }
+        Flash();
+        await CardPileCmd.Add(card, PileType.Hand);
+        if (card.Pile?.Type == PileType.Hand)
+            await PowerCmd.Decrement(this);
+    }
+
+    public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    {
+        // 兜底：若某张牌在回合中途异常终止（未走到 AfterCardPlayedLate），避免残留的栈影响下回合。
+        _playStack.Clear();
+        return Task.CompletedTask;
     }
 }

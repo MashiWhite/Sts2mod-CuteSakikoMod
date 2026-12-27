@@ -48,7 +48,9 @@ public sealed record RoleEffects(
     int DrawCardsUpgraded = 0,
     int GainEnergy = 0,
     int HardToKill = 0,
-    int HardToKillUpgraded = 0);
+    int HardToKillUpgraded = 0,
+    // 莫提斯（专属角色）：暂时移除自身所有能力（升级版只移除负面效果），扮演结束时返还。
+    bool SuppressOwnPowers = false);
 
 /// <summary>角色条目：怪物 + 意图 + 效果文案 + 可执行效果。卡面 owner 用怪物图；召唤意图用 both。</summary>
 public sealed record RoleDef(
@@ -73,7 +75,7 @@ public sealed record RoleDef(
 }
 
 /// <summary>
-///     42 条怪物角色（base Act 1 28 + mod Weak 5 14）+ 4 条专属 Token 角色。
+///     42 条怪物角色（base Act 1 28 + mod Weak 5 14）+ 5 条专属 Token 角色。
 ///     一层只是初始填充；全怪物/其他 Act/其他 mod 后续再加。
 /// </summary>
 public static class RoleCatalog
@@ -101,6 +103,11 @@ public static class RoleCatalog
             Kind: RoleKind.Token,
             TitleOverride: "『喜欢抓小虫子』",
             EffectTextUpgraded: "获得7层难以灭杀。扮演结束时失去。"),
+        new("MORTIS_TOKEN", "MORTIS", "莫提斯", "暂时移除自身所有能力。",
+            Effects: new(SuppressOwnPowers: true),
+            Kind: RoleKind.Token,
+            TitleOverride: "『莫提斯』",
+            EffectTextUpgraded: "暂时移除自身所有负面效果。"),
 
         // ---- base Act 1：特殊 7 ----
         new("FLYCONID_VULNERABLE_SPORES", "FLYCONID", "Vulnerable Spores", "给予所有敌人 2 层易伤。扮演结束时失去。",

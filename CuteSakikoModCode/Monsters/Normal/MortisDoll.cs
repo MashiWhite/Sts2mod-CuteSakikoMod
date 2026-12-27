@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using CuteSakikoMod.RitsuAdapters;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.MonsterMoves;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -12,10 +13,10 @@ namespace CuteSakikoMod.CuteSakikoModCode.Monsters.Normal;
 
 /// <summary>
 ///     Mortis 玩偶：玩家侧随从。基础 5 HP；切换角色时 +5 当前血量，满血时改为 +5 上限。
-///     第一版用 mutsumi.tscn 占位，后续换玩偶美术。
+///     通过 MinionLib 的随从基类接入随从布局/目标/清理体系；第一版用 mutsumi.tscn 占位，后续换玩偶美术。
 /// </summary>
 [RegisterMonster]
-public class MortisDoll : ModMonsterTemplate
+public class MortisDoll : ModMinionTemplate
 {
     public override int MinInitialHp => 5;
     public override int MaxInitialHp => 5;

@@ -3,7 +3,6 @@ using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Archetypes;
 using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Role;
 using CuteSakikoMod.CuteSakikoModCode.Others;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Role;
-using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -54,12 +53,8 @@ public class DoctorAreYouThere() : CuteMutsumiCard(2, CardType.Skill, CardRarity
             options.Add(option);
         }
 
-        var prefs = new CardSelectorPrefs(
-            new LocString("cards", "CUTE_SAKIKO_MOD_CARD_DOCTOR_ARE_YOU_THERE.selectPrompt"),
-            1);
-
-        var selected = await CardSelectCmd.FromSimpleGrid(choiceContext, options, Owner, prefs);
-        var picked = selected.FirstOrDefault() as RoleCard;
+        // 走原版「三选一」卡牌选择界面（与卡牌奖励同样的横排大卡 + 奖励泛光），不再用网格选择。
+        var picked = await CardSelectCmd.FromChooseACardScreen(choiceContext, options, Owner) as RoleCard;
         var roleId = picked?.RoleId ?? "";
 
         foreach (var option in options)
@@ -73,7 +68,7 @@ public class DoctorAreYouThere() : CuteMutsumiCard(2, CardType.Skill, CardRarity
             RoleActivation.OnRoleGranted(Owner);
         }
 
-        await RoleActivation.ActNow(Owner, roleId);
+        await RoleActivation.ActNow(Owner, roleId, choiceContext);
     }
 
     protected override void OnUpgrade()

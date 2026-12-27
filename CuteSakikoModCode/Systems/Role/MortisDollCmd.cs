@@ -1,16 +1,20 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using CuteSakikoMod.CuteSakikoModCode.Monsters.Normal;
 using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
@@ -18,13 +22,14 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.Powers.Mocks;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
+using MinionLib.Commands;
+using MinionLib.Minion;
 
 namespace CuteSakikoMod.CuteSakikoModCode.Systems.Role;
 
 /// <summary>
 ///     Mortis 玩偶召唤/切换命令。
-///     自己实现 AddMortis：CreateCreature + AddPetInternal + CreatureCmd.Add，再手动排到玩家侧后方，
-///     不依赖 PlayerCmd.AddPet 的默认布局。
+///     通过 MinionLib 的 MinionCmd.AddMinion 召唤并纳入随从布局/重排体系。
 /// </summary>
 public static class MortisDollCmd
 {
@@ -36,7 +41,13 @@ public static class MortisDollCmd
     private static readonly Dictionary<Creature, bool> DollExplodes = new();
     private static readonly Dictionary<Creature, SummonProxy> DollProxies = new();
 
-    private sealed record SummonProxy(MonsterModel Monster, MoveState Move);
+    /// <summary>0.107~0.115 的 MonsterModel 都把状态机存在这个私有字段里，没有公开 setter。</summary>
+    private static readonly FieldInfo? MonsterMoveStateField = typeof(MonsterModel)
+        .GetFields(BindingFlags.Instance | BindingFlags.NonPublic)
+        .FirstOrDefault(f => typeof(MonsterMoveStateMachine).IsAssignableFrom(f.FieldType));
+
+    /// <summary>Proxy 的 Creature 指向玩偶；玩偶自己的 MonsterModel 也挂上同一个状态机，供 RollMove/分支判断使用。</summary>
+    private sealed record SummonProxy(MonsterModel Monster, string SourceId, MonsterMoveStateMachine Machine);
 
     /// <summary>记录玩偶当前复制的意图效果，供回合结束时真正执行。</summary>
     public static void SetIntentEffects(Creature doll, RoleEffects effects) => DollIntentEffects[doll] = effects;
@@ -46,7 +57,7 @@ public static class MortisDollCmd
     {
         if (doll == null || doll.IsDead)
         {
-            DollProxies.Remove(doll);
+            if (doll != null) ForgetDoll(doll);
             return;
         }
 
@@ -60,19 +71,19 @@ public static class MortisDollCmd
 
         var combatState = doll.CombatState;
         if (combatState == null) return;
+
+        // 召唤意图：用被召唤怪物完整的原生状态机行动（不再只复制单个 MoveState 的数值）。
+        if (DollProxies.ContainsKey(doll))
+        {
+            await ActProxyMove(doll);
+            return;
+        }
+
         if (!DollIntentEffects.TryGetValue(doll, out var e)) return;
         if (e == default) return;
 
         var ctx = new ThrowingPlayerChoiceContext();
         var monsters = combatState.Enemies.Where(x => !x.IsDead).ToList();
-
-        // 优先直接用被召唤怪物的原生 MoveState 执行：以玩偶为施法者，天然支持爆炸后自毁、
-        // 卵→幼虫的变形、额外的能力/复活等特殊行为。
-        if (DollProxies.TryGetValue(doll, out var proxy) && e.Damage <= 0)
-        {
-            await proxy.Move.PerformMove(monsters);
-            return;
-        }
 
         if (e.Damage > 0 && monsters.Count > 0)
         {
@@ -125,35 +136,167 @@ public static class MortisDollCmd
             await CreatureCmd.Kill(doll);
     }
 
-    /// <summary>自定义召唤：模板怪物 + NCreature 工厂 + 玩家后侧站位。</summary>
-    public static async Task<Creature?> AddMortis(Player player)
+    /// <summary>执行玩偶当前的原生 MoveState，并把状态机推进到下一招。</summary>
+    private static async Task ActProxyMove(Creature doll)
+    {
+        if (!DollProxies.TryGetValue(doll, out var proxy)) return;
+        var monster = doll.Monster;
+        var machine = monster?.MoveStateMachine;
+        var combatState = doll.CombatState;
+        if (monster == null || machine == null || combatState == null || !ReferenceEquals(machine, proxy.Machine))
+        {
+            ForgetDoll(doll);
+            return;
+        }
+
+        // 刚换上新状态机但首招 RollMove 失败时仍是默认 UNSET_MOVE，不能拿去执行。
+        var move = monster.NextMove;
+        if (move == null || string.Equals(move.Id, "UNSET_MOVE", StringComparison.Ordinal))
+            return;
+
+        var monsters = combatState.Enemies.Where(x => !x.IsDead).ToList();
+        if (monsters.Count == 0) return;
+
+        // 原生 perform 以 proxy 为模型实例、以玩偶为 Creature：天然支持爆炸后自毁、
+        // 能力/特殊行为以及完整的技能序列。执行完必须通知状态机，下一回合 RollMove 才会按 FollowUpState 前进。
+        // 召唤意图的原生 perform 会把援军加进「敌方」列表（TwoTailedRat 的 CALL_FOR_BACKUP 等），
+        // 复制到玩家侧的玩偶上只会资敌；这类意图保留显示并空过这一招，继续推进状态机。
+        if (!move.Intents.OfType<SummonIntent>().Any())
+        {
+            // 加状态牌的原版招式（EyeWithTeeth 的 Distract 等）内部按「目标是玩家」取 target.Player，
+            // 传敌人会空引用；这类招式改为对玩偶的主人结算，状态牌进入主人的牌堆。
+            // 其余攻击/格挡/强化/削弱仍以敌方存活单位为目标（玩家的敌方就是玩偶的敌方）。
+            var targets = move.Intents.OfType<StatusIntent>().Any()
+                ? GetStatusCardTargets(doll, combatState)
+                : monsters;
+            try
+            {
+                await move.PerformMove(targets);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"[MortisDollCmd] Native move {proxy.SourceId}/{move.Id} failed: {ex}");
+            }
+        }
+        machine.OnMovePerformed(move);
+
+        if (doll.IsDead || combatState.Enemies.All(x => x.IsDead))
+        {
+            ForgetDoll(doll);
+            return;
+        }
+
+        var owner = doll.PetOwner;
+        if (owner?.Creature is { IsAlive: false }) return;
+
+        TryRollNextDollMove(doll, proxy, combatState);
+    }
+
+    private static IReadOnlyList<Creature> GetStatusCardTargets(Creature doll, ICombatState combatState)
+    {
+        var owner = doll.PetOwner ?? doll.Player;
+        if (owner?.Creature is { IsAlive: true } self)
+            return new List<Creature> { self };
+        return combatState.PlayerCreatures.Where(x => !x.IsDead).ToList();
+    }
+
+    private static void ForgetDoll(Creature doll)
+    {
+        DollProxies.Remove(doll);
+        DollIntentEffects.Remove(doll);
+        DollExplodes.Remove(doll);
+        DollSummonPowers.Remove(doll);
+    }
+
+    /// <summary>清掉本场战斗的玩偶缓存（战斗结束时由 RoleActivation.Clear 调用）。</summary>
+    public static void Clear()
+    {
+        DollProxies.Clear();
+        DollIntentEffects.Clear();
+        DollExplodes.Clear();
+        DollSummonPowers.Clear();
+    }
+
+    /// <summary>通过 MinionLib 召唤随从：交给 MinionLib 设置站位并纳入随从重排，视觉缩放保持 0.8。</summary>
+    public static async Task<Creature?> AddMortis(Player player, PlayerChoiceContext? choiceContext = null)
     {
         if (player?.Creature?.CombatState == null) return null;
 
-        var combatState = player.Creature.CombatState;
-        var canonical = ModelDb.Monster<MortisDoll>();
-        if (canonical == null) return null;
-
-        var doll = combatState.CreateCreature(canonical.ToMutable(), player.Creature.Side, null);
+        var ctx = choiceContext ?? new ThrowingPlayerChoiceContext();
+        var doll = await MinionCmd.AddMinion<MortisDoll>(ctx, player, new MinionSummonOptions(
+            Position: MinionPosition.Back));
         if (doll == null) return null;
 
-        player.PlayerCombatState.AddPetInternal(doll);
-        await CreatureCmd.Add(doll);
-        await PositionBesidePlayer(player, doll);
+        var node = NCombatRoom.Instance?.GetCreatureNode(doll);
+        if (node != null) node.Scale = new Vector2(0.8f, 0.8f);
         return doll;
     }
 
-    private static SummonProxy? TryCreateProxy(Creature doll, MonsterModel summoned)
+    /// <summary>
+    /// 取被召唤怪物的可变副本，生成它自己的完整 MoveStateMachine（只读的 canonical 没有状态机，
+    /// 之前直接读 summoned.MoveStateMachine 会得到 null），再把同一个状态机挂到玩偶的 MonsterModel 上。
+    /// 这样玩偶就能通过原版 RollMove 依据 FollowUpState / 条件分支 / 权重与历史来选招。
+    /// </summary>
+    private static bool TryAdoptMoveSet(Creature doll, MonsterModel summoned, out SummonProxy proxy)
+    {
+        proxy = null!;
+        try
+        {
+            var proxyMonster = summoned.ToMutable();
+            proxyMonster.Creature = doll;
+            proxyMonster.ResetStateMachine();
+            proxyMonster.SetUpForCombat();
+            try { proxyMonster.RunRng = doll.Monster!.RunRng; }
+            catch (InvalidOperationException) { /* 克隆体已经带了 RunRng 时沿用 */ }
+
+            var machine = proxyMonster.MoveStateMachine;
+            if (machine == null || MonsterMoveStateField == null) return false;
+
+            // OVICOPTER 的召唤意图：原版先产 ToughEgg（蛋阶段只有 HATCH_MOVE 破壳招），
+            // 孵化后才进入 NIBBLE_MOVE。玩偶跳过蛋阶段，直接把当前状态切到孵化后的意图组
+            // （ToughEgg.AfterHatchedState = NIBBLE_MOVE；本游戏没有独立的 ToughEggHatchling 模型类）。
+            if (proxyMonster is ToughEgg egg)
+            {
+                egg.IsHatched = true;
+                if (egg.AfterHatchedState is { } hatched)
+                    machine.ForceCurrentState(hatched);
+            }
+
+            MonsterMoveStateField.SetValue(doll.Monster, machine);
+            proxy = new SummonProxy(proxyMonster, summoned.Id.Entry, machine);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn($"[MortisDollCmd] TryAdoptMoveSet({summoned.Id.Entry}) failed: {ex}");
+            return false;
+        }
+    }
+
+    /// <summary>用玩偶模型自己的 RollMove 选下一招（随机分支读取的也是玩偶身上的同一台状态机）。</summary>
+    private static bool TryRollNextDollMove(Creature doll, SummonProxy proxy, ICombatState combatState)
     {
         try
         {
-            var proxy = summoned.ToMutable();
-            proxy.Creature = doll;
-            return new SummonProxy(proxy, proxy.MoveStateMachine!.States.Values.OfType<MoveState>().First());
+            var monster = doll.Monster;
+            var machine = monster?.MoveStateMachine;
+            if (monster == null || machine == null || !ReferenceEquals(machine, proxy.Machine)) return false;
+
+            monster.RollMove(combatState.PlayerCreatures);
+            var next = monster.NextMove;
+
+            // proxy 是 MoveState 闭包捕获的模型实例；同步它的 NextMove，并让 SetMoveImmediate 刷新原生意图 UI。
+            proxy.Monster.SetMoveImmediate(next, true);
+            return true;
         }
-        catch
+        catch (Exception ex)
         {
-            return null;
+            Log.Warn($"[MortisDollCmd] RollNextMove({proxy.SourceId}) failed: {ex}");
+            return false;
         }
     }
     private static readonly Dictionary<Creature, List<PowerModel>> DollSummonPowers = new();
@@ -218,16 +361,16 @@ public static class MortisDollCmd
     ///     没玩偶：召唤 5 HP 玩偶，挂角色/链接。
     ///     有玩偶：移除旧角色意图（直接改 RoleId），+5 当前血量；满血时 +5 上限。
     /// </summary>
-    public static async Task SummonOrSwitch(Player player, string roleId)
+    public static async Task SummonOrSwitch(Player player, string roleId, PlayerChoiceContext? choiceContext = null)
     {
         if (player?.Creature?.CombatState == null) return;
 
-        var ctx = new ThrowingPlayerChoiceContext();
+        var ctx = choiceContext ?? new ThrowingPlayerChoiceContext();
         var doll = player.PlayerCombatState?.GetPet<MortisDoll>();
 
         if (doll == null || !doll.IsAlive)
         {
-            doll = await AddMortis(player);
+            doll = await AddMortis(player, ctx);
             if (doll == null) return;
             await PowerCmd.Apply<MortisDollRolePower>(ctx, doll, 1m, null, null);
             var newRole = doll.GetPower<MortisDollRolePower>();
@@ -254,53 +397,65 @@ public static class MortisDollCmd
         // 召唤爪牙意图 → 玩偶保留（不消失），能力换成新角色召唤物的能力。
         await ApplySummonedPowers(player, doll, roleId);
 
-        SyncIntent(doll, RoleCatalog.Get(roleId));
+        await SyncIntent(doll, RoleCatalog.Get(roleId));
 
         // 换角色后刷新剧本堆卡面与「正在扮演」泛光。
         RolePortraitRenderer.RefreshRoleCards(player);
-        MortisDollUI.Attach(player);
     }
 
-    /// <summary>按角色效果生成原生意图图标（攻击/防御/强化/削弱/回复/召唤）。</summary>
-    private static void SyncIntent(Creature doll, RoleDef? role)
+    /// <summary>
+    /// 召唤意图：把被召唤怪物的完整 MoveStateMachine（全部招式、FollowUp、条件分支、随机权重与历史）
+    /// 复制到玩偶；同一个召唤物再次被扮演时保留当前推进位置。找不到目标才退回通用意图图标。
+    /// </summary>
+    private static async Task SyncIntent(Creature doll, RoleDef? role)
     {
         var monster = doll.Monster;
         if (monster == null) return;
 
-        // 召唤类：直接复制被召唤怪物的意图（小巧克力螺/眼牙等），而不是显示「召唤」图标。
+        // 召唤类：直接接管被召唤怪物的整组意图（小巧克力螺/眼牙等），而不是显示「召唤」图标。
         if (role?.IsSummon == true && !string.IsNullOrEmpty(role.SecondMonsterName))
         {
             var summoned = RoleCatalog.FindMonster(role.SecondMonsterName!);
             if (summoned != null)
             {
-                // 先做一份被召唤怪物的可变副本，把 Creature 指到玩偶，原生 MoveState 就能在玩偶身上执行。
-                var proxy = TryCreateProxy(doll, summoned);
-                var proxyMoves = proxy?.Monster.MoveStateMachine?.States.Values.OfType<MoveState>().ToList();
-                if (proxy != null && proxyMoves is { Count: > 0 })
+                var sourceId = summoned.Id.Entry;
+                if (DollProxies.TryGetValue(doll, out var existing) &&
+                    string.Equals(existing.SourceId, sourceId, StringComparison.Ordinal) &&
+                    ReferenceEquals(monster.MoveStateMachine, existing.Machine))
                 {
-                    var rng0 = doll.Player?.RunState.Rng.MonsterAi;
-                    var proxyMove = proxyMoves[rng0 != null ? rng0.NextInt(proxyMoves.Count) : Random.Shared.Next(proxyMoves.Count)];
-                    DollProxies[doll] = new SummonProxy(proxy.Monster, proxyMove);
-                    var parsedPick = MonsterIntentParser.ParseAll(summoned)
-                        .FirstOrDefault(item => item.Move.Id == proxyMove.Id);
-                    SetIntentEffects(doll, parsedPick?.Role.EffectData ?? new RoleEffects());
-                    monster.SetMoveImmediate(proxyMove, true);
+                    // 同一只召唤物：保留状态机已经推进到的位置，不重置整套意图。
                     return;
                 }
 
-                var moves = MonsterIntentParser.ParseAll(summoned);
-                if (moves.Count > 0)
+                if (TryAdoptMoveSet(doll, summoned, out var adopted))
                 {
-                    var rng = doll.Player?.RunState.Rng.MonsterAi;
-                    var pick = rng != null ? moves[rng.NextInt(moves.Count)] : moves[Random.Shared.Next(moves.Count)];
-                    SetIntentEffects(doll, pick.Role.EffectData);
-                    DollExplodes[doll] = pick.Move.Id.Contains("EXPLODE", StringComparison.OrdinalIgnoreCase)
-                        || pick.Move.Id.Contains("SELF_DESTRUCT", StringComparison.OrdinalIgnoreCase);
-                    monster.SetMoveImmediate(pick.Move, true);
-                    return;
+                    DollProxies[doll] = adopted;
+                    DollIntentEffects.Remove(doll);
+                    DollExplodes.Remove(doll);
+                    if (doll.CombatState is { } combatState && TryRollNextDollMove(doll, adopted, combatState))
+                        return;
+                    // 首招没 Roll 出来时不能留下指向旧状态机的 NextMove；撤掉代理走通用兜底。
+                    DollProxies.Remove(doll);
                 }
             }
         }
+
+        // 找不到/无法克隆时退回通用召唤意图。必须先撤掉旧代理并恢复玩偶自己的空状态机，
+        // 否则 ActDoll 仍会按旧代理的原生招式行动。
+        if (DollProxies.Remove(doll))
+        {
+            try
+            {
+                monster.ResetStateMachine();
+                monster.SetUpForCombat();
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"[MortisDollCmd] Reset move state machine failed: {ex.Message}");
+            }
+        }
+        DollIntentEffects.Remove(doll);
+        DollExplodes.Remove(doll);
 
         var e = role?.EffectData ?? new RoleEffects();
         var intents = new List<AbstractIntent>();
@@ -320,28 +475,4 @@ public static class MortisDollCmd
         monster.SetMoveImmediate(move, true);
     }
 
-    /// <summary>把玩偶排到玩家侧后方，缩小一点，避免和玩家立绘重叠。</summary>
-    private static async Task PositionBesidePlayer(Player player, Creature doll)
-    {
-        var room = NCombatRoom.Instance;
-        if (room == null) return;
-        var tree = room.GetTree();
-        if (tree == null) return;
-
-        // 等 NCreature 节点建出来。
-        await room.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
-        await room.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
-
-        var playerNode = room.GetCreatureNode(player.Creature);
-        var dollNode = room.GetCreatureNode(doll);
-        if (playerNode == null || dollNode == null) return;
-
-        // 多人：按座位左右交替排开，避免多个玩偶叠在同一个位置。
-        var players = player.RunState.Players.ToList();
-        var index = Math.Max(0, players.IndexOf(player));
-        var side = index % 2 == 0 ? 1 : -1;
-        var tier = index / 2;
-        dollNode.GlobalPosition = playerNode.GlobalPosition + new Vector2(120 * side, 30 + 50 * tier);
-        dollNode.Scale = new Vector2(0.8f, 0.8f);
-    }
 }

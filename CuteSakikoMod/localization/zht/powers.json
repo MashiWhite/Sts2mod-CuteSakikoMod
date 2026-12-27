@@ -342,5 +342,13 @@
 ,
   "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.title": "窒息",
   "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.description": "窒息的生物會在自身回合開始時受到等同於層數的固定[gold]真實傷害[/gold]。窒息層數每回合減少[blue]1[/blue]。",
-  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "在{OnPlayer:你的回合|其回合}開始時受到[blue]{Amount}[/blue]點固定[gold]真實傷害[/gold]，然後將[gold]窒息[/gold]層數減少[blue]1[/blue]。"
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "在{OnPlayer:你的回合|其回合}開始時受到[blue]{Amount}[/blue]點固定[gold]真實傷害[/gold]，然後將[gold]窒息[/gold]層數減少[blue]1[/blue]。",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.title": "下回合失去能量",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.description": "下回合開始時失去[gold]能量[/gold]。",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.smartDescription": "下回合開始時失去[blue]{Amount}[/blue]點[gold]能量[/gold]。",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.title": "有Witch在哭",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.description": "受到傷害後的下一個回合，獲得[gold]力量[/gold]。",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.smartDescription": "受到傷害後的下一個回合，獲得[blue]{Amount}[/blue]點[gold]力量[/gold]。",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_SUPPRESS_POWER.title": "莫提斯",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_SUPPRESS_POWER.description": "暫時移除自身所有能力，扮演結束時返還。"
 }

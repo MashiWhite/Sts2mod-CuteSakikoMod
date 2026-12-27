@@ -2,6 +2,7 @@ using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Archetypes;
 using CuteSakikoMod.CuteSakikoModCode.Character.Mujica;
 using CuteSakikoMod.CuteSakikoModCode.Systems;
 using HarmonyLib;
+using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.Models;
@@ -18,9 +19,19 @@ namespace CuteSakikoMod.CuteSakikoModCode.Patches.Mutsumi;
     [typeof(Player), typeof(int), typeof(CardCreationOptions)])]
 public static class MutsumiArchetypeRewardPatch
 {
+    // 个别卡牌奖励（如「交给你了」故意只给另一面流派）不走当前流派过滤；
+    // 用 WeakTable 标记 options 实例：CardReward 内部 Options/RerollOptions 复用同一实例，reroll 也不会失效。
+    private static readonly ConditionalWeakTable<CardCreationOptions, object> BypassOptions = new();
+
+    internal static void MarkRewardFilterBypass(CardCreationOptions options)
+    {
+        BypassOptions.AddOrUpdate(options, new object());
+    }
+
     private static void Prefix(Player player, CardCreationOptions options)
     {
         if (player?.Character is not CuteMutsumi) return;
+        if (BypassOptions.TryGetValue(options, out _)) return;
 
         var choice = MutsumiArchetypeChoice.Get(player);
         var previous = options.CardPoolFilter;

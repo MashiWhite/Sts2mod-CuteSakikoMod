@@ -1,7 +1,6 @@
 using CuteSakikoMod.CuteSakikoModCode.Compat;
 using CuteSakikoMod.CuteSakikoModCode.Others;
 using CuteSakikoMod.CuteSakikoModCode.Monsters.Normal;
-using CuteSakikoMod.CuteSakikoModCode.Systems.Role;
 using MegaCrit.Sts2.Core.Commands;using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -87,7 +86,6 @@ public sealed class MortisDollLinkPower : CuteSakikoModPower
             null,
             null);
 
-        MortisDollUI.Refresh(player);
     }
 
 #if STS2_AT_LEAST_0_113_0
@@ -137,6 +135,5 @@ public sealed class MortisDollLinkPower : CuteSakikoModPower
         if (doll.IsAlive)
             await CreatureCmd.Kill(doll);
 
-        MortisDollUI.Refresh(player);
     }
 }

@@ -75,7 +75,7 @@ foreach ($version in $GameVersions) {
         -p:Sts2DataDir=$refs `
         -p:RitsuLibPackageId=$($rl.Id) `
         -p:RitsuLibPackageVersion=$($rl.Version) `
-        -p:SkipPck=true -p:SkipDeploy=true | Out-Host
+        -p:SkipPck=true -p:SkipDeploy=true -p:ShouldAutoCopyMinionLib=false | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "变体 $version 构建失败" }
 
     Set-Content -Path (Join-Path $target 'compat-target.txt') -Value $version -NoNewline

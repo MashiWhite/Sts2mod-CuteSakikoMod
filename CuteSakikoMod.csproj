@@ -158,6 +158,7 @@
     <ItemGroup>
         <AdditionalFiles Include="CuteSakikoMod/localization/**/*.json"/>
         <PackageReference Include="$(RitsuLibPackageId)" Version="$(RitsuLibPackageVersion)" />
+        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.7.1" />
     </ItemGroup>
 
     <!-- 资源排除与包含 -->

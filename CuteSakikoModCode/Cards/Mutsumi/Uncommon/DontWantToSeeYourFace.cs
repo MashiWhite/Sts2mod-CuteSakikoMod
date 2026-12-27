@@ -70,7 +70,7 @@ public class DontWantToSeeYourFace()
         // 先记录「本场战斗不再出现」，再移除卡牌；随后同步等待扮演回退结算。
         RoleStorage.AddRemovedForCombat(Owner, pickedRoleId);
         ScriptCardPile.RemoveRoleCard(Owner, pickedRoleId, false);
-        await RoleActivation.OnRoleCardRemoved(Owner, pickedRoleId);
+        await RoleActivation.OnRoleCardRemoved(Owner, pickedRoleId, choiceContext);
     }
 
     protected override void OnUpgrade()

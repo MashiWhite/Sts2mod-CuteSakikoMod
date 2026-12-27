@@ -79,7 +79,6 @@ public sealed class ScriptCardPileManager : HookedSingletonModel
         RoleStorage.ClearRemovedForCombat();
 
         ScriptCardPile.Clear();
-        MortisDollUI.Remove();
         ObservationStorage.Clear();
         MonsterIntentParser.Clear();
         RoleEffectReader.Clear();

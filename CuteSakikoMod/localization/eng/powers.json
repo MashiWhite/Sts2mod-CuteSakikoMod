@@ -342,5 +342,13 @@
 ,
   "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.title": "Suffocation",
   "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.description": "Suffocating creatures take fixed [gold]true damage[/gold] equal to its stacks at the start of their turn. Each turn, Suffocation is reduced by [blue]1[/blue].",
-  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "At the start of {OnPlayer:your turn, take|its turn, takes} [blue]{Amount}[/blue] fixed [gold]true damage[/gold], then reduce [gold]Suffocation[/gold] by [blue]1[/blue]."
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "At the start of {OnPlayer:your turn, take|its turn, takes} [blue]{Amount}[/blue] fixed [gold]true damage[/gold], then reduce [gold]Suffocation[/gold] by [blue]1[/blue].",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.title": "Energy Loss Next Turn",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.description": "Lose [gold]Energy[/gold] at the start of your next turn.",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.smartDescription": "Lose [blue]{Amount}[/blue] [gold]Energy[/gold] at the start of your next turn.",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.title": "Witch Is Crying",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.description": "The turn after you take damage, gain [gold]Strength[/gold].",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.smartDescription": "The turn after you take damage, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_SUPPRESS_POWER.title": "Mortis",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_SUPPRESS_POWER.description": "Temporarily remove all your powers; they return when the act ends."
 }

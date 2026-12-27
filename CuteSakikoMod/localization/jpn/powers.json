@@ -342,5 +342,13 @@
 ,
   "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.title": "窒息",
   "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.description": "[gold]窒息[/gold]に侵されたモンスターはターン開始時にスタック数と等しい固定[gold]トゥルーダメージ[/gold]を受ける。毎ターン、[gold]窒息[/gold]は[blue]1[/blue]減少する。",
-  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "{OnPlayer:自身の|敵の}ターン開始時、[blue]{Amount}[/blue]の固定[gold]トゥルーダメージ[/gold]を受け、[gold]窒息[/gold]が[blue]1[/blue]減少する。"
+  "CUTE_SAKIKO_MOD_POWER_SUFFOCATION_POWER.smartDescription": "{OnPlayer:自身の|敵の}ターン開始時、[blue]{Amount}[/blue]の固定[gold]トゥルーダメージ[/gold]を受け、[gold]窒息[/gold]が[blue]1[/blue]減少する。",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.title": "次ターンのエネルギー減少",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.description": "次のターン開始時に[gold]エネルギー[/gold]を失う。",
+  "CUTE_SAKIKO_MOD_POWER_NEXT_TURN_ENERGY_LOSS_POWER.smartDescription": "次のターン開始時に[blue]{Amount}[/blue]点の[gold]エネルギー[/gold]を失う。",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.title": "Witchが泣いている",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.description": "ダメージを受けた次のターン、[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]を得る。",
+  "CUTE_SAKIKO_MOD_POWER_WITCH_IS_CRYING_POWER.smartDescription": "ダメージを受けた次のターン、[blue]{Amount}[/blue]の[img]CuteSakikoMod/images/ui/text/text_strength.png[/img]を得る。",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_SUPPRESS_POWER.title": "モーティス",
+  "CUTE_SAKIKO_MOD_POWER_MORTIS_SUPPRESS_POWER.description": "自身の能力をすべて一時的に取り除く。演技終了時に返還される。"
 }

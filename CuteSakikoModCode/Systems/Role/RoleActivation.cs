@@ -72,7 +72,7 @@ public static class RoleActivation
     }
 
     /// <summary>玩家回合开始：确保角色/剧本堆，随机换角色并结算一次。</summary>
-    public static async Task EnsureForTurn(Player? player, ICombatState? combatState)
+    public static async Task EnsureForTurn(Player? player, ICombatState? combatState, PlayerChoiceContext? choiceContext = null)
     {
         try
         {
@@ -86,7 +86,7 @@ public static class RoleActivation
             if (state.LastRound == combatState.RoundNumber) return;
             state.LastRound = combatState.RoundNumber;
 
-            await ExecuteTurn(player, combatState, state);
+            await ExecuteTurn(player, combatState, state, choiceContext: choiceContext);
             SaveState(player, state);
             RolePortraitRenderer.RefreshRoleCards(player);
         }
@@ -97,7 +97,7 @@ public static class RoleActivation
     }
 
     /// <summary>立即扮演指定角色（「医生你在吗」）：不随机、不等到下回合，结算后同样写回存档。</summary>
-    public static async Task ActNow(Player? player, string roleId)
+    public static async Task ActNow(Player? player, string roleId, PlayerChoiceContext? choiceContext = null)
     {
         try
         {
@@ -108,7 +108,7 @@ public static class RoleActivation
 
             var state = GetState(player, combatState);
             state.LastRound = combatState.RoundNumber;
-            await ExecuteTurn(player, combatState, state, roleId);
+            await ExecuteTurn(player, combatState, state, roleId, choiceContext);
             SaveState(player, state);
             RolePortraitRenderer.RefreshRoleCards(player);
         }
@@ -123,7 +123,7 @@ public static class RoleActivation
     ///     若正是本回合正在扮演的角色，立刻收掉它给的临时 Buff / 敌人 Debuff 和召唤物，
     ///     但**不**自动扮演下一个角色；本回合不再结算，下一次回合开始才重新选角色。
     /// </summary>
-    public static async Task OnRoleCardRemoved(Player? player, string roleId)
+    public static async Task OnRoleCardRemoved(Player? player, string roleId, PlayerChoiceContext? choiceContext = null)
     {
         try
         {
@@ -134,8 +134,9 @@ public static class RoleActivation
             var state = GetState(player, combatState);
             if (state.RoleId == roleId)
             {
-                await RemoveTemporaryBuffs(player, state);
-                await RemoveEnemyDebuffs(player, combatState, state);
+                var ctx = choiceContext ?? new ThrowingPlayerChoiceContext();
+                await RemoveTemporaryBuffs(player, state, ctx);
+                await RemoveEnemyDebuffs(player, combatState, state, ctx);
                 state.RoleId = "";
                 // 保持 LastRound 为当前回合：保证本回合不会再自动挑选下一个角色。
                 state.LastRound = combatState.RoundNumber;
@@ -221,6 +222,7 @@ public static class RoleActivation
 
     public static void Clear()
     {
+        MortisDollCmd.Clear();
         foreach (var player in States.Keys.ToList())
         {
             if (player.Creature.GetPower<MortisDollLinkPower>() is { } link)
@@ -292,14 +294,15 @@ public static class RoleActivation
             state.Debuffs.Select(d => $"{d.CombatId}:{d.Kind}:{d.Amount}")));
     }
 
-    private static async Task ExecuteTurn(Player player, ICombatState combatState, RoleState state, string? forcedRole = null)
+    private static async Task ExecuteTurn(Player player, ICombatState combatState, RoleState state, string? forcedRole = null, PlayerChoiceContext? choiceContext = null)
     {
         if (!string.IsNullOrEmpty(forcedRole))
         {
             // 立即扮演：不随机，先把上一个角色的临时效果收掉。
             // 玩偶/人偶同伤不再随角色切换消失，只在本场战斗结束时清理。
-            await RemoveTemporaryBuffs(player, state);
-            await RemoveEnemyDebuffs(player, combatState, state);
+            var castCtx = choiceContext ?? new ThrowingPlayerChoiceContext();
+            await RemoveTemporaryBuffs(player, state, castCtx);
+            await RemoveEnemyDebuffs(player, combatState, state, castCtx);
             state.RoleId = forcedRole;
         }
         else
@@ -322,8 +325,9 @@ public static class RoleActivation
                 {
                     // 玩偶/人偶同伤不再随角色切换消失，只在本场战斗结束时清理。
                     // 上一次扮演结束：先清掉临时 Buff 和给敌人的 Debuff，再进入这次的角色。
-                    await RemoveTemporaryBuffs(player, state);
-                    await RemoveEnemyDebuffs(player, combatState, state);
+                    var castCtx = choiceContext ?? new ThrowingPlayerChoiceContext();
+                    await RemoveTemporaryBuffs(player, state, castCtx);
+                    await RemoveEnemyDebuffs(player, combatState, state, castCtx);
                     state.RoleId = next;
                 }
             }
@@ -335,12 +339,14 @@ public static class RoleActivation
         // 这回合自动扮演的是哪张：屏幕中央预览 0.7 秒，再飞回剧本堆。
         _ = RolePlayPreview.Play(player, state.RoleId);
 
-        var ctx = new ThrowingPlayerChoiceContext();
+        // 由 Hook.AfterPlayerTurnStart 传入的队列上下文（或卡牌打出的 choiceContext）优先；
+        // 旧的 fire-and-forget 路径才会退回 ThrowingPlayerChoiceContext（抽到需要选牌的牌会抛异常）。
+        var ctx = choiceContext ?? new ThrowingPlayerChoiceContext();
 
         if (role.IsSummon)
         {
             // 召唤意图：召唤/刷新 Mortis 玩偶；负面爪牙效果跳过。
-            await MortisDollCmd.SummonOrSwitch(player, state.RoleId);
+            await MortisDollCmd.SummonOrSwitch(player, state.RoleId, ctx);
             return;
         }
 
@@ -474,6 +480,16 @@ public static class RoleActivation
                     });
             }
         }
+        if (e.SuppressOwnPowers)
+        {
+            // 专属角色「莫提斯」：暂时移除自身所有能力；升级版只移除负面效果。
+            // 被移除的 Power 原样保存在 MortisSuppressPower 中，扮演结束时由 RemoveTemporaryBuffs 返还。
+            if (player.Creature.GetPower<MortisSuppressPower>() is { } existing)
+                await existing.RestoreAndRemove(ctx);
+            var suppress = (MortisSuppressPower)ModelDb.Power<MortisSuppressPower>().ToMutable();
+            suppress.DebuffsOnly = roleCard?.IsUpgraded == true;
+            await PowerCmd.Apply(ctx, suppress, player.Creature, 1m, player.Creature, roleCard);
+        }
     }
 
     /// <summary>升级手牌中的所有可升级牌；角色卡升级版专用。</summary>
@@ -496,6 +512,10 @@ public static class RoleActivation
     private static async Task PlantRandomCards(Player player, int count, bool upgraded)
     {
         if (count <= 0 || !PlantingCardPile.CanPlant(player, count)) return;
+        // 战斗内生成的牌必须登记进 CombatState：RunState.CreateCard 只登记 RunState，
+        // 这样种出的卡从种植牌堆手动打出时会被 AddDuringManualCardPlay 的 ContainsCard 拒绝。
+        var combatState = player.Creature?.CombatState;
+        if (combatState == null) return;
 
         var pool = ModelDb.AllCardPools
             .SelectMany(p => p.AllCards)
@@ -512,7 +532,7 @@ public static class RoleActivation
             var template = player.RunState.Rng.CombatCardSelection.NextItem(pool);
             if (template == null) break;
 
-            var card = player.RunState.CreateCard(template, player);
+            var card = combatState.CreateCard(template, player);
             if (upgraded && card.IsUpgradable)
             {
                 card.UpgradeInternal();
@@ -551,10 +571,9 @@ public static class RoleActivation
         }
     }
 
-    private static async Task RemoveEnemyDebuffs(Player player, ICombatState combatState, RoleState state)
+    private static async Task RemoveEnemyDebuffs(Player player, ICombatState combatState, RoleState state, PlayerChoiceContext ctx)
     {
         if (state.Debuffs.Count == 0) return;
-        var ctx = new ThrowingPlayerChoiceContext();
         foreach (var debuff in state.Debuffs.ToList())
         {
             var target = debuff.Target;
@@ -592,10 +611,12 @@ public static class RoleActivation
         state.Debuffs.Clear();
     }
 
-    private static async Task RemoveTemporaryBuffs(Player player, RoleState state)
+    private static async Task RemoveTemporaryBuffs(Player player, RoleState state, PlayerChoiceContext ctx)
     {
         if (player.Creature == null) return;
-        var ctx = new ThrowingPlayerChoiceContext();
+        // 「莫提斯」扮演结束：先把被暂时移除的能力原样放回，再清理其它临时 Buff。
+        if (player.Creature.GetPower<MortisSuppressPower>() is { } suppress)
+            await suppress.RestoreAndRemove(ctx);
         foreach (var buff in state.Buffs.ToList())
         {
             // 按当前实际层数封顶，只扣掉自己施加的那部分。

@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Globalization;
 using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Archetypes;
 using CuteSakikoMod.CuteSakikoModCode.Pools.Mutsumi;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Skin.Core;
@@ -333,6 +334,8 @@ public sealed partial class DeckPresetPanel : Control
 
     private void OpenCardListModal(string titleText, List<CardModel> cards, string logTag)
     {
+        // 与图鉴（卡牌库）默认排序一致：稀有度 → 类型 → 费用 → 标题（当前语言）→ ModelId。
+        SortLikeCompendium(cards);
 
         try
         {
@@ -519,6 +522,46 @@ public sealed partial class DeckPresetPanel : Control
         modalRoot.AddChild(backButton);
 
         GD.Print($"[DeckPresetPanel] Opened card view: {logTag} ({cards.Count} cards)");
+    }
+
+    /// <summary>
+    /// 复刻原版 NCardLibrary 的默认排序（构造函数 _sortingPriority =
+    /// RarityAscending, TypeAscending, CostAscending, AlphabetAscending；NCardGrid.SetCards 逐级比较，
+    /// 全相等时再按 ModelId 比较）。卡池预览与卡组预览都先按此排序再创建卡牌节点。
+    /// </summary>
+    private static void SortLikeCompendium(List<CardModel> cards)
+    {
+        cards.Sort((a, b) =>
+        {
+            var result = CompendiumRarityRank(a.Rarity).CompareTo(CompendiumRarityRank(b.Rarity));
+            if (result != 0) return result;
+
+            result = a.Type.CompareTo(b.Type);
+            if (result != 0) return result;
+
+            result = a.EnergyCost.GetResolved().CompareTo(b.EnergyCost.GetResolved());
+            if (result != 0) return result;
+
+            result = string.Compare(a.Title, b.Title, LocManager.Instance.CultureInfo, CompareOptions.None);
+            if (result != 0) return result;
+
+            return a.Id.CompareTo(b.Id);
+        });
+    }
+
+    /// <summary>同 NCardGrid.GetCardRarityComparisonValue：Basic..Ancient 用枚举值，其余按原版映射。</summary>
+    private static int CompendiumRarityRank(CardRarity rarity)
+    {
+        if (rarity <= CardRarity.Ancient) return (int)rarity;
+        return rarity switch
+        {
+            CardRarity.Status => 6,
+            CardRarity.Curse => 7,
+            CardRarity.Event => 8,
+            CardRarity.Quest => 9,
+            CardRarity.Token => 10,
+            _ => (int)rarity
+        };
     }
 
 

@@ -1,5 +1,6 @@
 using CuteSakikoMod.CuteSakikoModCode.Cards.Mutsumi.Archetypes;
 using CuteSakikoMod.CuteSakikoModCode.Character.Mujica;
+using CuteSakikoMod.CuteSakikoModCode.Patches.Mutsumi;
 using CuteSakikoMod.CuteSakikoModCode.Pools.Mutsumi;
 using CuteSakikoMod.CuteSakikoModCode.Systems;
 using MegaCrit.Sts2.Core.Commands;
@@ -136,6 +137,8 @@ public class HandedToYou() : CuteMutsumiCard(0, CardType.Skill, CardRarity.Rare,
         // 防御：没有可抽的卡时直接跳过，避免卡住整场战斗。
         if (!options.GetPossibleCards(Owner).Any()) return;
 
+        // 本牌故意只给「另一面」流派，不能叠加 MutsumiArchetypeRewardPatch 的「当前流派」过滤。
+        MutsumiArchetypeRewardPatch.MarkRewardFilterBypass(options);
         var rewards = new List<Reward> { new CardReward(options, 3, Owner) };
         await RewardsCmd.OfferCustom(Owner, rewards);
     }

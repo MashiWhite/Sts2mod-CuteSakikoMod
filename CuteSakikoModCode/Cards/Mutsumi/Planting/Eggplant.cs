@@ -70,9 +70,14 @@ public class Eggplant() : PlantingCardBase(0, CardType.Skill, CardRarity.Token, 
         if (SourceCard == null) return;
 
         var plays = DynamicVars["Plays"].IntValue;
+        var owner = Owner;
+        var combatState = owner?.Creature?.CombatState;
+        if (owner == null || combatState == null) return;
         for (var i = 0; i < plays; i++)
         {
             var clone = SourceCard.CreateClone();
+            // 和 ShutIn 一样：Clone 不自动进 CombatState，必须先 AddCard，否则 AutoPlay 时无战斗实例可结算。
+            combatState.AddCard(clone, owner);
             await CardCmd.AutoPlay(choiceContext, clone, cardPlay.Target);
         }
     }

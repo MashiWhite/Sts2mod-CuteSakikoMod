@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 using CuteSakikoMod.CuteSakikoModCode.Systems.Role;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using CuteSakikoMod.CuteSakikoModCode.Systems.Role;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Saves.Runs;
@@ -33,11 +32,5 @@ public sealed class MortisDollRolePower : CuteSakikoModPower
         if (Owner == null) return;
         if (side != Owner.Side) return;
         await MortisDollCmd.ActDoll(Owner);
-    }
-
-    public override Task AfterRemoved(Creature oldOwner)
-    {
-        MortisDollUI.RemovePanel(oldOwner);
-        return Task.CompletedTask;
     }
 }
