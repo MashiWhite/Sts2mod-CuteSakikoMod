@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using CuteSakikoMod.CuteSakikoModCode.NetMessage;
 using CuteSakikoMod.CuteSakikoModCode.Others;
@@ -19,6 +19,7 @@ namespace CuteSakikoMod.CuteSakikoModCode.Systems;
 public static class NameChangeCmd
 {
     private const int MaxNameLength = 30;
+    private const string NameSenseDialogScenePath = "res://CuteSakikoMod/scenes/ui/anon_namesense_dialog.tscn";
 
     public static async Task ShowRenameDialog(Player targetPlayer)
     {
@@ -38,46 +39,77 @@ public static class NameChangeCmd
         var cancelLoc = new LocString("cards", "CUTE_SAKIKO_MOD_CARD_NAME_SENSE.dialog.cancel");
         var cancelText = cancelLoc.GetFormattedText();
 
-        var dialog = new AcceptDialog
+        var scene = GD.Load<PackedScene>(NameSenseDialogScenePath);
+        if (scene == null)
         {
-            Title = title,
-            Size = new Vector2I(400, 200),
-            DialogText = " "
-        };
+            GD.PushError($"[NameSense] 无法加载改名场景：{NameSenseDialogScenePath}");
+            return;
+        }
 
-        var lineEdit = new LineEdit
+        var dialog = scene.Instantiate<Control>();
+        var dim = dialog.GetNode<ColorRect>("Dim");
+        var titleLabel = dialog.GetNode<Label>("Card/Title");
+        var lineEdit = dialog.GetNode<LineEdit>("Card/NameInput");
+        var confirmButton = dialog.GetNode<Button>("Card/ConfirmButton");
+        var cancelButton = dialog.GetNode<Button>("Card/CancelButton");
+
+        titleLabel.Text = title;
+        lineEdit.PlaceholderText = placeholder;
+        lineEdit.MaxLength = MaxNameLength;
+        confirmButton.Text = confirmText;
+        cancelButton.Text = cancelText;
+
+        var tcs = new TaskCompletionSource<string?>();
+        var closed = false;
+
+        void Close(string? value)
         {
-            PlaceholderText = placeholder,
-            Size = new Vector2I(300, 30),
-            Position = new Vector2I(50, 50),
-            MaxLength = MaxNameLength
-        };
-        dialog.AddChild(lineEdit);
+            if (closed) return;
+            closed = true;
+            tcs.TrySetResult(value);
+        }
 
-        var okButton = dialog.GetOkButton();
-        if (okButton != null)
-            okButton.Text = confirmText;
-
-        var cancelButton = dialog.AddCancelButton(cancelText);
-
-        var tcs = new TaskCompletionSource<string>();
-        dialog.Confirmed += () =>
+        void Submit()
         {
             var rawName = lineEdit.Text.Trim();
-            var safeName = SanitizePlayerName(rawName);
-            tcs.SetResult(safeName);
-        };
-        dialog.Canceled += () => tcs.SetResult(null);
+            Close(SanitizePlayerName(rawName));
+        }
 
-        var parent = NGame.Instance ?? (Node)NRun.Instance?.GlobalUi;
+        confirmButton.Pressed += Submit;
+        cancelButton.Pressed += () => Close(null);
+        lineEdit.TextSubmitted += _ => Submit();
+        lineEdit.GuiInput += inputEvent =>
+        {
+            if (inputEvent is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
+            {
+                lineEdit.AcceptEvent();
+                Close(null);
+            }
+        };
+        dim.GuiInput += inputEvent =>
+        {
+            if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+            {
+                dim.AcceptEvent();
+                Close(null);
+            }
+        };
+        dialog.TreeExiting += () => Close(null);
+
+        var parent = NGame.Instance ?? (Node?)NRun.Instance?.GlobalUi;
         if (parent == null)
+        {
+            dialog.QueueFree();
             return;
+        }
 
         parent.AddChildSafely(dialog);
-        dialog.PopupCentered();
+        dialog.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        lineEdit.CallDeferred("grab_focus");
 
         var newName = await tcs.Task;
-        dialog.QueueFree();
+        if (GodotObject.IsInstanceValid(dialog))
+            dialog.QueueFree();
 
         if (!string.IsNullOrEmpty(newName))
         {

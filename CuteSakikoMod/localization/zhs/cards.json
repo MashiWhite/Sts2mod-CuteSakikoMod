@@ -249,6 +249,8 @@
   "CUTE_SAKIKO_MOD_CARD_FANTASY_STAGE.description": "演奏所有储存[gold]和弦[/gold]2次。\n对所有敌人造成{Damage:diff()}点伤害。",
   "CUTE_SAKIKO_MOD_CARD_FLYBACK.title": "飞返",
   "CUTE_SAKIKO_MOD_CARD_FLYBACK.description": "造成{Damage:diff()}点伤害。\n抽{Cards:diff()}张牌。",
+  "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.title": "飞返的磨损",
+  "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.description": "[red]这张牌的效果似乎会因为读档受到磨损...[/red]",
   "CUTE_SAKIKO_MOD_CARD_LINGERING_TASTE.title": "意犹未尽",
   "CUTE_SAKIKO_MOD_CARD_LINGERING_TASTE.description": "溢出储存的[gold]和弦[/gold]会自动[gold]演奏[/gold]。",
   "CUTE_SAKIKO_MOD_CARD_WHEN_PERFORM.title": "什么时候演奏？",

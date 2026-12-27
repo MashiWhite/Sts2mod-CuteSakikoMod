@@ -1,5 +1,4 @@
 using CuteSakikoMod.CuteSakikoModCode.Cards.Mod.Event;
-using CuteSakikoMod.CuteSakikoModCode.Nodes.Combat;
 using CuteSakikoMod.CuteSakikoModCode.Powers.Buff;
 using CuteSakikoMod.CuteSakikoModCode.Singletons;
 using MegaCrit.Sts2.Core.Combat;
@@ -42,8 +41,8 @@ public class StarAnon : ModMonsterTemplate
 
     public override bool ShouldDisappearFromDoom => Creature?.GetPower<RetrogradePower>() == null;
 
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 220, 120) + DreadBonus(40);
-    public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 260, 160) + DreadBonus(40);
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 200, 120) + DreadBonus(40);
+    public override int MaxInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 240, 160) + DreadBonus(40);
 
     public override MonsterAssetProfile AssetProfile => new(
         "res://CuteSakikoMod/scenes/monster/star_anon_boss.tscn"
@@ -72,24 +71,24 @@ public class StarAnon : ModMonsterTemplate
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        _deadState = new MoveState("RESPAWN_MOVE", RespawnMove, new HealIntent(), new BuffIntent(), new FlybackDoubleIntent())
+        _deadState = new MoveState("RESPAWN_MOVE", RespawnMove, new HealIntent(), new BuffIntent())
         {
             MustPerformOnceBeforeTransitioning = true
         };
 
-        var buffStr = new MoveState("BUFF_STRENGTH", BuffStrengthMove, new BuffIntent(), new ReloadCountIntent(2 + DreadBonus(1)), new FlybackCountIntent(25));
+        var buffStr = new MoveState("BUFF_STRENGTH", BuffStrengthMove, new BuffIntent());
         var attack1 = new MoveState("DOUBLE_ATTACK", DoubleAttackMove,
             new MultiAttackIntent(AttackDamage, 2), new StatusIntent(2));
         var heavy1 = new MoveState("HEAVY_ATTACK", HeavyAttackMove,
             new SingleAttackIntent(HeavyDamage));
-        var buffStr2 = new MoveState("BUFF_STRENGTH2", BuffStrengthMove2, new BuffIntent(), new ReloadCountIntent(1 + DreadBonus(1)));
+        var buffStr2 = new MoveState("BUFF_STRENGTH2", BuffStrengthMove2, new BuffIntent());
 
         buffStr.FollowUpState = attack1;
         attack1.FollowUpState = heavy1;
         heavy1.FollowUpState = buffStr2;
         buffStr2.FollowUpState = attack1;
 
-        var buffStr3 = new MoveState("BUFF_STRENGTH3", BuffStrengthMove3, new BuffIntent(), new ReloadCountIntent(2 + DreadBonus(1)));
+        var buffStr3 = new MoveState("BUFF_STRENGTH3", BuffStrengthMove3, new BuffIntent());
         var attack3 = new MoveState("DOUBLE_ATTACK3", DoubleAttackMove,
             new MultiAttackIntent(AttackDamage, 2), new StatusIntent(2));
         var heavy3 = new MoveState("HEAVY_ATTACK3", HeavyAttackMove,
@@ -114,10 +113,6 @@ public class StarAnon : ModMonsterTemplate
     {
         _lastMoveName = "RESPAWN_MOVE";
         await CreatureCmd.Heal(Creature, Creature.MaxHp);
-        foreach (var player in RunManager.Instance.DebugOnlyGetState()?.Players ?? Enumerable.Empty<Player>())
-            for (var i = 0; i < 15; i++)
-                FlybackManager.Instance.IncrementPlayCountForPlayer(player);
-        FlybackManager.DoubleAllPlayerCounts();
 
         var retro = Creature.GetPower<RetrogradePower>();
         if (retro != null)
@@ -141,10 +136,7 @@ public class StarAnon : ModMonsterTemplate
     {
         _lastMoveName = "BUFF_STRENGTH";
         var reloads = FlybackManager.GetReloadCount();
-        for (var i = 0; i < 2 + DreadBonus(1); i++) await SyncFlybackDataForMove();
         var playCount = FlybackManager.Instance.TotalPlayCount;
-        // ★ 飞返计数只加「全局总量」，不碰任何单独玩家的计数
-        FlybackManager.Instance.AddGlobalBonusPlayCount(25);
         var amount = StarAnonScaling.StrengthAmount(playCount, reloads);
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, amount, Creature, null);
     }
@@ -153,7 +145,6 @@ public class StarAnon : ModMonsterTemplate
     {
         _lastMoveName = "BUFF_STRENGTH2";
         var reloads = FlybackManager.GetReloadCount();
-        for (var i = 0; i < 1 + DreadBonus(1); i++) await SyncFlybackDataForMove();
         var playCount = FlybackManager.Instance.TotalPlayCount;
         var amount = StarAnonScaling.StrengthAmount(playCount, reloads);
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, amount, Creature, null);
@@ -163,16 +154,9 @@ public class StarAnon : ModMonsterTemplate
     {
         _lastMoveName = "BUFF_STRENGTH3";
         var reloads = FlybackManager.GetReloadCount();
-        for (var i = 0; i < 2 + DreadBonus(1); i++) await SyncFlybackDataForMove();
         var playCount = FlybackManager.Instance.TotalPlayCount;
         var amount = StarAnonScaling.StrengthAmount(playCount, reloads);
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, amount, Creature, null);
-    }
-
-    // ★ 关键：不再区分主客机，不再有任何等待
-    private async Task SyncFlybackDataForMove()
-    {
-        FlybackManager.IncrementReloadCount();
     }
 
     private async Task DoubleAttackMove(IReadOnlyList<Creature> targets)

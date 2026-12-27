@@ -1,9 +1,12 @@
 using CuteSakikoMod.CuteSakikoModCode.Others;
 using CuteSakikoMod.CuteSakikoModCode.Singletons;
+using CuteSakikoMod.CuteSakikoModCode.Systems;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -33,13 +36,23 @@ public class Flyback : OtherModTokenCard
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         [CardKeyword.Retain, CutesakiKeywords.OtherAnon.GetModCardKeyword()];
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips
+    {
+        get
+        {
+            yield return new HoverTip(
+                new LocString("cards", "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.title"),
+                new LocString("cards", "CUTE_SAKIKO_MOD_CARD_FLYBACK.wearHint.description"));
+        }
+    }
+
     protected override IEnumerable<DynamicVar> CanonicalVars
     {
         get
         {
             var reloads = GetReloadCount();
             // 基础值最低 3 伤害，1 抽牌，升级部分后续单独加上
-            var baseDamage = Math.Max(3, 10 - reloads);
+            var baseDamage = StarAnonScaling.FlybackBaseDamage(reloads);
             var baseDraw = Math.Max(1, 2 - reloads / 3);
 
             yield return new DamageVar(ApplyDreadHalving(baseDamage), ValueProp.Move);
@@ -111,7 +124,7 @@ public class Flyback : OtherModTokenCard
     internal void RefreshDynamicVars()
     {
         var reloads = GetReloadCount();
-        var finalDamage = ApplyDreadHalving(Math.Max(3, 10 - reloads) + _upgradeDamageBonus);
+        var finalDamage = ApplyDreadHalving(StarAnonScaling.FlybackBaseDamage(reloads) + _upgradeDamageBonus);
         var finalDraw = ApplyDreadHalving(Math.Max(1, 2 - reloads / 3) + _upgradeDrawBonus);
 
         if (DynamicVars.TryGetValue("Damage", out var dmgVar))

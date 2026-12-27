@@ -64,9 +64,9 @@ public class FlybackManager : HookedSingletonModel
         var runState = GetCurrentRunState();
         if (runState == null || RunDataSlot == null) return 0;
 
-        var data = RunDataSlot.Get(runState);
-        var baseCount = IsHostOrSingle ? GetRawNumReloads() : data.BaseReloadCount;
-        return baseCount + data.ExtraReloadNum;
+        // Boss 意图不再自喂读档数：只认真实读档（主机读 _numReloads，客户端用同步来的 BaseReloadCount）。
+        // ExtraReloadNum 为旧存档兼容字段，保留但不再计入。
+        return IsHostOrSingle ? GetRawNumReloads() : RunDataSlot.Get(runState).BaseReloadCount;
     }
 
     public static void IncrementReloadCount()
