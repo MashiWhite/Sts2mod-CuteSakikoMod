@@ -197,6 +197,7 @@ public static class DawnStarRouletteSession
         }
         _state = st;
         _roundBase = CaptureBase(st);
+        DawnStarTelemetry.BeginSession(runState, st);
         BroadcastState();
     }
 
@@ -336,6 +337,7 @@ public static class DawnStarRouletteSession
         // 贷款本金不属于本轮下注，重置时不能把它退掉。
         if (_roundBase != null && _roundBase.TryGetValue(player.NetId, out var roundBase))
             roundBase.Cash += principal;
+        DawnStarTelemetry.RecordBorrow(player.NetId, principal);
         BroadcastState();
     }
 
@@ -362,6 +364,7 @@ public static class DawnStarRouletteSession
             AddChip(_state!, null, player.NetId, DawnStarRouletteRules.BigChip, betId);
         for (var i = 0; i < cashSmall; i++)
             AddChip(_state!, null, player.NetId, DawnStarRouletteRules.SmallChip, betId);
+        DawnStarTelemetry.RecordAllIn(player.NetId);
         BroadcastState();
     }
 
@@ -396,6 +399,7 @@ public static class DawnStarRouletteSession
         player.HandSmall = roundBase.HandSmall;
         player.HandBig = roundBase.HandBig;
         _state.Chips.RemoveAll(c => c.OwnerNetId == player.NetId);
+        DawnStarTelemetry.RecordReset(senderId);
         BroadcastState();
     }
 
@@ -511,6 +515,7 @@ public static class DawnStarRouletteSession
             AddHandChips(owner, total);
             owner.LastSpinReward += total;
         }
+        DawnStarTelemetry.RecordSpinResolved(st);
         st.Chips.Clear();
         st.Phase = DawnStarRouletteRules.PhaseBetting;
         st.RoundId++;
@@ -559,6 +564,7 @@ public static class DawnStarRouletteSession
                 ? DawnStarRouletteRules.OutcomeEscapeCaught
                 : DawnStarRouletteRules.OutcomeEscapeSafe;
         }
+        DawnStarTelemetry.RecordExitChoice(player);
         // 兑换或偷溜后这些持有筹码离手（已折算进 Payout 或随偷溜失去）。
         player.HandBig = 0;
         player.HandSmall = 0;
@@ -567,6 +573,7 @@ public static class DawnStarRouletteSession
             _state.Phase = DawnStarRouletteRules.PhaseEnded;
             _state.SessionEnded = true;
             _sessionActive = false;
+            DawnStarTelemetry.FinishSession(_state);
             BroadcastState();
             _sessionTcs?.TrySetResult(true);
             return;

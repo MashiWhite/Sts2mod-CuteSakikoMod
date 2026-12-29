@@ -39,7 +39,7 @@ public sealed class FourSeasonsEvent : CuteSakikoEvent
 
         // 生命值必须严格高于 80%；恰好 80% 算锁定。
         if (Owner?.Creature != null && Owner.Creature.CurrentHp > Owner.Creature.MaxHp * 0.8m)
-            options.Add(new EventOption(this, Lie, ModOptionKey("SECOND", "LIE")));
+            options.Add(RelicOptionWithCustomText<FourSeasonsSong>("SECOND", "LIE", Lie));
         else
             options.Add(new EventOption(this, null, ModOptionKey("SECOND", "LIE_LOCKED")));
 
