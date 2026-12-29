@@ -708,6 +708,91 @@ public static class CuteSakikoModTelemetry
         });
     }
 
+    // ==================== 黎明之星·黑红轮盘遥测（v7.11，2026-12-28） ====================
+    public const string DawnStarEventId = "CUTE_SAKIKO_MOD_EVENT_DAWN_STAR_EVENT";
+
+    public static void CaptureDawnStarSessionStarted(
+        string sessionId, int floor, int seatIndex, int playerCount,
+        string characterId, string characterName, int startingGold, int startingDebt)
+    {
+        Track("dawnstar.session_started", new Dictionary<string, object?>
+        {
+            ["event_id"] = DawnStarEventId,
+            ["session_id"] = sessionId,
+            ["floor"] = floor,
+            ["seat_index"] = seatIndex,
+            ["player_count"] = playerCount,
+            ["character_id"] = characterId,
+            ["character_name"] = characterName,
+            ["starting_gold"] = startingGold,
+            ["starting_debt"] = startingDebt
+        });
+    }
+
+    public static void CaptureDawnStarBetResolved(DawnStarBetTelemetry e)
+    {
+        Track("dawnstar.bet_resolved", new Dictionary<string, object?>
+        {
+            ["event_id"] = DawnStarEventId,
+            ["session_id"] = e.SessionId,
+            ["round_id"] = e.RoundId,
+            ["spin_id"] = e.SpinId,
+            ["floor"] = e.Floor,
+            ["seat_index"] = e.SeatIndex,
+            ["player_count"] = e.PlayerCount,
+            ["character_id"] = e.CharacterId,
+            ["character_name"] = e.CharacterName,
+            ["bet_id"] = e.BetId,
+            ["amount"] = e.Amount,
+            ["chip_count"] = e.ChipCount,
+            ["all_in_round"] = e.AllInRound,
+            ["result"] = e.Result,
+            ["multiplier"] = e.Multiplier,
+            ["payout"] = e.Payout,
+            ["net"] = e.Net,
+            ["won"] = e.Won
+        });
+    }
+
+    public static void CaptureDawnStarPlayerFinished(DawnStarPlayerFinishedTelemetry e)
+    {
+        Track("dawnstar.player_finished", new Dictionary<string, object?>
+        {
+            ["event_id"] = DawnStarEventId,
+            ["session_id"] = e.SessionId,
+            ["floor"] = e.Floor,
+            ["seat_index"] = e.SeatIndex,
+            ["player_count"] = e.PlayerCount,
+            ["character_id"] = e.CharacterId,
+            ["character_name"] = e.CharacterName,
+            ["outcome"] = e.Outcome,
+            ["starting_gold"] = e.StartingGold,
+            ["final_gold"] = e.FinalGold,
+            ["net_gold"] = e.NetGold,
+            ["profit"] = e.Profit,
+            ["starting_debt"] = e.StartingDebt,
+            ["debt_at_end"] = e.DebtAtEnd,
+            ["borrowed"] = e.Borrowed,
+            ["borrow_count"] = e.BorrowCount,
+            ["borrow_principal_total"] = e.BorrowPrincipalTotal,
+            ["borrow_debt_added"] = e.BorrowDebtAdded,
+            ["all_in"] = e.AllIn,
+            ["all_in_count"] = e.AllInCount,
+            ["all_in_rounds"] = e.AllInRounds,
+            ["reset_count"] = e.ResetCount,
+            ["rounds_played"] = e.RoundsPlayed,
+            ["bet_rounds"] = e.BetRounds,
+            ["bet_positions"] = e.BetPositions,
+            ["winning_positions"] = e.WinningPositions,
+            ["won_rounds"] = e.WonRounds,
+            ["wagered_total"] = e.WageredTotal,
+            ["payout_total"] = e.PayoutTotal,
+            ["gambling_net"] = e.GamblingNet,
+            ["escape_chance"] = e.EscapeChance,
+            ["escape_damage_percent"] = e.EscapeDamagePercent
+        });
+    }
+
     public static int GetCurrentFloor(Player player)
     {
         try
@@ -724,4 +809,60 @@ public static class CuteSakikoModTelemetry
 
         return 0;
     }
+}
+
+public sealed class DawnStarBetTelemetry
+{
+    public string SessionId { get; set; } = "";
+    public int RoundId { get; set; }
+    public int SpinId { get; set; }
+    public int Floor { get; set; }
+    public int SeatIndex { get; set; }
+    public int PlayerCount { get; set; }
+    public string CharacterId { get; set; } = "";
+    public string CharacterName { get; set; } = "";
+    public string BetId { get; set; } = "";
+    public int Amount { get; set; }
+    public int ChipCount { get; set; }
+    public bool AllInRound { get; set; }
+    public int Result { get; set; }
+    public int Multiplier { get; set; }
+    public int Payout { get; set; }
+    public int Net { get; set; }
+    public bool Won { get; set; }
+}
+
+public sealed class DawnStarPlayerFinishedTelemetry
+{
+    public string SessionId { get; set; } = "";
+    public int Floor { get; set; }
+    public int SeatIndex { get; set; }
+    public int PlayerCount { get; set; }
+    public string CharacterId { get; set; } = "";
+    public string CharacterName { get; set; } = "";
+    public string Outcome { get; set; } = "";
+    public int StartingGold { get; set; }
+    public int FinalGold { get; set; }
+    public int NetGold { get; set; }
+    public bool Profit { get; set; }
+    public int StartingDebt { get; set; }
+    public int DebtAtEnd { get; set; }
+    public bool Borrowed { get; set; }
+    public int BorrowCount { get; set; }
+    public int BorrowPrincipalTotal { get; set; }
+    public int BorrowDebtAdded { get; set; }
+    public bool AllIn { get; set; }
+    public int AllInCount { get; set; }
+    public int AllInRounds { get; set; }
+    public int ResetCount { get; set; }
+    public int RoundsPlayed { get; set; }
+    public int BetRounds { get; set; }
+    public int BetPositions { get; set; }
+    public int WinningPositions { get; set; }
+    public int WonRounds { get; set; }
+    public int WageredTotal { get; set; }
+    public int PayoutTotal { get; set; }
+    public int GamblingNet { get; set; }
+    public int EscapeChance { get; set; }
+    public int EscapeDamagePercent { get; set; }
 }
